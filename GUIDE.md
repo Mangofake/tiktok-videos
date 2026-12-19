@@ -10,8 +10,18 @@ The channel owner reads English; write your messages to them in English. Everyth
 
 ## 1. Pick the topic
 - Read `topics.md`. Never repeat an animal + angle already listed.
-- Long formats that hold 2:30+: **Top 5** (default) · **Top 7 short** · **5 datos sobre un animal** · **Mitos vs. realidad (5 mitos)** ·
-  **Comparación por rondas** (3–4 rounds of real measured data: velocidad, fuerza de mordida, tamaño…; never invented fights).
+- Formats (all 2:30+). **Alternate**: if the last episode in topics.md was a multi-animal list, make a single-animal one, and vice versa.
+  - **Single animal, deep dive: "5 datos increíbles sobre…"** (about half of all episodes). One animal, 5 facts from good to
+    most shocking, `chapter_bar` with 5 segments. Alternate between:
+    - famous animals with surprising facts (oso polar, tiburón blanco, elefante, búho, colibrí, jirafa, pingüino emperador…), and
+    - **little-known animals** people have never heard of (okapi, pangolín, aye-aye, saiga, dugongo, picozapato, pez gota,
+      tapir, quokka, fosa, vaquita marina, babirusa, glaucus atlanticus, narval, ajolote-type surprises…).
+      For these, the hook is the animal itself: "Este animal existe de verdad… y casi nadie lo conoce."
+  - **Top 5** of a theme (los más rápidos, venenosos, fuertes, raros, longevos…).
+  - **5 mitos vs. realidad** · **Comparación por rondas** (real measured data only, never invented fights).
+- Single-animal episodes: draw that one animal carefully (several poses or states if useful: walking, swimming, eating,
+  close-up of the body part the fact is about) and vary the scene around it every 2–4 s (zoom, background change,
+  comparison graphics, icons, maps, scale vs. a human or a familiar object).
 - Look up every number and claim with WebSearch before writing it. Settled, well-sourced facts only; round honestly
   ("más de 380 km/h"). No medical, dangerous, gory or political topics.
 
@@ -35,7 +45,8 @@ Format: see `episodes/ep01/script.json` and the docstring of `pipeline/timeline.
    ("¿Cuál te sorprendió más? Te leo en los comentarios.") + "Sígueme para más datos." Never promise a "parte 2".
 8. Use `chapter_bar(ctx, t, i, N)` in every item scene and `big_number()` for each item's number.
 
-Scene structure: `hook` (5–8 s, ends with the open loop) → one scene per item → `outro`. Scene names are lowercase, no spaces.
+Scene structure: `hook` (5–8 s, ends with the open loop) → one scene per item (for single-animal episodes: one scene per fact,
+e.g. `dato1`…`dato5`) → `outro`. Scene names are lowercase, no spaces.
 Each sentence = a list of caption chunks `[caption, spoken]`, 1–4 words per caption. `*word` bold, `!word` bold + gold box
 (1 per scene max). Spoken text: numbers as words ("ochenta y ocho"); caption: digits ("*88").
 Put sentence breaks only where the narrator will clearly pause (end of sentence, "…", ":"); keep comma clauses in one sentence.
