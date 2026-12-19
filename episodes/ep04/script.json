@@ -1,0 +1,811 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "El !oso *polar",
+      "El oso polar"
+     ],
+     [
+      "esconde un *secreto",
+      "esconde un secreto"
+     ],
+     [
+      "bajo su *pelo…",
+      "bajo su pelo…"
+     ]
+    ],
+    [
+     [
+      "y casi *nadie",
+      "y casi nadie"
+     ],
+     [
+      "lo sabe.",
+      "lo sabe."
+     ]
+    ],
+    [
+     [
+      "Aquí van *5 datos",
+      "Aquí van cinco datos"
+     ],
+     [
+      "increíbles,",
+      "increíbles,"
+     ],
+     [
+      "y el *último",
+      "y el último"
+     ],
+     [
+      "te va a *romper",
+      "te va a romper"
+     ],
+     [
+      "la cabeza.",
+      "la cabeza."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ]
+    ],
+    [
+     [
+      "es el carnívoro",
+      "es el carnívoro"
+     ],
+     [
+      "*terrestre",
+      "terrestre"
+     ],
+     [
+      "más !grande",
+      "más grande"
+     ],
+     [
+      "del planeta.",
+      "del planeta."
+     ]
+    ],
+    [
+     [
+      "Un *macho",
+      "Un macho"
+     ],
+     [
+      "puede superar",
+      "puede superar"
+     ],
+     [
+      "los *650 *kilos.",
+      "los seiscientos cincuenta kilos."
+     ]
+    ],
+    [
+     [
+      "Imagínate:",
+      "Imagínate:"
+     ],
+     [
+      "es como *8 *personas",
+      "es como ocho personas"
+     ],
+     [
+      "adultas *juntas.",
+      "adultas juntas."
+     ]
+    ],
+    [
+     [
+      "Las *hembras",
+      "Las hembras"
+     ],
+     [
+      "son más pequeñas:",
+      "son más pequeñas:"
+     ],
+     [
+      "entre *150",
+      "entre ciento cincuenta"
+     ],
+     [
+      "y *250 *kilos.",
+      "y doscientos cincuenta kilos."
+     ]
+    ],
+    [
+     [
+      "Y un *macho",
+      "Y un macho"
+     ],
+     [
+      "mide hasta",
+      "mide hasta"
+     ],
+     [
+      "*3 *metros",
+      "tres metros"
+     ],
+     [
+      "de largo,",
+      "de largo,"
+     ],
+     [
+      "de la nariz",
+      "de la nariz"
+     ],
+     [
+      "a la *cola.",
+      "a la cola."
+     ]
+    ],
+    [
+     [
+      "Más largo",
+      "Más largo"
+     ],
+     [
+      "que una *cama",
+      "que una cama"
+     ],
+     [
+      "matrimonial.",
+      "matrimonial."
+     ]
+    ],
+    [
+     [
+      "Pero tanto *peso",
+      "Pero tanto peso"
+     ],
+     [
+      "necesita algo",
+      "necesita algo"
+     ],
+     [
+      "especial",
+      "especial"
+     ],
+     [
+      "para no *resbalar.",
+      "para no resbalar."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ],
+     [
+      "sus !patas.",
+      "sus patas."
+     ]
+    ],
+    [
+     [
+      "Cada pata mide",
+      "Cada pata mide"
+     ],
+     [
+      "hasta *30 *cm",
+      "hasta treinta centímetros"
+     ],
+     [
+      "de *ancho.",
+      "de ancho."
+     ]
+    ],
+    [
+     [
+      "Del tamaño",
+      "Del tamaño"
+     ],
+     [
+      "de un *plato",
+      "de un plato"
+     ],
+     [
+      "grande.",
+      "grande."
+     ]
+    ],
+    [
+     [
+      "Así reparte",
+      "Así reparte"
+     ],
+     [
+      "su *peso,",
+      "su peso,"
+     ],
+     [
+      "como si llevara",
+      "como si llevara"
+     ],
+     [
+      "*raquetas",
+      "raquetas"
+     ],
+     [
+      "de *nieve.",
+      "de nieve."
+     ]
+    ],
+    [
+     [
+      "Y en las plantas",
+      "Y en las plantas"
+     ],
+     [
+      "tiene *bultitos",
+      "tiene bultitos"
+     ],
+     [
+      "blandos",
+      "blandos"
+     ],
+     [
+      "que se *agarran",
+      "que se agarran"
+     ],
+     [
+      "al *hielo.",
+      "al hielo."
+     ]
+    ],
+    [
+     [
+      "Son como suelas",
+      "Son como suelas"
+     ],
+     [
+      "*antideslizantes",
+      "antideslizantes"
+     ],
+     [
+      "naturales.",
+      "naturales."
+     ]
+    ],
+    [
+     [
+      "Y para *nadar,",
+      "Y para nadar,"
+     ],
+     [
+      "rema con",
+      "rema con"
+     ],
+     [
+      "las patas *delanteras,",
+      "las patas delanteras,"
+     ],
+     [
+      "como un *perrito.",
+      "como un perrito."
+     ]
+    ],
+    [
+     [
+      "Las *traseras",
+      "Las traseras"
+     ],
+     [
+      "las usa",
+      "las usa"
+     ],
+     [
+      "como *timón.",
+      "como timón."
+     ]
+    ],
+    [
+     [
+      "Y quédate,",
+      "Y quédate,"
+     ],
+     [
+      "porque el *dato *5",
+      "porque el dato cinco"
+     ],
+     [
+      "rompe *todo",
+      "rompe todo"
+     ],
+     [
+      "lo que creías.",
+      "lo que creías."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ],
+     [
+      "su !olfato.",
+      "su olfato."
+     ]
+    ],
+    [
+     [
+      "Es su sentido",
+      "Es su sentido"
+     ],
+     [
+      "más *importante",
+      "más importante"
+     ],
+     [
+      "para *cazar.",
+      "para cazar."
+     ]
+    ],
+    [
+     [
+      "Puede oler",
+      "Puede oler"
+     ],
+     [
+      "una *foca",
+      "una foca"
+     ],
+     [
+      "a más de",
+      "a más de"
+     ],
+     [
+      "*1 *km",
+      "un kilómetro"
+     ],
+     [
+      "de distancia.",
+      "de distancia."
+     ]
+    ],
+    [
+     [
+      "Eso es como",
+      "Eso es como"
+     ],
+     [
+      "*10 canchas",
+      "diez canchas"
+     ],
+     [
+      "de *fútbol,",
+      "de fútbol,"
+     ],
+     [
+      "una detrás",
+      "una detrás"
+     ],
+     [
+      "de otra.",
+      "de otra."
+     ]
+    ],
+    [
+     [
+      "Y puede *detectarla",
+      "Y puede detectarla"
+     ],
+     [
+      "aunque esté",
+      "aunque esté"
+     ],
+     [
+      "bajo *1 *metro",
+      "bajo un metro"
+     ],
+     [
+      "de *nieve.",
+      "de nieve."
+     ]
+    ],
+    [
+     [
+      "Por eso *caza",
+      "Por eso caza"
+     ],
+     [
+      "esperando junto",
+      "esperando junto"
+     ],
+     [
+      "a los *agujeros",
+      "a los agujeros"
+     ],
+     [
+      "donde la foca",
+      "donde la foca"
+     ],
+     [
+      "sale a *respirar.",
+      "sale a respirar."
+     ]
+    ],
+    [
+     [
+      "Y si crees",
+      "Y si crees"
+     ],
+     [
+      "que en el *agua",
+      "que en el agua"
+     ],
+     [
+      "es lento…",
+      "es lento…"
+     ]
+    ],
+    [
+     [
+      "espera.",
+      "espera."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ],
+     [
+      "es un *nadador",
+      "es un nadador"
+     ],
+     [
+      "de !resistencia.",
+      "de resistencia."
+     ]
+    ],
+    [
+     [
+      "Unos científicos",
+      "Unos científicos"
+     ],
+     [
+      "siguieron a",
+      "siguieron a"
+     ],
+     [
+      "una *osa",
+      "una osa"
+     ],
+     [
+      "con un *collar *GPS.",
+      "con un collar GPS."
+     ]
+    ],
+    [
+     [
+      "Nadó",
+      "Nadó"
+     ],
+     [
+      "*687 *km",
+      "seiscientos ochenta y siete kilómetros"
+     ],
+     [
+      "sin *parar.",
+      "sin parar."
+     ]
+    ],
+    [
+     [
+      "Durante *9 *días",
+      "Durante nueve días"
+     ],
+     [
+      "seguidos,",
+      "seguidos,"
+     ],
+     [
+      "en pleno *Ártico.",
+      "en pleno Ártico."
+     ]
+    ],
+    [
+     [
+      "Eso es más",
+      "Eso es más"
+     ],
+     [
+      "de *70 *km",
+      "de setenta kilómetros"
+     ],
+     [
+      "cada *día.",
+      "cada día."
+     ]
+    ],
+    [
+     [
+      "Es *más",
+      "Es más"
+     ],
+     [
+      "que la distancia",
+      "que la distancia"
+     ],
+     [
+      "de *Los *Ángeles",
+      "de Los Ángeles"
+     ],
+     [
+      "a *San *Francisco.",
+      "a San Francisco."
+     ]
+    ],
+    [
+     [
+      "Y perdió",
+      "Y perdió"
+     ],
+     [
+      "el *22 *%",
+      "el veintidós por ciento"
+     ],
+     [
+      "de su *peso.",
+      "de su peso."
+     ]
+    ],
+    [
+     [
+      "Lo que la *protege",
+      "Lo que la protege"
+     ],
+     [
+      "del frío",
+      "del frío"
+     ],
+     [
+      "es una capa",
+      "es una capa"
+     ],
+     [
+      "de *grasa…",
+      "de grasa…"
+     ]
+    ],
+    [
+     [
+      "de hasta *11 *cm",
+      "de hasta once centímetros"
+     ],
+     [
+      "de grosor.",
+      "de grosor."
+     ]
+    ],
+    [
+     [
+      "Increíble,",
+      "Increíble,"
+     ],
+     [
+      "¿verdad?",
+      "¿verdad?"
+     ]
+    ],
+    [
+     [
+      "Pero el *dato *5",
+      "Pero el dato cinco"
+     ],
+     [
+      "es el más",
+      "es el más"
+     ],
+     [
+      "*sorprendente",
+      "sorprendente"
+     ],
+     [
+      "de todos.",
+      "de todos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ],
+     [
+      "el oso polar",
+      "el oso polar"
+     ],
+     [
+      "no es !blanco.",
+      "no es blanco."
+     ]
+    ],
+    [
+     [
+      "Su *piel",
+      "Su piel"
+     ],
+     [
+      "es *negra.",
+      "es negra."
+     ]
+    ],
+    [
+     [
+      "Y su pelo",
+      "Y su pelo"
+     ],
+     [
+      "tampoco es blanco:",
+      "tampoco es blanco:"
+     ],
+     [
+      "cada pelo",
+      "cada pelo"
+     ],
+     [
+      "es *transparente.",
+      "es transparente."
+     ]
+    ],
+    [
+     [
+      "Además,",
+      "Además,"
+     ],
+     [
+      "los pelos *largos",
+      "los pelos largos"
+     ],
+     [
+      "son *huecos",
+      "son huecos"
+     ],
+     [
+      "por dentro.",
+      "por dentro."
+     ]
+    ],
+    [
+     [
+      "Se ve *blanco",
+      "Se ve blanco"
+     ],
+     [
+      "porque *refleja",
+      "porque refleja"
+     ],
+     [
+      "la *luz,",
+      "la luz,"
+     ],
+     [
+      "igual que",
+      "igual que"
+     ],
+     [
+      "el *hielo.",
+      "el hielo."
+     ]
+    ],
+    [
+     [
+      "¿Quieres",
+      "¿Quieres"
+     ],
+     [
+      "una *pista?",
+      "una pista?"
+     ]
+    ],
+    [
+     [
+      "Mírale",
+      "Mírale"
+     ],
+     [
+      "la *nariz:",
+      "la nariz:"
+     ],
+     [
+      "ahí se ve",
+      "ahí se ve"
+     ],
+     [
+      "su piel *negra.",
+      "su piel negra."
+     ]
+    ],
+    [
+     [
+      "Esa piel *oscura",
+      "Esa piel oscura"
+     ],
+     [
+      "absorbe",
+      "absorbe"
+     ],
+     [
+      "el calor",
+      "el calor"
+     ],
+     [
+      "del *sol.",
+      "del sol."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál de los *5",
+      "¿Cuál de los cinco"
+     ],
+     [
+      "te !sorprendió",
+      "te sorprendió"
+     ],
+     [
+      "más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

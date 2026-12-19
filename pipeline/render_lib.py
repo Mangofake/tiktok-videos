@@ -735,3 +735,164 @@ def crack(ctx, x, y, s, prog, a=1.0, seed=4):
             ang += r.uniform(-0.4, 0.4); px += L / 4 * math.cos(ang); py += L / 4 * math.sin(ang) * 0.75; ctx.line_to(px, py)
         ctx.stroke()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep04 animals: polar bear, seal (+ icons)
+def mix(c1, c2, k): return tuple(int(a + (b - a) * clamp(k)) for a, b in zip(c1, c2))
+
+BEAR = dict(top=(252, 252, 248), body=(238, 240, 236), shade=(204, 212, 224), far=(190, 198, 212), skin=(34, 34, 44))
+
+def _bear_body(ctx):
+    ctx.move_to(-205, -120)
+    ctx.curve_to(-218, -228, -140, -270, -40, -262)
+    ctx.curve_to(40, -258, 70, -284, 120, -270)
+    ctx.curve_to(150, -260, 162, -240, 158, -222)
+    ctx.curve_to(186, -190, 178, -116, 146, -88)
+    ctx.curve_to(60, -66, -60, -68, -150, -80)
+    ctx.curve_to(-192, -86, -204, -100, -205, -120)
+    ctx.close_path()
+
+def polar_bear(ctx, x, y, s, T, p=0.0, walk=1.0, fur=1.0, swim=0.0, sniff=0.0, gps=0.0, alpha=1.0, flip=False, pal=BEAR):
+    """Side view, facing right (flip=True faces left). (x, y) = ground point under the body; ~560*s wide, ~290*s tall.
+    p = walk-cycle phase (advance it with time), walk 0..1 = stride, fur 1 = white coat, 0 = black skin with see-through hairs,
+    swim 0..1 = paddling pose (put the water line ~170*s above y), sniff 0..1 = nose up, gps 0..1 = tracking collar."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    if alpha < 1: ctx.push_group()
+    k = 1 - fur
+    top, body, sh = mix(pal["top"], pal["skin"], k), mix(pal["body"], pal["skin"], k), mix(pal["shade"], mul(pal["skin"], 0.8), k)
+    far = mix(pal["far"], mul(pal["skin"], 0.7), k)
+    ph = 2 * math.pi * p
+    bob = 5 * walk * math.sin(2 * ph) * (1 - swim) + (1 - walk) * 2 * math.sin(T * 2) + swim * 6 * math.sin(T * 2.2)
+    ctx.translate(0, bob)
+    hips = dict(FL=(118, -125, 0.0, True), FR=(92, -128, 0.5, True), HL=(-138, -122, 0.5, False), HR=(-164, -126, 0.0, False))
+
+    def leg_(key, col):
+        hx, hy, off, front = hips[key]
+        a = ph + off * 2 * math.pi
+        fx = hx + 8 + 46 * walk * math.sin(a); fy = -max(0.0, math.cos(a)) * 24 * walk
+        if swim > 0:
+            sa = T * 5.0 + off * 2 * math.pi
+            sfx = hx + 80 + 55 * math.cos(sa) if front else hx - 120 + 8 * math.sin(sa)
+            sfy = hy + 80 + 40 * math.sin(sa) if front else hy + 30
+            fx, fy = lerp(fx, sfx, swim), lerp(fy, sfy, swim)
+        kx, ky = (hx + fx) / 2 + (10 if front else -14), (hy + fy) / 2
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.set_source_rgba(*rgb(col)); ctx.set_line_width(62)
+        ctx.move_to(hx, hy); ctx.line_to(kx, ky); ctx.line_to(fx, fy - 24); ctx.stroke()
+        _ellipse(ctx, fx + 14, fy - 16, 42, 18); ctx.fill()
+        ctx.set_source_rgba(0.12, 0.12, 0.15, 0.9); ctx.set_line_width(4)
+        for c_ in (-8, 4, 16):
+            ctx.move_to(fx + 46 + c_ * 0.2, fy - 22 + c_ * 0.5); ctx.line_to(fx + 58 + c_ * 0.2, fy - 14 + c_ * 0.5); ctx.stroke()
+
+    for kk in ("FR", "HR"): leg_(kk, far)
+    # tail
+    ctx.set_source_rgba(*rgb(sh)); ctx.arc(-206, -176, 22, 0, 2 * math.pi); ctx.fill()
+    # body
+    _bear_body(ctx)
+    g = cairo.LinearGradient(0, -270, 0, -70)
+    g.add_color_stop_rgba(0, *rgb(top)); g.add_color_stop_rgba(0.6, *rgb(body)); g.add_color_stop_rgba(1, *rgb(sh))
+    ctx.set_source(g); ctx.fill_preserve()
+    if k > 0:
+        ctx.set_source_rgba(1, 1, 1, 0.55 * k); ctx.set_line_width(12); ctx.stroke_preserve()
+    ctx.new_path()
+    # neck + head
+    hx, hy = 262, -196 - 42 * sniff
+    ctx.set_source(g)
+    ctx.move_to(90, -262); ctx.curve_to(170, -262, 220, hy - 30, hx - 10, hy - 26)
+    ctx.line_to(hx + 6, hy + 30); ctx.curve_to(210, hy + 50, 175, -120, 140, -96); ctx.close_path(); ctx.fill()
+    if gps > 0:
+        ctx.save(); ctx.translate(208, hy + 2 + 0.3 * (-196 - hy)); ctx.rotate(-0.35)
+        ctx.set_source_rgba(0.95, 0.45, 0.2, gps); rrect(ctx, -11, -44, 22, 92, 9); ctx.fill()
+        ctx.set_source_rgba(0.2, 0.22, 0.26, gps); rrect(ctx, -14, 30, 30, 30, 6); ctx.fill()
+        ctx.restore()
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.28 * sniff)
+    ctx.set_source_rgba(*rgb(sh)); ctx.arc(-22, -34, 16, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(sh, 0.8))); ctx.arc(-22, -34, 8, 0, 2 * math.pi); ctx.fill()
+    hg = cairo.LinearGradient(0, -40, 0, 40); hg.add_color_stop_rgba(0, *rgb(top)); hg.add_color_stop_rgba(1, *rgb(body))
+    ctx.set_source(hg); _ellipse(ctx, 0, 0, 52, 40); ctx.fill()
+    _ellipse(ctx, 50, 12, 46, 25); ctx.fill()
+    ctx.set_source_rgba(0.07, 0.07, 0.09, 1); ctx.arc(92, 8, 13, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.35); ctx.arc(88, 3, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.07, 0.07, 0.09, 1); ctx.arc(16, -10, 6.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(18, -12, 2.2, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.1, 0.12, 0.7); ctx.set_line_width(3.5)
+    ctx.move_to(60, 30); ctx.curve_to(72, 34, 84, 30, 90, 22); ctx.stroke()
+    ctx.restore()
+    for kk in ("FL", "HL"): leg_(kk, body)
+    if alpha < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha)
+    ctx.restore()
+
+def bear_paw(ctx, x, y, s, a=1.0, papillae=0.0, T=0.0, pad=(40, 40, 50), furc=(240, 242, 240)):
+    """Sole of a polar bear paw seen from below: furry rim, big pad, 5 toe pads, claws. papillae 0..1 shows the grip bumps."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.push_group()
+    ctx.set_source_rgba(*rgb(furc)); _ellipse(ctx, 0, 20, 190, 200); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(furc, 0.86))); _ellipse(ctx, 0, 40, 170, 170); ctx.fill()
+    ctx.set_source_rgba(0.12, 0.12, 0.14, 1); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    toes = [(-138, -60), (-80, -125), (0, -150), (80, -125), (138, -60)]
+    for (tx, ty) in toes:
+        d = math.atan2(ty + 20, tx); ctx.move_to(tx + 34 * math.cos(d), ty + 34 * math.sin(d)); ctx.line_to(tx + 54 * math.cos(d), ty + 54 * math.sin(d)); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pad))
+    for (tx, ty) in toes: _ellipse(ctx, tx, ty, 36, 32); ctx.fill()
+    ctx.move_to(-110, 40); ctx.curve_to(-120, -40, 120, -40, 110, 40); ctx.curve_to(100, 120, -100, 120, -110, 40); ctx.close_path(); ctx.fill()
+    if papillae > 0:
+        r = random.Random(9)
+        for i in range(int(90 * papillae)):
+            px, py = r.uniform(-100, 100), r.uniform(-15, 100)
+            if (px / 108) ** 2 + ((py - 40) / 75) ** 2 > 1: continue
+            ctx.set_source_rgba(0.42, 0.42, 0.5, 1); ctx.arc(px, py, 5.5, 0, 2 * math.pi); ctx.fill()
+            ctx.set_source_rgba(1, 1, 1, 0.25); ctx.arc(px - 1.5, py - 1.5, 2, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+def seal(ctx, x, y, s, T, a=1.0, col=(150, 160, 172), flip=False):
+    """Ringed-seal style seal lying on its belly, facing right. (x, y) = belly bottom centre, ~300*s wide."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    br = 0.03 * math.sin(T * 2)
+    g = cairo.LinearGradient(0, -90, 0, 0); g.add_color_stop_rgba(0, *rgb(mul(col, 0.8))); g.add_color_stop_rgba(1, *rgb(mix(col, (230, 230, 236), 0.5)))
+    ctx.set_source(g)
+    ctx.move_to(-150, -10); ctx.curve_to(-120, -60, -20, -90 * (1 + br), 70, -80); ctx.curve_to(130, -74, 150, -40, 140, -10)
+    ctx.curve_to(60, 4, -60, 4, -150, -10); ctx.close_path(); ctx.fill()
+    ctx.move_to(-150, -10); ctx.line_to(-200, -40); ctx.line_to(-196, 4); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.62)))
+    r = random.Random(4)
+    for i in range(14): _ellipse(ctx, r.uniform(-110, 80), r.uniform(-60, -25), 7, 4); ctx.fill()
+    _ellipse(ctx, 40, -6, 28, 10, 0.4); ctx.fill()
+    ctx.set_source_rgba(0.08, 0.08, 0.1, 1); ctx.arc(110, -56, 8, 0, 2 * math.pi); ctx.fill(); ctx.arc(142, -40, 5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(112, -58, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def person_icon(ctx, x, y, s, col, a=1.0):
+    """Simple standing person pictogram, feet at (x, y), ~170*s tall."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.set_source_rgba(*rgb(col, a))
+    ctx.arc(0, -150, 22, 0, 2 * math.pi); ctx.fill()
+    rrect(ctx, -30, -122, 60, 74, 22); ctx.fill()
+    rrect(ctx, -26, -60, 22, 60, 10); ctx.fill(); rrect(ctx, 4, -60, 22, 60, 10); ctx.fill()
+    ctx.restore()
+
+def snow_ground(ctx, y, T, a=1.0):
+    """Ice/snow floor from y down, with a soft highlight line."""
+    g = cairo.LinearGradient(0, y, 0, y + 420); g.add_color_stop_rgba(0, 0.86, 0.92, 1, 0.9 * a); g.add_color_stop_rgba(1, 0.55, 0.68, 0.85, 0.0)
+    ctx.set_source(g); ctx.rectangle(0, y, W, 420); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8 * a); ctx.set_line_width(4); ctx.move_to(0, y); ctx.line_to(W, y); ctx.stroke()
+
+def water(ctx, y, T, a=1.0, col=(40, 120, 190)):
+    """Sea water from y down with a moving wave line; draw it OVER a swimming animal."""
+    ctx.move_to(0, y)
+    for i in range(0, W + 21, 20): ctx.line_to(i, y + 10 * math.sin(i * 0.018 + T * 2.6) + 5 * math.sin(i * 0.05 - T * 3.1))
+    ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path()
+    g = cairo.LinearGradient(0, y, 0, y + 500); g.add_color_stop_rgba(0, *rgb(col, 0.72 * a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.4), 0.95 * a))
+    ctx.set_source(g); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.55 * a); ctx.set_line_width(4)
+    ctx.move_to(0, y)
+    for i in range(0, W + 21, 20): ctx.line_to(i, y + 10 * math.sin(i * 0.018 + T * 2.6) + 5 * math.sin(i * 0.05 - T * 3.1))
+    ctx.stroke()
+
+def snowflake(ctx, x, y, r, a=1.0, rot=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(max(1.5, r / 6)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(6):
+        ctx.move_to(0, 0); ctx.line_to(0, -r); ctx.move_to(0, -r * 0.6); ctx.line_to(r * 0.25, -r * 0.8); ctx.move_to(0, -r * 0.6); ctx.line_to(-r * 0.25, -r * 0.8); ctx.stroke()
+        ctx.rotate(math.pi / 3)
+    ctx.restore()
