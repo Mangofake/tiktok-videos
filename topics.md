@@ -5,7 +5,7 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 - ep02 · 2026-12-18 · ¿Sabías que? · El pulpo: 3 corazones, sangre azul (cobre), 2/3 de neuronas en los brazos · made on request
 - ep03 · 2026-12-18 · Top 5 · Animales con superpoderes reales (ajolote, pulpo, camarón mantis, tardígrado, medusa inmortal) · 2:36 · made on request
 - ep04 · 2026-12-19 · 5 datos (single animal) · El oso polar: el más grande (+650 kg), patas de 30 cm, olfato +1 km, nado de 687 km, piel negra/pelo transparente · 2:36 · scheduled 10:00
-
 - ep05 · 2026-12-19 · Top 5 · Los animales que más años viven (tortuga Jonathan 194, ballena de Groenlandia 211, tiburón de Groenlandia ~400, almeja Ming 507, esponja de vidrio ~11.000) · 2:42 · scheduled 16:00
+
 ## Requested next (use these first, then delete the line)
 - Single animal, little-known: pick one (e.g. okapi, pangolín, aye-aye)
