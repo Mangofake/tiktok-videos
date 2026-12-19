@@ -896,3 +896,194 @@ def snowflake(ctx, x, y, r, a=1.0, rot=0.0):
         ctx.move_to(0, 0); ctx.line_to(0, -r); ctx.move_to(0, -r * 0.6); ctx.line_to(r * 0.25, -r * 0.8); ctx.move_to(0, -r * 0.6); ctx.line_to(-r * 0.25, -r * 0.8); ctx.stroke()
         ctx.rotate(math.pi / 3)
     ctx.restore()
+
+# ---------------------------------------------------------------- ep05 animals: tortoise, bowhead whale, Greenland shark, clam, glass sponge (+ icons)
+def tortoise(ctx, x, y, s, T, p=0.0, walk=1.0, alpha=1.0, flip=False, shell=(150, 120, 70), skin=(150, 140, 110)):
+    """Giant tortoise, side view facing right. (x, y) = ground point under the shell; ~520*s wide, ~300*s tall.
+    p = walk phase (advance slowly with time), walk 0..1 = leg motion."""
+    if alpha <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    sw = math.sin(p * 2 * math.pi) * walk
+    # legs (back pair darker)
+    for k, (lx, ph, dark) in enumerate(((-120, 0.0, 0.8), (110, 0.5, 0.8), (-90, 0.5, 1.0), (140, 0.0, 1.0))):
+        o = math.sin((p + ph) * 2 * math.pi) * walk
+        lift = max(0, math.cos((p + ph) * 2 * math.pi)) * 14 * walk
+        ctx.set_source_rgba(*rgb(mul(skin, 0.85 * dark)))
+        rrect(ctx, lx - 34 + o * 16, -95 - lift, 68, 95, 26); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(skin, 0.6 * dark)))
+        for c in (-20, 0, 20): ctx.arc(lx + c + o * 16, -6 - lift, 7, 0, 2 * math.pi); ctx.fill()
+    # neck + head
+    hy = -150 + 6 * math.sin(T * 1.3); hx = 255 + 8 * sw
+    g = cairo.LinearGradient(0, hy - 50, 0, hy + 40); g.add_color_stop_rgba(0, *rgb(mul(skin, 1.08))); g.add_color_stop_rgba(1, *rgb(mul(skin, 0.8)))
+    ctx.set_source(g)
+    ctx.move_to(150, -170); ctx.curve_to(190, -200, hx - 30, hy - 40, hx, hy - 30)
+    ctx.curve_to(hx + 40, hy - 26, hx + 62, hy, hx + 56, hy + 16)
+    ctx.curve_to(hx + 40, hy + 34, hx - 10, hy + 30, hx - 40, hy + 26)
+    ctx.curve_to(190, -100, 170, -100, 150, -110); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(3)
+    for c in (0, 18, 36): ctx.move_to(185 + c, -165 + c * 0.3); ctx.curve_to(178 + c, -140, 182 + c, -125, 190 + c, -112); ctx.stroke()
+    ctx.set_source_rgba(0.05, 0.05, 0.06, 1); ctx.arc(hx + 18, hy - 8, 7, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(hx + 20, hy - 10, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.35); ctx.set_line_width(3); ctx.move_to(hx + 54, hy + 12); ctx.curve_to(hx + 40, hy + 16, hx + 25, hy + 14, hx + 12, hy + 10); ctx.stroke()
+    # tail
+    ctx.set_source_rgba(*rgb(mul(skin, 0.8))); ctx.move_to(-205, -90); ctx.line_to(-250, -70); ctx.line_to(-200, -70); ctx.close_path(); ctx.fill()
+    # shell dome
+    def dome():
+        ctx.move_to(-225, -80); ctx.curve_to(-225, -250, -120, -315, 0, -315); ctx.curve_to(120, -315, 210, -250, 215, -80); ctx.close_path()
+    g = cairo.LinearGradient(0, -315, 0, -80); g.add_color_stop_rgba(0, *rgb(mul(shell, 1.25))); g.add_color_stop_rgba(1, *rgb(mul(shell, 0.75)))
+    dome(); ctx.set_source(g); ctx.fill()
+    ctx.save(); dome(); ctx.clip()
+    ctx.set_source_rgba(*rgb(mul(shell, 0.55))); ctx.set_line_width(6)
+    for (cx, cy, rx, ry) in ((-130, -170, 70, 62), (0, -215, 80, 72), (128, -170, 70, 62), (-60, -280, 60, 40), (62, -280, 60, 40)):
+        _ellipse(ctx, cx, cy, rx, ry); ctx.stroke()
+        _ellipse(ctx, cx, cy, rx * 0.55, ry * 0.55); ctx.set_source_rgba(*rgb(mul(shell, 0.7), 0.5)); ctx.stroke(); ctx.set_source_rgba(*rgb(mul(shell, 0.55)))
+    ctx.restore()
+    ctx.set_source_rgba(1, 1, 1, 0.16); _ellipse(ctx, -40, -265, 110, 30, -0.15); ctx.fill()
+    rrect(ctx, -235, -98, 460, 30, 15); ctx.set_source_rgba(*rgb(mul(shell, 0.62))); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha); ctx.restore()
+
+def bowhead(ctx, x, y, s, T, a=1.0, flip=False, col=(46, 54, 70), harpoon=0.0):
+    """Bowhead whale swimming, facing right. (x, y) = body centre; ~900*s long. Huge bowed head, white chin.
+    harpoon 0..1 shows a small old harpoon point stuck near the shoulder (with a glow)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 10 * math.sin(T * 0.9)); ctx.scale(-s if flip else s, s); ctx.rotate(0.03 * math.sin(T * 0.9)); ctx.push_group()
+    f = math.sin(T * 1.8)
+    # tail stock + flukes
+    ctx.set_source_rgba(*rgb(mul(col, 0.85)))
+    ctx.move_to(-200, -40); ctx.curve_to(-320, -30, -380, -10 + 20 * f, -420, 0 + 30 * f); ctx.line_to(-420, 20 + 30 * f)
+    ctx.curve_to(-380, 40 + 15 * f, -300, 60, -200, 60); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(-430, 10 + 30 * f); ctx.rotate(0.25 * f)
+    ctx.move_to(0, 0); ctx.curve_to(-20, -60, -60, -110, -40, -130); ctx.curve_to(-20, -90, 10, -40, 20, 0)
+    ctx.curve_to(10, 40, -20, 90, -40, 130); ctx.curve_to(-60, 110, -20, 60, 0, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    # body
+    g = cairo.LinearGradient(0, -170, 0, 150); g.add_color_stop_rgba(0, *rgb(mul(col, 1.25))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.75)))
+    ctx.set_source(g)
+    ctx.move_to(-220, -50); ctx.curve_to(-120, -150, 120, -175, 260, -150)
+    ctx.curve_to(380, -130, 470, -70, 480, 0)           # bowed rostrum
+    ctx.curve_to(470, 60, 380, 130, 220, 140)
+    ctx.curve_to(60, 150, -120, 120, -220, 60); ctx.close_path(); ctx.fill()
+    # bow-shaped mouth line
+    ctx.set_source_rgba(0.05, 0.06, 0.09, 0.9); ctx.set_line_width(7)
+    ctx.move_to(475, 10); ctx.curve_to(420, 0, 320, -70, 190, 40); ctx.stroke()
+    # white chin patch with dots
+    ctx.set_source_rgba(0.95, 0.96, 0.98, 1)
+    ctx.move_to(440, 50); ctx.curve_to(400, 110, 300, 135, 240, 132); ctx.curve_to(250, 100, 330, 50, 440, 50); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(col)); r = random.Random(3)
+    for _ in range(14): ctx.arc(r.uniform(290, 420), r.uniform(80, 120), r.uniform(3, 6), 0, 2 * math.pi); ctx.fill()
+    # eye + flipper
+    ctx.set_source_rgba(0.02, 0.02, 0.04, 1); ctx.arc(205, 55, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(207, 53, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.8)))
+    ctx.save(); ctx.translate(120, 110); ctx.rotate(0.5 + 0.15 * math.sin(T * 1.5)); _ellipse(ctx, 0, 40, 30, 70); ctx.fill(); ctx.restore()
+    # blowholes bump + highlight
+    ctx.set_source_rgba(1, 1, 1, 0.12); _ellipse(ctx, 60, -120, 220, 22, -0.05); ctx.fill()
+    if harpoon > 0:
+        glow(ctx, 20, -110, 120, (255, 200, 120), 0.6 * harpoon)
+        ctx.set_source_rgba(0.75, 0.75, 0.8, harpoon); ctx.move_to(20, -110); ctx.line_to(70, -170); ctx.line_to(56, -112); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(0.5, 0.35, 0.2, harpoon); ctx.set_line_width(8); ctx.move_to(62, -150); ctx.line_to(90, -200); ctx.stroke()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def gl_shark(ctx, x, y, s, T, a=1.0, flip=False, col=(96, 100, 104)):
+    """Greenland shark: stubby grey-brown body, small fins, tiny dark eye. Facing right; (x, y) = body centre; ~760*s long."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 8 * math.sin(T * 0.7)); ctx.scale(-s if flip else s, s); ctx.push_group()
+    f = math.sin(T * 1.6)
+    ctx.set_source_rgba(*rgb(mul(col, 0.78)))
+    # tail (heterocercal)
+    ctx.save(); ctx.translate(-330, -10); ctx.rotate(0.12 * f)
+    ctx.move_to(20, -20); ctx.curve_to(-40, -50, -80, -100, -95, -120); ctx.curve_to(-85, -60, -70, -10, -60, 10)
+    ctx.curve_to(-75, 40, -85, 60, -90, 70); ctx.curve_to(-50, 50, -10, 30, 20, 25); ctx.close_path(); ctx.fill(); ctx.restore()
+    # body
+    g = cairo.LinearGradient(0, -110, 0, 100); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15))); g.add_color_stop_rgba(0.6, *rgb(col)); g.add_color_stop_rgba(1, *rgb(mul(col, 1.35)))
+    ctx.set_source(g)
+    ctx.move_to(-330, -15); ctx.curve_to(-200, -90, 100, -120, 280, -70)
+    ctx.curve_to(360, -50, 400, -10, 395, 15); ctx.curve_to(385, 50, 320, 80, 240, 85)
+    ctx.curve_to(60, 100, -200, 60, -330, 20); ctx.close_path(); ctx.fill()
+    # fins
+    ctx.set_source_rgba(*rgb(mul(col, 0.8)))
+    for (fx, fy, d) in ((0, -100, -1), (-170, -60, -1)):
+        ctx.move_to(fx - 50, fy + 12); ctx.curve_to(fx - 20, fy - 30 * 1.0, fx + 10, fy - 50, fx + 30, fy - 45); ctx.curve_to(fx + 20, fy - 10, fx + 30, fy + 5, fx + 40, fy + 14); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(170, 70); ctx.rotate(0.6 + 0.12 * f); ctx.move_to(0, 0); ctx.curve_to(-20, 40, -50, 80, -80, 90); ctx.curve_to(-40, 50, -20, 20, -30, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    # gills, mouth, eye
+    ctx.set_source_rgba(0, 0, 0, 0.25); ctx.set_line_width(4)
+    for gx in (200, 222, 244, 266): ctx.move_to(gx, -20); ctx.curve_to(gx - 6, 0, gx - 6, 20, gx, 40); ctx.stroke()
+    ctx.set_source_rgba(0, 0, 0, 0.5); ctx.set_line_width(5); ctx.move_to(385, 35); ctx.curve_to(360, 50, 330, 52, 310, 48); ctx.stroke()
+    ctx.set_source_rgba(0.04, 0.05, 0.08, 1); ctx.arc(335, -20, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.75, 0.85, 1, 0.8); ctx.arc(337, -22, 3, 0, 2 * math.pi); ctx.fill()
+    # speckles
+    r = random.Random(9); ctx.set_source_rgba(0, 0, 0, 0.1)
+    for _ in range(40): ctx.arc(r.uniform(-280, 300), r.uniform(-60, 20), r.uniform(3, 7), 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def clam(ctx, x, y, s, T, a=1.0, rings=1.0, glow_rings=0.0, col=(120, 92, 70)):
+    """Ocean quahog shell seen from the side (rounded, umbo top-left). (x, y) = centre; ~300*s wide.
+    rings 0..1 draws growth rings from the hinge outward; glow_rings 0..1 makes them gold."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.push_group()
+    def outline(k=1.0):
+        ctx.save(); ctx.translate(-60 * (1 - k), -110 * (1 - k)); ctx.scale(k, k)
+        ctx.move_to(-60, -110); ctx.curve_to(-120, -110, -160, -50, -155, 10); ctx.curve_to(-150, 80, -60, 115, 20, 112)
+        ctx.curve_to(110, 108, 160, 60, 155, 0); ctx.curve_to(150, -60, 60, -100, -10, -100); ctx.curve_to(-30, -120, -50, -125, -60, -110)
+        ctx.close_path(); ctx.restore()
+    g = cairo.RadialGradient(-60, -100, 10, -20, 0, 200); g.add_color_stop_rgba(0, *rgb(mul(col, 1.5))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.7)))
+    outline(); ctx.set_source(g); ctx.fill()
+    n = 26; shown = int(n * clamp(rings))
+    ctx.set_line_width(2.4)
+    for i in range(1, shown + 1):
+        k = i / n
+        gc = mix((40, 26, 18), (255, 200, 90), glow_rings)
+        ctx.set_source_rgba(*rgb(gc, 0.35 + 0.45 * glow_rings)); outline(k); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(col, 0.45))); ctx.set_line_width(5); outline(); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.18); _ellipse(ctx, -50, -40, 50, 22, -0.6); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def glass_sponge(ctx, x, y, s, T, a=1.0, grow=1.0, layers=0.0):
+    """Deep-sea glass sponge (Monorhaphis-like): a tall glowing glass stalk anchored in the floor with a sponge body around it.
+    (x, y) = point where the stalk meets the seafloor; ~ 720*s tall at grow=1. layers 0..1 shows growth layers in a cut-away."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.push_group()
+    Hh = 720 * clamp(grow); sway = 8 * math.sin(T * 0.8)
+    glow(ctx, sway * 0.5, -Hh * 0.5, 260, (160, 230, 255), 0.35)
+    # stalk (the giant spicule)
+    g = cairo.LinearGradient(-14, 0, 14, 0); g.add_color_stop_rgba(0, 0.7, 0.9, 1, 0.5); g.add_color_stop_rgba(0.5, 1, 1, 1, 0.95); g.add_color_stop_rgba(1, 0.6, 0.85, 1, 0.5)
+    ctx.set_source(g); ctx.move_to(-12, 30); ctx.curve_to(-12, -Hh * 0.5, -6 + sway, -Hh * 0.8, -4 + sway, -Hh); ctx.line_to(4 + sway, -Hh)
+    ctx.curve_to(6 + sway, -Hh * 0.8, 12, -Hh * 0.5, 12, 30); ctx.close_path(); ctx.fill()
+    # sponge body wrapped around the lower stalk
+    bh = min(Hh, 300)
+    if bh > 20:
+        ctx.move_to(-20, -40); ctx.curve_to(-95, -bh * 0.4, -80, -bh * 0.9, -25, -bh); ctx.line_to(25, -bh)
+        ctx.curve_to(80, -bh * 0.9, 95, -bh * 0.4, 20, -40); ctx.close_path()
+        gb = cairo.LinearGradient(-90, 0, 90, 0); gb.add_color_stop_rgba(0, 0.75, 0.9, 1, 0.25); gb.add_color_stop_rgba(0.5, 0.9, 0.97, 1, 0.45); gb.add_color_stop_rgba(1, 0.75, 0.9, 1, 0.25)
+        ctx.set_source(gb); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, 0.55); ctx.set_line_width(2.5); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, 0.3); ctx.set_line_width(1.5)
+        for i in range(1, 9):
+            yy = -40 - (bh - 40) * i / 9; ww = 20 + 60 * math.sin(math.pi * i / 9.5)
+            ctx.move_to(-ww, yy); ctx.line_to(ww, yy - 15); ctx.move_to(-ww, yy - 15); ctx.line_to(ww, yy); ctx.stroke()
+    # growth layers (cut-away rings)
+    if layers > 0:
+        cy = -Hh * 0.55
+        for i in range(int(12 * layers)):
+            ctx.set_source_rgba(1, 0.85, 0.45, 0.8 - i * 0.05); ctx.set_line_width(2.5); ctx.arc(140, cy, 14 + i * 8, 0, 2 * math.pi); ctx.stroke()
+        ctx.set_source_rgba(1, 0.85, 0.45, 0.7); ctx.set_line_width(2); ctx.move_to(14 + sway, cy); ctx.line_to(140 - 14 - 12 * 8 * layers + 8, cy); ctx.stroke()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def pyramid_icon(ctx, x, y, s, a=1.0, col=(232, 190, 110)):
+    """Pyramid of Giza pictogram, base centre at (x, y), ~300*s wide."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-150, 0); ctx.line_to(0, -170); ctx.line_to(30, 0); ctx.close_path(); ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+    ctx.move_to(30, 0); ctx.line_to(0, -170); ctx.line_to(150, 0); ctx.close_path(); ctx.set_source_rgba(*rgb(mul(col, 0.7), a)); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.12 * a); ctx.set_line_width(2)
+    for k in range(1, 6):
+        yy = -170 * k / 6; ctx.move_to(-150 * (1 - k / 6), yy); ctx.line_to(150 * (1 - k / 6), yy); ctx.stroke()
+    ctx.restore()
+
+def harpoon_icon(ctx, x, y, s, a=1.0, ang=0.0):
+    """Old harpoon / bomb-lance point pictogram, tip at (x, y) pointing right (rotate with ang)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+    ctx.set_source_rgba(0.55, 0.38, 0.22, a); rrect(ctx, -320, -9, 230, 18, 9); ctx.fill()
+    g = cairo.LinearGradient(0, -40, 0, 40); g.add_color_stop_rgba(0, 0.9, 0.9, 0.95, a); g.add_color_stop_rgba(1, 0.55, 0.55, 0.62, a)
+    ctx.set_source(g); ctx.move_to(0, 0); ctx.line_to(-80, -34); ctx.line_to(-62, 0); ctx.line_to(-80, 34); ctx.close_path(); ctx.fill()
+    rrect(ctx, -110, -14, 56, 28, 8); ctx.fill()
+    ctx.restore()

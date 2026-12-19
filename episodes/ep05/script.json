@@ -1,0 +1,705 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Uno de estos *animales",
+      "Uno de estos animales"
+     ],
+     [
+      "nació antes que",
+      "nació antes que"
+     ],
+     [
+      "las !pirámides",
+      "las pirámides"
+     ],
+     [
+      "de *Egipto.",
+      "de Egipto."
+     ]
+    ],
+    [
+     [
+      "Y no es",
+      "Y no es"
+     ],
+     [
+      "un *dinosaurio.",
+      "un dinosaurio."
+     ]
+    ],
+    [
+     [
+      "Los *5 animales",
+      "Hoy te muestro los cinco animales"
+     ],
+     [
+      "que más *años *viven…",
+      "que más años viven..."
+     ]
+    ],
+    [
+     [
+      "y el *número *uno",
+      "y el número uno"
+     ],
+     [
+      "casi *nadie lo *conoce.",
+      "casi nadie lo conoce."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tortuga",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "la tortuga !gigante.",
+      "la tortuga gigante."
+     ]
+    ],
+    [
+     [
+      "Se llama *Jonathan,",
+      "Se llama Jonathan,"
+     ],
+     [
+      "y vive en la isla",
+      "y vive en la isla"
+     ],
+     [
+      "de *Santa *Elena,",
+      "de Santa Elena,"
+     ],
+     [
+      "en medio del *Atlántico.",
+      "en medio del océano Atlántico."
+     ]
+    ],
+    [
+     [
+      "Nació alrededor",
+      "Nació alrededor"
+     ],
+     [
+      "de *1832.",
+      "de mil ochocientos treinta y dos."
+     ]
+    ],
+    [
+     [
+      "Este mes cumplió",
+      "Este mes cumplió"
+     ],
+     [
+      "*194 *años.",
+      "ciento noventa y cuatro años."
+     ]
+    ],
+    [
+     [
+      "Es el animal *terrestre",
+      "Es el animal terrestre"
+     ],
+     [
+      "*vivo más *viejo",
+      "vivo más viejo"
+     ],
+     [
+      "del *mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Hay una *foto *suya",
+      "Hay una foto suya"
+     ],
+     [
+      "de *1886…",
+      "de mil ochocientos ochenta y seis..."
+     ],
+     [
+      "y ya era *adulto.",
+      "y ya era adulto."
+     ]
+    ],
+    [
+     [
+      "Ha visto pasar",
+      "Ha visto pasar"
+     ],
+     [
+      "a más de *30",
+      "a más de treinta"
+     ],
+     [
+      "*gobernadores",
+      "gobernadores"
+     ],
+     [
+      "de su *isla.",
+      "de su isla."
+     ]
+    ],
+    [
+     [
+      "Pero en el *mar…",
+      "Pero en el mar..."
+     ]
+    ],
+    [
+     [
+      "hay animales",
+      "hay animales"
+     ],
+     [
+      "que lo *superan.",
+      "que lo superan."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ballena",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "la ballena de !Groenlandia.",
+      "la ballena de Groenlandia."
+     ]
+    ],
+    [
+     [
+      "Vive en las aguas",
+      "Vive en las aguas"
+     ],
+     [
+      "*heladas del *Ártico.",
+      "heladas del Ártico."
+     ]
+    ],
+    [
+     [
+      "Los científicos",
+      "Los científicos"
+     ],
+     [
+      "estudiaron sus *ojos…",
+      "estudiaron sus ojos..."
+     ]
+    ],
+    [
+     [
+      "y una tenía",
+      "y una tenía"
+     ],
+     [
+      "unos *211 *años.",
+      "unos doscientos once años."
+     ]
+    ],
+    [
+     [
+      "Es el *mamífero",
+      "Es el mamífero"
+     ],
+     [
+      "más *longevo",
+      "más longevo"
+     ],
+     [
+      "que se *conoce.",
+      "que se conoce."
+     ]
+    ],
+    [
+     [
+      "Y hay una",
+      "Y hay una"
+     ],
+     [
+      "*prueba *increíble:",
+      "prueba increíble:"
+     ]
+    ],
+    [
+     [
+      "en *2007, dentro",
+      "en dos mil siete, dentro"
+     ],
+     [
+      "de una *ballena,",
+      "de una ballena,"
+     ],
+     [
+      "encontraron la punta",
+      "encontraron la punta"
+     ],
+     [
+      "de un *arpón…",
+      "de un arpón..."
+     ]
+    ],
+    [
+     [
+      "disparado hacia *1890.",
+      "disparado hacia mil ochocientos noventa."
+     ]
+    ],
+    [
+     [
+      "Esa ballena *cargó",
+      "Esa ballena cargó"
+     ],
+     [
+      "ese arpón",
+      "ese arpón"
+     ],
+     [
+      "más de *un *siglo.",
+      "más de un siglo."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que el *siguiente",
+      "que el siguiente"
+     ],
+     [
+      "es todavía",
+      "es todavía"
+     ],
+     [
+      "más *viejo.",
+      "más viejo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tiburon",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el tiburón de !Groenlandia.",
+      "el tiburón de Groenlandia."
+     ]
+    ],
+    [
+     [
+      "Para saber su *edad,",
+      "Para saber su edad,"
+     ],
+     [
+      "los científicos usaron",
+      "los científicos usaron"
+     ],
+     [
+      "el *centro de",
+      "el centro de"
+     ],
+     [
+      "sus *ojos.",
+      "sus ojos."
+     ]
+    ],
+    [
+     [
+      "El más *grande,",
+      "El más grande,"
+     ],
+     [
+      "de *5 *metros,",
+      "de cinco metros,"
+     ],
+     [
+      "tendría unos",
+      "tendría unos"
+     ],
+     [
+      "*400 *años.",
+      "cuatrocientos años."
+     ]
+    ],
+    [
+     [
+      "Como *mínimo,",
+      "Como mínimo,"
+     ],
+     [
+      "*272.",
+      "doscientos setenta y dos."
+     ]
+    ],
+    [
+     [
+      "Crece apenas",
+      "Crece apenas"
+     ],
+     [
+      "*1 *centímetro",
+      "un centímetro"
+     ],
+     [
+      "por *año.",
+      "por año."
+     ]
+    ],
+    [
+     [
+      "Y las *hembras",
+      "Y las hembras"
+     ],
+     [
+      "tienen *crías",
+      "empiezan a tener crías"
+     ],
+     [
+      "a los *150 *años.",
+      "a los ciento cincuenta años."
+     ]
+    ],
+    [
+     [
+      "Es el *vertebrado",
+      "Es el vertebrado"
+     ],
+     [
+      "que más *vive",
+      "que más vive"
+     ],
+     [
+      "en el *planeta.",
+      "en el planeta."
+     ]
+    ],
+    [
+     [
+      "Pero el número *dos",
+      "Pero el número dos"
+     ],
+     [
+      "rompe todos",
+      "rompe todos"
+     ],
+     [
+      "los *récords…",
+      "los récords..."
+     ]
+    ],
+    [
+     [
+      "y ni siquiera",
+      "y ni siquiera"
+     ],
+     [
+      "tiene *cabeza.",
+      "tiene cabeza."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "almeja",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "una !almeja.",
+      "una almeja."
+     ]
+    ],
+    [
+     [
+      "Sí, una *almeja.",
+      "Sí, una almeja."
+     ]
+    ],
+    [
+     [
+      "En *2006, la sacaron",
+      "En dos mil seis, la sacaron"
+     ],
+     [
+      "del mar en *Islandia.",
+      "del mar en Islandia."
+     ]
+    ],
+    [
+     [
+      "Contaron los *anillos",
+      "Contaron los anillos"
+     ],
+     [
+      "de su *concha,",
+      "de su concha,"
+     ],
+     [
+      "como los de",
+      "como los de"
+     ],
+     [
+      "un *árbol…",
+      "un árbol..."
+     ]
+    ],
+    [
+     [
+      "y tenía",
+      "y tenía"
+     ],
+     [
+      "*507 *años.",
+      "quinientos siete años."
+     ]
+    ],
+    [
+     [
+      "Nació en *1499,",
+      "Nació en mil cuatrocientos noventa y nueve,"
+     ],
+     [
+      "poco después de",
+      "poco después de"
+     ],
+     [
+      "que *Colón llegara",
+      "que Colón llegara"
+     ],
+     [
+      "a *América.",
+      "a América."
+     ]
+    ],
+    [
+     [
+      "La llamaron *Ming,",
+      "La llamaron Ming,"
+     ],
+     [
+      "como la *dinastía *china",
+      "como la dinastía china"
+     ],
+     [
+      "de esa *época.",
+      "de esa época."
+     ]
+    ],
+    [
+     [
+      "Lo *triste:",
+      "Lo triste:"
+     ]
+    ],
+    [
+     [
+      "murió durante",
+      "murió durante"
+     ],
+     [
+      "el *estudio,",
+      "el estudio,"
+     ],
+     [
+      "antes de que supieran",
+      "antes de que supieran"
+     ],
+     [
+      "su *edad.",
+      "su edad."
+     ]
+    ],
+    [
+     [
+      "Pero el número *uno…",
+      "Pero el número uno..."
+     ]
+    ],
+    [
+     [
+      "juega en *otra *liga.",
+      "juega en otra liga."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "esponja",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "la esponja de !vidrio.",
+      "la esponja de vidrio."
+     ]
+    ],
+    [
+     [
+      "Sí: las *esponjas",
+      "Sí: las esponjas"
+     ],
+     [
+      "también son *animales.",
+      "también son animales."
+     ]
+    ],
+    [
+     [
+      "En el mar",
+      "En el mar"
+     ],
+     [
+      "de *China *Oriental,",
+      "de China Oriental,"
+     ],
+     [
+      "a más de",
+      "a más de"
+     ],
+     [
+      "*1000 *metros de",
+      "mil metros de"
+     ],
+     [
+      "*profundidad,",
+      "profundidad,"
+     ],
+     [
+      "encontraron el *esqueleto",
+      "encontraron el esqueleto"
+     ],
+     [
+      "de una.",
+      "de una."
+     ]
+    ],
+    [
+     [
+      "Medía más de",
+      "Medía más de"
+     ],
+     [
+      "*2 *metros…",
+      "dos metros..."
+     ]
+    ],
+    [
+     [
+      "y crecía por *capas,",
+      "y crecía por capas,"
+     ],
+     [
+      "como un *árbol.",
+      "como un árbol."
+     ]
+    ],
+    [
+     [
+      "Los científicos *calcularon",
+      "Los científicos calcularon"
+     ],
+     [
+      "que vivió unos",
+      "que vivió unos"
+     ],
+     [
+      "*11.000 *años.",
+      "once mil años."
+     ]
+    ],
+    [
+     [
+      "Nació antes que",
+      "Nació antes que"
+     ],
+     [
+      "las *pirámides…",
+      "las pirámides..."
+     ]
+    ],
+    [
+     [
+      "y antes de que",
+      "y antes de que"
+     ],
+     [
+      "existiera la *escritura.",
+      "existiera la escritura."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "!sorprendió *más?",
+      "sorprendió más?"
+     ]
+    ],
+    [
+     [
+      "Te leo en los",
+      "Te leo en los"
+     ],
+     [
+      "*comentarios.",
+      "comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme para",
+      "Sígueme para"
+     ],
+     [
+      "más *datos.",
+      "más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
