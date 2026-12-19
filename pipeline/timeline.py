@@ -32,10 +32,32 @@ start, end = segs[0][0], segs[-1][1]
 
 sents = [(si, sent) for si, sc in enumerate(S["scenes"]) for sent in sc["sentences"]]
 n = len(sents)
-gaps = sorted(((segs[k + 1][0] - segs[k][1], segs[k][1], segs[k + 1][0]) for k in range(len(segs) - 1)), reverse=True)
-cuts = sorted((g[1], g[2]) for g in gaps[:n - 1] if g[0] >= 0.12)
-if len(cuts) == n - 1:
-    spans = [(start if i == 0 else cuts[i - 1][1], end if i == n - 1 else cuts[i][0]) for i in range(n)]
+# Dynamic programming: split the run of speech segments into n sentences so that each sentence's duration
+# matches its expected length (characters x speaking rate), preferring to cut at long pauses.
+segs = [s for s in segs if s[1] - s[0] >= 0.04]
+K = len(segs)
+chars = [max(1, sum(len(sp) for _, sp in sent)) for _, sent in sents]
+speech = sum(b - a for a, b in segs); rate = speech / sum(chars)
+gap_after = [segs[k + 1][0] - segs[k][1] for k in range(K - 1)] + [1.0]
+INF = float("inf")
+if K >= n:
+    dp = [[INF] * (K + 1) for _ in range(n + 1)]; back = [[0] * (K + 1) for _ in range(n + 1)]
+    dp[0][0] = 0.0
+    for i in range(1, n + 1):
+        exp_ = rate * chars[i - 1]
+        for j in range(i, K - (n - i) + 1):          # sentence i ends at segment j-1
+            best, arg = INF, 0
+            for a in range(i - 1, j):                  # sentence i starts at segment a
+                if dp[i - 1][a] == INF: continue
+                spk = sum(segs[q][1] - segs[q][0] for q in range(a, j))
+                c = dp[i - 1][a] + ((spk - exp_) / (exp_ + 0.3)) ** 2 - 1.5 * min(gap_after[j - 1], 0.8)
+                if c < best: best, arg = c, a
+            dp[i][j], back[i][j] = best, arg
+    bounds_idx = []; j = K
+    for i in range(n, 0, -1):
+        a = back[i][j]; bounds_idx.append((a, j)); j = a
+    bounds_idx.reverse()
+    spans = [(segs[a][0], segs[b - 1][1]) for a, b in bounds_idx]
     method = "pauses"
 else:  # fallback: split by character count
     lens = [sum(len(s) for _, s in sent) for _, sent in sents]; tot = sum(lens); acc = 0; spans = []

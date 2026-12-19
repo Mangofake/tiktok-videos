@@ -514,10 +514,10 @@ def drop(ctx, x, y, s, col, a=1.0):
 def tag(ctx, x, y, text, col, a):
     """Small text tag with a dot, for pointing at parts of an animal."""
     if a <= 0: return
-    font(ctx, 26, True); w = spaced_w(ctx, text, 2) + 36
-    ctx.set_source_rgba(0.04, 0.05, 0.07, 0.7 * a); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.fill()
-    ctx.set_source_rgba(*rgb(col, 0.9 * a)); ctx.set_line_width(2); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.stroke()
-    ctx.set_source_rgba(1, 1, 1, a); spaced(ctx, text, x - w / 2 + 18, y + 9, 2)
+    font(ctx, 34, True); w = spaced_w(ctx, text, 2) + 48
+    ctx.set_source_rgba(0.04, 0.05, 0.07, 0.72 * a); rrect(ctx, x - w / 2, y - 29, w, 58, 29); ctx.fill()
+    ctx.set_source_rgba(*rgb(col, 0.9 * a)); ctx.set_line_width(2.5); rrect(ctx, x - w / 2, y - 29, w, 58, 29); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); spaced(ctx, text, x - w / 2 + 24, y + 12, 2)
 
 def chapter_bar(ctx, t, idx, total, col=(240, 190, 90), a=1.0, y=255):
     """Progress strip for countdowns: `total` segments, segment `idx` (0-based) filling as the item plays.
@@ -538,4 +538,200 @@ def big_number(ctx, t, t0, txt, col, y=760, size=230):
     ctx.save(); ctx.translate(W / 2, y); ctx.scale(s, s)
     glow(ctx, 0, -size * 0.2, size * 1.1, col, 0.45 * a)
     font(ctx, size, True); ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(-tw(ctx, txt) / 2, size * 0.35); ctx.show_text(txt)
+    ctx.restore()
+
+# ---------------------------------------------------------------- ep03 animals: axolotl, mantis shrimp, tardigrade, jellyfish (+ icons)
+def _ellipse(ctx, x, y, rx, ry, rot=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(rx, ry); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+
+def axolotl(ctx, x, y, s, T, leg_grow=1.0, col=(246, 170, 190), gill=(226, 70, 120)):
+    """Side view, facing right. (x, y) = belly centre. leg_grow 0..1 scales the near front leg (regrowth)."""
+    ctx.save(); ctx.translate(x, y + 5 * math.sin(T * 1.8)); ctx.scale(s, s)
+    sw = math.sin(T * 2.4)
+    dark = mul(col, 0.85)
+    # tail fin
+    ctx.set_source_rgba(*rgb(mul(col, 0.95), 0.9))
+    ctx.move_to(-120, -20); ctx.curve_to(-200, -60 + 20 * sw, -300, -40 + 30 * sw, -330, 0 + 25 * sw)
+    ctx.curve_to(-300, 30 + 25 * sw, -200, 40 + 15 * sw, -120, 25); ctx.close_path(); ctx.fill()
+    # far legs
+    for lx in (-80, 70):
+        ctx.set_source_rgba(*rgb(dark)); _ellipse(ctx, lx + 6, 40, 16, 34, 0.35 * math.sin(T * 3 + lx)); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -60, 0, 50); g.add_color_stop_rgba(0, *rgb(mul(col, 1.05))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.9)))
+    ctx.set_source(g); _ellipse(ctx, -10, 0, 150, 48); ctx.fill()
+    # head
+    _ellipse(ctx, 150, -18, 78, 62); ctx.fill()
+    # gills (3 frilly stalks), behind the eye
+    for k, (gx, gy, ang) in enumerate(((95, -70, -2.3), (90, -50, -2.75), (100, -20, 2.9))):
+        a = ang + 0.12 * math.sin(T * 3 + k)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(gill)); ctx.set_line_width(12)
+        ex, ey = gx + 75 * math.cos(a), gy + 75 * math.sin(a)
+        ctx.move_to(gx, gy); ctx.line_to(ex, ey); ctx.stroke()
+        for f in range(4):
+            u = 0.35 + f * 0.2; fx, fy = gx + (ex - gx) * u, gy + (ey - gy) * u
+            ctx.set_line_width(6)
+            for sgn in (-1, 1):
+                ctx.move_to(fx, fy); ctx.line_to(fx + 16 * math.cos(a + sgn * 1.2), fy + 16 * math.sin(a + sgn * 1.2)); ctx.stroke()
+    # face
+    ctx.set_source_rgba(0.12, 0.08, 0.1, 1); ctx.arc(185, -35, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(188, -38, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.55))); ctx.set_line_width(4)
+    ctx.move_to(170, 10); ctx.curve_to(195, 22, 215, 15, 224, 2); ctx.stroke()
+    ctx.set_source_rgba(1, 0.6, 0.7, 0.45); ctx.arc(165, 4, 10, 0, 2 * math.pi); ctx.fill()
+    # near legs (front one regrows)
+    for lx, grow in ((-75, 1.0), (75, leg_grow)):
+        if grow <= 0.02: continue
+        ctx.save(); ctx.translate(lx, 30); ctx.rotate(0.35 * math.sin(T * 3 + lx)); ctx.scale(grow, grow)
+        ctx.set_source_rgba(*rgb(col)); _ellipse(ctx, 0, 22, 17, 36); ctx.fill()
+        for f in (-12, -4, 4, 12): ctx.arc(f, 58, 5, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+        if grow < 1: glow(ctx, x + 0, y, 0, col, 0)
+    ctx.restore()
+
+MANTIS = [(60, 170, 90), (40, 150, 160), (60, 110, 210), (130, 80, 190), (230, 120, 60), (240, 180, 60)]
+
+def mantis_shrimp(ctx, x, y, s, T, punch=0.0):
+    """Side view, facing right. punch 0..1 extends the club arm. (x, y) = body centre."""
+    ctx.save(); ctx.translate(x, y + 4 * math.sin(T * 2)); ctx.scale(s, s)
+    # legs/swimmerets
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(7)
+    for k in range(6):
+        lx = -150 + k * 32; ctx.set_source_rgba(*rgb(MANTIS[4], 0.9))
+        ctx.move_to(lx, 25); ctx.line_to(lx + 8 * math.sin(T * 6 + k), 58); ctx.stroke()
+    # tail fan
+    for k, ang in enumerate((-0.5, -0.15, 0.2, 0.55)):
+        ctx.save(); ctx.translate(-215, 0); ctx.rotate(math.pi + ang); ctx.set_source_rgba(*rgb(MANTIS[(k + 2) % 6]))
+        _ellipse(ctx, 40, 0, 45, 15); ctx.fill(); ctx.restore()
+    # segmented body (rainbow)
+    for k in range(7):
+        sx = -190 + k * 50; c = MANTIS[k % 6]
+        g = cairo.LinearGradient(0, -45, 0, 35); g.add_color_stop_rgba(0, *rgb(mul(c, 1.15))); g.add_color_stop_rgba(1, *rgb(mul(c, 0.75)))
+        ctx.set_source(g); _ellipse(ctx, sx, 0, 34, 40 - abs(k - 4) * 3); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(3); ctx.move_to(sx + 28, -30); ctx.line_to(sx + 28, 30); ctx.stroke()
+    # head + eye stalks
+    ctx.set_source_rgba(*rgb(MANTIS[0])); _ellipse(ctx, 160, -10, 45, 34); ctx.fill()
+    for ex, ph in ((185, 0), (170, 1.7)):
+        ctx.set_source_rgba(*rgb(MANTIS[1])); ctx.set_line_width(9); ctx.move_to(ex - 10, -35); ctx.line_to(ex, -70 + 4 * math.sin(T * 2 + ph)); ctx.stroke()
+        ctx.set_source_rgba(*rgb((90, 200, 120))); _ellipse(ctx, ex, -80 + 4 * math.sin(T * 2 + ph), 15, 10, 0.4); ctx.fill()
+        ctx.set_source_rgba(0.1, 0.1, 0.12, 1); ctx.set_line_width(2.5); ctx.move_to(ex - 13, -80 + 4 * math.sin(T * 2 + ph)); ctx.line_to(ex + 13, -80 + 4 * math.sin(T * 2 + ph)); ctx.stroke()
+    # antennae
+    ctx.set_source_rgba(*rgb(MANTIS[5], 0.9)); ctx.set_line_width(3)
+    for k in range(2):
+        ctx.move_to(195, -20); ctx.curve_to(240, -60 - 20 * k, 270, -90 + 10 * math.sin(T * 3 + k), 300, -110 + 15 * k); ctx.stroke()
+    # club arm: folded (punch 0) -> extended (punch 1)
+    p = clamp(punch)
+    sx, sy = 170, 20
+    a1 = lerp(2.2, 0.15, p); a2 = lerp(-2.5, 0.0, p)
+    ex, ey = sx + 70 * math.cos(a1), sy + 70 * math.sin(a1)
+    cx, cy = ex + 60 * math.cos(a1 + a2), ey + 60 * math.sin(a1 + a2)
+    ctx.set_source_rgba(*rgb(MANTIS[4])); ctx.set_line_width(20); ctx.move_to(sx, sy); ctx.line_to(ex, ey); ctx.stroke()
+    ctx.set_line_width(16); ctx.move_to(ex, ey); ctx.line_to(cx, cy); ctx.stroke()
+    ctx.set_source_rgba(*rgb(MANTIS[5])); ctx.arc(cx, cy, 20, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    return (x + cx * s, y + cy * s)
+
+def tardigrade(ctx, x, y, s, T, rot=0.0, col=(196, 178, 150)):
+    """Chubby 'water bear', side view facing right, 4 visible stubby legs with claws."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    for k, lx in enumerate((-110, -40, 30, 95)):
+        sw = 10 * math.sin(T * 4 + k * 1.3)
+        ctx.set_source_rgba(*rgb(mul(col, 0.8))); _ellipse(ctx, lx + sw * 0.4, 55, 22, 30); ctx.fill()
+        ctx.set_source_rgba(0.25, 0.2, 0.18, 1); ctx.set_line_width(4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for c in (-8, 0, 8): ctx.move_to(lx + sw * 0.4 + c, 80); ctx.line_to(lx + sw * 0.4 + c + 5, 92); ctx.stroke()
+    g = cairo.LinearGradient(0, -80, 0, 60); g.add_color_stop_rgba(0, *rgb(mul(col, 1.12))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.85)))
+    ctx.set_source(g)
+    for k, (bx, r) in enumerate(((-130, 52), (-70, 62), (-5, 66), (60, 62), (115, 50))):
+        _ellipse(ctx, bx, -5, r, r * 1.05); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.12); ctx.set_line_width(3)
+    for bx in (-100, -38, 28, 88): ctx.move_to(bx, -60); ctx.curve_to(bx - 6, -20, bx - 6, 20, bx, 45); ctx.stroke()
+    ctx.set_source(g); _ellipse(ctx, 160, -10, 30, 26); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.7))); ctx.arc(188, -8, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.08, 0.08, 1); ctx.arc(150, -22, 5, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def jellyfish(ctx, x, y, s, T, a=1.0, shrink=0.0):
+    """Translucent 'immortal jellyfish' (red stomach). shrink 0..1 curls it into a ball."""
+    k = 1 - 0.65 * clamp(shrink)
+    ctx.save(); ctx.translate(x, y + 10 * math.sin(T * 1.5)); ctx.scale(s * k, s * k)
+    pulse = 1 + 0.06 * math.sin(T * 3)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(18):
+        tx = -95 + i * 11; L = (230 + 40 * math.sin(i)) * (1 - 0.8 * clamp(shrink))
+        ctx.set_source_rgba(1, 0.95, 0.95, 0.55 * a); ctx.set_line_width(3)
+        ctx.move_to(tx * pulse, 20)
+        ctx.curve_to(tx + 25 * math.sin(T * 2 + i), 20 + L * 0.35, tx - 25 * math.sin(T * 2 + i + 1), 20 + L * 0.7, tx + 15 * math.sin(T * 2.4 + i), 20 + L)
+        ctx.stroke()
+    g = cairo.RadialGradient(0, -40, 10, 0, -20, 140)
+    g.add_color_stop_rgba(0, 1, 0.85, 0.9, 0.55 * a); g.add_color_stop_rgba(1, 0.75, 0.85, 1, 0.18 * a)
+    ctx.set_source(g)
+    ctx.move_to(-115 * pulse, 20); ctx.curve_to(-120 * pulse, -150, 120 * pulse, -150, 115 * pulse, 20)
+    ctx.curve_to(60, 35, -60, 35, -115 * pulse, 20); ctx.close_path(); ctx.fill_preserve()
+    ctx.set_source_rgba(1, 1, 1, 0.6 * a); ctx.set_line_width(3); ctx.stroke()
+    glow(ctx, 0, -35, 70, (230, 40, 60), 0.5 * a)
+    ctx.set_source_rgba(0.9, 0.15, 0.2, 0.95 * a); _ellipse(ctx, 0, -35, 32, 40); ctx.fill()
+    ctx.restore()
+
+def polyp(ctx, x, y, s, T, a=1.0):
+    """Tiny polyp: a stalk on the seafloor with a crown of tentacles."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.set_source_rgba(0.95, 0.75, 0.8, a); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(0, 0); ctx.curve_to(10 * math.sin(T), -60, -10 * math.sin(T + 1), -110, 0, -150); ctx.stroke()
+    ctx.set_source_rgba(0.9, 0.2, 0.3, a); _ellipse(ctx, 0, -160, 18, 22); ctx.fill()
+    ctx.set_source_rgba(1, 0.92, 0.95, 0.9 * a); ctx.set_line_width(4)
+    for i in range(10):
+        ang = -math.pi / 2 + (i - 4.5) * 0.3 + 0.08 * math.sin(T * 2 + i)
+        ctx.move_to(0, -175); ctx.line_to(55 * math.cos(ang), -175 + 55 * math.sin(ang)); ctx.stroke()
+    ctx.restore()
+
+def infinity(ctx, x, y, s, col, a=1.0, prog=1.0, width=16):
+    """Animated lemniscate (draws itself as prog goes 0..1)."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    n = max(2, int(120 * clamp(prog)))
+    for i in range(n):
+        th = 2 * math.pi * i / 120; d = 1 + math.sin(th) ** 2
+        px, py = 100 * math.cos(th) / d, 100 * math.sin(th) * math.cos(th) / d
+        (ctx.move_to if i == 0 else ctx.line_to)(px, py)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(width); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.restore()
+
+def stars(ctx, T, n=90, seed=21):
+    r = random.Random(seed)
+    for i in range(n):
+        x, y, rad = r.uniform(0, W), r.uniform(0, H * 0.8), r.uniform(1, 3)
+        ctx.set_source_rgba(1, 1, 1, 0.35 + 0.35 * math.sin(T * 2 + i)); ctx.arc(x, y, rad, 0, 2 * math.pi); ctx.fill()
+
+def brain_icon(ctx, x, y, s, col, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.set_source_rgba(*rgb(col, a))
+    for (bx, by, r) in ((-30, -10, 34), (5, -25, 34), (35, -5, 32), (-15, 18, 30), (25, 20, 28)): ctx.arc(bx, by, r, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.25 * a); ctx.set_line_width(4)
+    ctx.move_to(0, -50); ctx.curve_to(-8, -20, 8, 10, 0, 45); ctx.stroke()
+    ctx.restore()
+
+def spine_icon(ctx, x, y, s, col, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.set_source_rgba(*rgb(col, a))
+    for k in range(6): rrect(ctx, -22 + 3 * math.sin(k), -75 + k * 26, 44, 20, 7); ctx.fill()
+    ctx.restore()
+
+def eye_icon(ctx, x, y, s, openness, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-70, 0); ctx.curve_to(-35, -45 * openness, 35, -45 * openness, 70, 0)
+    ctx.curve_to(35, 45 * openness, -35, 45 * openness, -70, 0); ctx.close_path()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.fill_preserve(); ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(4); ctx.stroke()
+    if openness > 0.2:
+        ctx.set_source_rgba(0.2, 0.45, 0.7, a); ctx.arc(0, 0, 24 * openness, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, a); ctx.arc(0, 0, 11 * openness, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def crack(ctx, x, y, s, prog, a=1.0, seed=4):
+    """Glass pane with cracks spreading from the centre (prog 0..1)."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.set_source_rgba(0.75, 0.9, 1, 0.12 * a); rrect(ctx, -170, -120, 340, 240, 10); ctx.fill()
+    ctx.set_source_rgba(0.85, 0.95, 1, 0.6 * a); ctx.set_line_width(3); rrect(ctx, -170, -120, 340, 240, 10); ctx.stroke()
+    r = random.Random(seed); ctx.set_line_width(2.5)
+    for i in range(11):
+        ang = i / 11 * 2 * math.pi + r.uniform(-0.2, 0.2); px, py = 0, 0; L = r.uniform(90, 190) * clamp(prog)
+        ctx.move_to(0, 0)
+        for k in range(4):
+            ang += r.uniform(-0.4, 0.4); px += L / 4 * math.cos(ang); py += L / 4 * math.sin(ang) * 0.75; ctx.line_to(px, py)
+        ctx.stroke()
     ctx.restore()

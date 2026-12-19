@@ -1,0 +1,757 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Existe un animal",
+      "Existe un animal"
+     ],
+     [
+      "que cuando *envejece…",
+      "que, cuando envejece..."
+     ]
+    ],
+    [
+     [
+      "vuelve a ser !joven.",
+      "vuelve a ser joven."
+     ]
+    ],
+    [
+     [
+      "Y no es",
+      "Y no es"
+     ],
+     [
+      "ciencia *ficción.",
+      "ciencia ficción."
+     ]
+    ],
+    [
+     [
+      "Hoy te muestro",
+      "Hoy te muestro"
+     ],
+     [
+      "*5 animales",
+      "cinco animales"
+     ],
+     [
+      "con *superpoderes *reales…",
+      "con superpoderes reales..."
+     ]
+    ],
+    [
+     [
+      "y el número *uno",
+      "y el número uno,"
+     ],
+     [
+      "literalmente",
+      "literalmente,"
+     ],
+     [
+      "podría vivir",
+      "podría vivir"
+     ],
+     [
+      "para !siempre.",
+      "para siempre."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ajolote",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el !ajolote.",
+      "el ajolote."
+     ]
+    ],
+    [
+     [
+      "Si pierde una *pata,",
+      "Si pierde una pata,"
+     ],
+     [
+      "le vuelve a crecer",
+      "le vuelve a crecer"
+     ],
+     [
+      "*completa:",
+      "completa:"
+     ]
+    ],
+    [
+     [
+      "*huesos,",
+      "huesos,"
+     ],
+     [
+      "*músculos,",
+      "músculos,"
+     ],
+     [
+      "*nervios…",
+      "nervios..."
+     ],
+     [
+      "¡y hasta los *dedos!",
+      "y hasta los dedos."
+     ]
+    ],
+    [
+     [
+      "Pero no se",
+      "Pero no se"
+     ],
+     [
+      "queda ahí:",
+      "queda ahí:"
+     ]
+    ],
+    [
+     [
+      "también regenera",
+      "también puede regenerar"
+     ],
+     [
+      "partes de su *corazón,",
+      "partes de su corazón,"
+     ],
+     [
+      "de su *médula *espinal…",
+      "de su médula espinal..."
+     ]
+    ],
+    [
+     [
+      "¡e incluso",
+      "e incluso"
+     ],
+     [
+      "de su !cerebro!",
+      "de su cerebro."
+     ]
+    ],
+    [
+     [
+      "Y lo hace",
+      "Y lo hace"
+     ],
+     [
+      "sin dejar *cicatriz.",
+      "sin dejar cicatriz."
+     ]
+    ],
+    [
+     [
+      "En libertad",
+      "En libertad"
+     ],
+     [
+      "solo vive en los canales",
+      "solo vive en los canales"
+     ],
+     [
+      "de *Xochimilco,",
+      "de Xochimilco,"
+     ],
+     [
+      "en la *Ciudad *de *México.",
+      "en la Ciudad de México."
+     ]
+    ],
+    [
+     [
+      "Pero eso *no *es *nada",
+      "Pero eso no es nada"
+     ],
+     [
+      "comparado con",
+      "comparado con"
+     ],
+     [
+      "el *siguiente.",
+      "el siguiente."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pulpo",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el !pulpo.",
+      "el pulpo."
+     ]
+    ],
+    [
+     [
+      "Tiene *tres *corazones",
+      "Tiene tres corazones"
+     ],
+     [
+      "y sangre *azul…",
+      "y sangre azul..."
+     ]
+    ],
+    [
+     [
+      "pero su verdadero",
+      "pero su verdadero"
+     ],
+     [
+      "superpoder",
+      "superpoder"
+     ],
+     [
+      "es el !camuflaje.",
+      "es el camuflaje."
+     ]
+    ],
+    [
+     [
+      "Puede cambiar",
+      "Puede cambiar"
+     ],
+     [
+      "de *color y *patrón",
+      "de color y de patrón"
+     ],
+     [
+      "en *un *quinto",
+      "en una quinta parte"
+     ],
+     [
+      "de *segundo.",
+      "de segundo."
+     ]
+    ],
+    [
+     [
+      "¡Más rápido",
+      "Más rápido"
+     ],
+     [
+      "que un *parpadeo!",
+      "que un parpadeo."
+     ]
+    ],
+    [
+     [
+      "Y aquí viene",
+      "Y aquí viene"
+     ],
+     [
+      "lo *raro:",
+      "lo raro:"
+     ]
+    ],
+    [
+     [
+      "los científicos creen",
+      "los científicos creen"
+     ],
+     [
+      "que el pulpo",
+      "que el pulpo"
+     ],
+     [
+      "*no *ve *colores.",
+      "no ve los colores."
+     ]
+    ],
+    [
+     [
+      "Aun así,",
+      "Aun así,"
+     ],
+     [
+      "se camufla",
+      "se camufla"
+     ],
+     [
+      "casi a la *perfección.",
+      "casi a la perfección."
+     ]
+    ],
+    [
+     [
+      "Y si crees",
+      "Y si crees"
+     ],
+     [
+      "que eso es increíble…",
+      "que eso es increíble..."
+     ]
+    ],
+    [
+     [
+      "espera al",
+      "espera al"
+     ],
+     [
+      "número !tres.",
+      "número tres."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "mantis",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el !camarón *mantis.",
+      "el camarón mantis."
+     ]
+    ],
+    [
+     [
+      "Mide unos",
+      "Mide unos"
+     ],
+     [
+      "*10 *centímetros…",
+      "diez centímetros..."
+     ]
+    ],
+    [
+     [
+      "y tiene el golpe",
+      "y tiene el golpe"
+     ],
+     [
+      "*más *rápido",
+      "más rápido"
+     ],
+     [
+      "de la *naturaleza.",
+      "de la naturaleza."
+     ]
+    ],
+    [
+     [
+      "Su garra sale disparada",
+      "Su garra sale disparada"
+     ],
+     [
+      "a unos *80 *km/h,",
+      "a unos ochenta kilómetros por hora,"
+     ],
+     [
+      "en menos de",
+      "en menos de"
+     ],
+     [
+      "*3 *milésimas",
+      "tres milésimas"
+     ],
+     [
+      "de segundo.",
+      "de segundo."
+     ]
+    ],
+    [
+     [
+      "Golpea tan rápido",
+      "Golpea tan rápido"
+     ],
+     [
+      "que hace *hervir",
+      "que hace hervir"
+     ],
+     [
+      "el agua",
+      "el agua"
+     ],
+     [
+      "frente a él.",
+      "frente a él."
+     ]
+    ],
+    [
+     [
+      "Se forman *burbujas",
+      "Se forman burbujas"
+     ],
+     [
+      "que *explotan…",
+      "que explotan..."
+     ],
+     [
+      "¡y sueltan",
+      "y hasta sueltan"
+     ],
+     [
+      "*destellos *de *luz!",
+      "pequeños destellos de luz."
+     ]
+    ],
+    [
+     [
+      "Uno de ellos,",
+      "Uno de ellos,"
+     ],
+     [
+      "en un acuario,",
+      "en un acuario,"
+     ],
+     [
+      "rompió el !vidrio",
+      "rompió el vidrio"
+     ],
+     [
+      "de su pecera.",
+      "de su pecera."
+     ]
+    ],
+    [
+     [
+      "Pero el número *dos",
+      "Pero el número dos"
+     ],
+     [
+      "sobrevivió a algo",
+      "sobrevivió a algo"
+     ],
+     [
+      "*mucho *peor.",
+      "mucho peor."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tardigrado",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !tardígrado,",
+      "el tardígrado,"
+     ],
+     [
+      "o *oso *de *agua.",
+      "u oso de agua."
+     ]
+    ],
+    [
+     [
+      "Mide menos de",
+      "Mide menos de"
+     ],
+     [
+      "*1.5 *milímetros.",
+      "milímetro y medio."
+     ]
+    ],
+    [
+     [
+      "En *2007,",
+      "En dos mil siete,"
+     ],
+     [
+      "unos científicos",
+      "unos científicos"
+     ],
+     [
+      "lo mandaron al !espacio…",
+      "lo mandaron al espacio..."
+     ]
+    ],
+    [
+     [
+      "y lo dejaron",
+      "y lo dejaron"
+     ],
+     [
+      "*10 *días",
+      "diez días"
+     ],
+     [
+      "expuesto al *vacío,",
+      "expuesto al vacío,"
+     ],
+     [
+      "sin aire",
+      "sin aire"
+     ],
+     [
+      "y con *radiación.",
+      "y con radiación."
+     ]
+    ],
+    [
+     [
+      "Al volver,",
+      "Al volver a la Tierra,"
+     ],
+     [
+      "muchos *revivieron",
+      "muchos revivieron"
+     ],
+     [
+      "con una gota",
+      "con una gota"
+     ],
+     [
+      "de *agua…",
+      "de agua..."
+     ]
+    ],
+    [
+     [
+      "¡y hasta",
+      "y hasta"
+     ],
+     [
+      "tuvieron *crías!",
+      "tuvieron crías."
+     ]
+    ],
+    [
+     [
+      "Aguanta",
+      "Aguanta"
+     ],
+     [
+      "*-200 *°C,",
+      "doscientos grados bajo cero,"
+     ],
+     [
+      "unos *150 *°C",
+      "cerca de ciento cincuenta grados"
+     ],
+     [
+      "de calor…",
+      "de calor..."
+     ]
+    ],
+    [
+     [
+      "y una presión",
+      "y una presión"
+     ],
+     [
+      "*6000 *veces",
+      "seis mil veces"
+     ],
+     [
+      "la de la atmósfera.",
+      "la de la atmósfera."
+     ]
+    ],
+    [
+     [
+      "Parece imposible",
+      "Parece imposible"
+     ],
+     [
+      "superarlo…",
+      "superarlo..."
+     ]
+    ],
+    [
+     [
+      "pero el número *uno",
+      "pero el número uno"
+     ],
+     [
+      "le hace *trampa",
+      "le hace trampa"
+     ],
+     [
+      "a la !muerte.",
+      "a la muerte."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "medusa",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "la !medusa *inmortal.",
+      "la medusa inmortal."
+     ]
+    ],
+    [
+     [
+      "Es más pequeña",
+      "Es más pequeña"
+     ],
+     [
+      "que la *uña",
+      "que la uña"
+     ],
+     [
+      "de tu meñique.",
+      "de tu meñique."
+     ]
+    ],
+    [
+     [
+      "Cuando está *herida,",
+      "Cuando está herida,"
+     ],
+     [
+      "*enferma",
+      "enferma"
+     ],
+     [
+      "o *vieja…",
+      "o vieja..."
+     ]
+    ],
+    [
+     [
+      "no muere:",
+      "no muere:"
+     ],
+     [
+      "se *encoge,",
+      "se encoge,"
+     ],
+     [
+      "se *hunde,",
+      "se hunde,"
+     ],
+     [
+      "y se transforma",
+      "y se transforma"
+     ],
+     [
+      "otra vez en !pólipo,",
+      "otra vez en pólipo,"
+     ],
+     [
+      "como volver",
+      "que es como volver"
+     ],
+     [
+      "a ser *bebé.",
+      "a ser bebé."
+     ]
+    ],
+    [
+     [
+      "Y puede repetirlo",
+      "Y puede repetirlo"
+     ],
+     [
+      "*una *y *otra *vez.",
+      "una y otra vez."
+     ]
+    ],
+    [
+     [
+      "Por eso,",
+      "Por eso,"
+     ],
+     [
+      "en teoría,",
+      "en teoría,"
+     ],
+     [
+      "es biológicamente",
+      "es biológicamente"
+     ],
+     [
+      "!inmortal.",
+      "inmortal."
+     ]
+    ],
+    [
+     [
+      "Aunque en la naturaleza,",
+      "Aunque en la naturaleza,"
+     ],
+     [
+      "la mayoría termina",
+      "la mayoría termina"
+     ],
+     [
+      "siendo *comida",
+      "siendo comida"
+     ],
+     [
+      "de otros animales.",
+      "de otros animales."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Qué *superpoder",
+      "¿Cuál de estos superpoderes"
+     ],
+     [
+      "te gustaría *tener?",
+      "te gustaría tener?"
+     ]
+    ],
+    [
+     [
+      "Te leo en los",
+      "Te leo en los"
+     ],
+     [
+      "!comentarios.",
+      "comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme para",
+      "Sígueme para"
+     ],
+     [
+      "más *datos.",
+      "más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
