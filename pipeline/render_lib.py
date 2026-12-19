@@ -433,3 +433,88 @@ def scene_outro(ctx, t, T, bg, follow_t=1.2):
     font(ctx, 20, True); sub = "DATOS DEL REINO ANIMAL"; ctx.set_source_rgba(*rgb((240, 190, 90), 0.9 * a))
     spaced(ctx, sub, -spaced_w(ctx, sub, 3) / 2, 145, 3)
     ctx.restore()
+
+# ---------------------------------------------------------------- octopus, heart, drop (added for ep02)
+OCTO = dict(top=(176, 64, 58), body=(232, 112, 84), belly=(250, 186, 150), sucker=(255, 214, 190))
+
+def _arm(ctx, bx, by, th0, side, T, i, length, w0, col, sucker, glow_a=0.0):
+    n = 26; step = length / n; x, y, th = bx, by, th0; pts = []
+    for k in range(n + 1):
+        u = k / n
+        pts.append((x, y, u))
+        th = th0 + side * 1.6 * u ** 2.2 + 0.35 * math.sin(2 * math.pi * u * 1.1 - T * 2.2 + i * 0.9)
+        x += step * math.sin(th); y += step * math.cos(th)
+    L, R = [], []
+    for k, (px, py, u) in enumerate(pts):
+        qx, qy, _ = pts[min(k + 1, n)] if k < n else pts[k]
+        if k == n: qx, qy = px + (px - pts[k - 1][0]), py + (py - pts[k - 1][1])
+        dx, dy = qx - px, qy - py; d = math.hypot(dx, dy) or 1; nx, ny = -dy / d, dx / d
+        w = w0 * (1 - u) ** 0.9 + 3
+        L.append((px + nx * w, py + ny * w)); R.append((px - nx * w, py - ny * w))
+    ctx.move_to(*L[0])
+    for p in L[1:]: ctx.line_to(*p)
+    for p in reversed(R): ctx.line_to(*p)
+    ctx.close_path(); ctx.set_source_rgba(*rgb(col)); ctx.fill()
+    ctx.set_source_rgba(*rgb(sucker, 0.85))
+    for k in range(2, n - 2, 2):
+        px, py, u = pts[k]; ox, oy = R[k]
+        ctx.arc((px + ox) / 2, (py + oy) / 2, max(1.5, 5.5 * (1 - u)), 0, 2 * math.pi); ctx.fill()
+    if glow_a > 0:
+        for k in range(0, n, 3):
+            px, py, u = pts[k]; glow(ctx, px, py, 26 * (1 - u) + 10, (255, 214, 120), 0.55 * glow_a)
+        ctx.set_source_rgba(1, 0.92, 0.6, 0.9 * glow_a)
+        for k in range(1, n, 4):
+            px, py, u = pts[k]; ctx.arc(px, py, 2.5, 0, 2 * math.pi); ctx.fill()
+
+def octopus(ctx, x, y, s, T, arm_glow=None, palette=OCTO, alpha=1.0):
+    """Front-view octopus. (x, y) = bottom of the head; arms hang below. arm_glow: list of 8 values 0..1."""
+    arm_glow = arm_glow or [0] * 8
+    ctx.save(); ctx.translate(x, y + 6 * math.sin(T * 1.6)); ctx.scale(s, s)
+    ctx.push_group()
+    for j, i in enumerate((0, 7, 1, 6, 2, 5, 3, 4)):   # outer arms first
+        side = -1 if i < 4 else 1; off = (i - 3.5)
+        _arm(ctx, off * 22, 10, off * 0.28 + side * 0.25, side, T, i, 300 - abs(off) * 12, 30,
+             mul(palette["body"], 0.78 if j < 4 else 0.92), palette["sucker"], arm_glow[i])
+    g = cairo.LinearGradient(0, -330, 0, 40)
+    g.add_color_stop_rgba(0, *rgb(palette["top"])); g.add_color_stop_rgba(1, *rgb(palette["body"]))
+    ctx.set_source(g)
+    ctx.save(); ctx.translate(0, -170); ctx.scale(1.0, 1.18); ctx.arc(0, 0, 135, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.save(); ctx.translate(0, 0); ctx.scale(1.0, 0.5); ctx.arc(0, 0, 120, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    hl = cairo.RadialGradient(-45, -250, 0, -45, -250, 120); hl.add_color_stop_rgba(0, 1, 1, 1, 0.22); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.save(); ctx.translate(0, -170); ctx.scale(1.0, 1.18); ctx.arc(0, 0, 135, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.set_source_rgba(*rgb(palette["top"], 0.35))
+    for (sx, sy, r) in ((-60, -230, 10), (40, -260, 8), (70, -180, 12), (-80, -150, 7), (10, -300, 6)):
+        ctx.arc(sx, sy, r, 0, 2 * math.pi); ctx.fill()
+    blink = 1.0 if (T % 4.0) > 0.12 else 0.15
+    for ex in (-58, 58):
+        ctx.set_source_rgba(*rgb((255, 236, 190))); ctx.save(); ctx.translate(ex, -40); ctx.scale(1.0, blink); ctx.arc(0, 0, 30, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.set_source_rgba(0.08, 0.06, 0.06, 1); rrect(ctx, ex - 15, -40 - 6 * blink, 30, 12 * blink + 0.1, 5 * blink + 0.05); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(ex + 8, -48, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha)
+    ctx.restore()
+
+def heart(ctx, x, y, s, col, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(0, 30)
+    ctx.curve_to(-55, -5, -48, -52, -22, -52); ctx.curve_to(-8, -52, 0, -40, 0, -32)
+    ctx.curve_to(0, -40, 8, -52, 22, -52); ctx.curve_to(48, -52, 55, -5, 0, 30)
+    ctx.close_path(); ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.35 * a); ctx.arc(-24, -32, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def drop(ctx, x, y, s, col, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(0, -95); ctx.curve_to(25, -50, 62, -10, 62, 25); ctx.curve_to(62, 62, 34, 90, 0, 90)
+    ctx.curve_to(-34, 90, -62, 62, -62, 25); ctx.curve_to(-62, -10, -25, -50, 0, -95); ctx.close_path()
+    g = cairo.LinearGradient(-60, -90, 60, 90); g.add_color_stop_rgba(0, *rgb(tuple(min(255, int(c * 1.3)) for c in col), a)); g.add_color_stop_rgba(1, *rgb(col, a))
+    ctx.set_source(g); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.45 * a); ctx.save(); ctx.translate(-24, 20); ctx.rotate(-0.4); ctx.scale(0.5, 1.0); ctx.arc(0, 0, 16, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.restore()
+
+def tag(ctx, x, y, text, col, a):
+    """Small text tag with a dot, for pointing at parts of an animal."""
+    if a <= 0: return
+    font(ctx, 26, True); w = spaced_w(ctx, text, 2) + 36
+    ctx.set_source_rgba(0.04, 0.05, 0.07, 0.7 * a); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.fill()
+    ctx.set_source_rgba(*rgb(col, 0.9 * a)); ctx.set_line_width(2); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); spaced(ctx, text, x - w / 2 + 18, y + 9, 2)

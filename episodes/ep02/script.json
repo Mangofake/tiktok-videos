@@ -1,0 +1,123 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal tiene",
+      "Este animal tiene"
+     ],
+     [
+      "!tres *corazones…",
+      "tres corazones..."
+     ]
+    ],
+    [
+     [
+      "y sangre *azul.",
+      "y sangre azul."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "corazones",
+   "sentences": [
+    [
+     [
+      "Es el !pulpo.",
+      "Es el pulpo."
+     ]
+    ],
+    [
+     [
+      "Dos corazones",
+      "Dos corazones"
+     ],
+     [
+      "bombean sangre",
+      "bombean sangre"
+     ],
+     [
+      "a sus *branquias,",
+      "a sus branquias,"
+     ],
+     [
+      "y el *tercero,",
+      "y el tercero,"
+     ],
+     [
+      "al resto del *cuerpo.",
+      "al resto del cuerpo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "sangre",
+   "sentences": [
+    [
+     [
+      "Su sangre es !azul,",
+      "Su sangre es azul,"
+     ],
+     [
+      "porque usa *cobre",
+      "porque usa cobre"
+     ],
+     [
+      "en vez de *hierro.",
+      "en vez de hierro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "brazos",
+   "sentences": [
+    [
+     [
+      "Y hay más:",
+      "Y hay más:"
+     ]
+    ],
+    [
+     [
+      "casi *dos *tercios",
+      "casi dos tercios"
+     ],
+     [
+      "de sus *neuronas",
+      "de sus neuronas"
+     ],
+     [
+      "están en sus !brazos.",
+      "están en sus brazos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Qué animal",
+      "¿Qué animal"
+     ],
+     [
+      "quieres ver *después?",
+      "quieres ver después?"
+     ]
+    ],
+    [
+     [
+      "Sígueme para más *datos.",
+      "Sígueme para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
