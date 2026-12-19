@@ -1,7 +1,7 @@
 # Animalario: how to make and schedule one episode
 
 A Spanish-language TikTok channel **Animalario** ("Datos del reino animal"): short animated animal-fact videos,
-1080×1920, 25–40 s, narrated by the ElevenLabs voice "Antonio – Confident Conversational Latino".
+1080×1920, **2:30–3:00 long (150–180 s)**, narrated by the ElevenLabs voice "Antonio – Confident Conversational Latino".
 The channel owner reads English; write your messages to them in English. Everything on screen and in the caption is in Spanish.
 
 ## 0. Set up (fresh session)
@@ -10,20 +10,39 @@ The channel owner reads English; write your messages to them in English. Everyth
 
 ## 1. Pick the topic
 - Read `topics.md`. Never repeat an animal + angle already listed.
-- Rotate formats: **Top 3/Top 5** · **¿Sabías que…?** (one surprising fact, 20–30 s) · **Habilidades raras** · **Mitos vs. realidad** · **Comparaciones** (real measured data only, no made-up fights).
+- Long formats that hold 2:30+: **Top 5** (default) · **Top 7 short** · **5 datos sobre un animal** · **Mitos vs. realidad (5 mitos)** ·
+  **Comparación por rondas** (3–4 rounds of real measured data: velocidad, fuerza de mordida, tamaño…; never invented fights).
 - Look up every number and claim with WebSearch before writing it. Settled, well-sourced facts only; round honestly
   ("más de 380 km/h"). No medical, dangerous, gory or political topics.
 
 ## 2. Write `episodes/epNN/script.json` (NN = next number)
-Format: see `episodes/ep01/script.json` and the docstring of `pipeline/timeline.py`.
-- First sentence is the hook (a surprising claim or question). 4–6 scenes, each named (e.g. `hook`, `pulpo`, `outro`).
-- Each sentence = a list of caption chunks `[caption, spoken]`, 1–4 words per caption. `*word` bold, `!word` bold + gold box (1 per scene max).
-- Spoken text: numbers as words ("ochenta y ocho"); caption: digits ("*88").
-- Last scene `outro`: a question to drive comments + "Sígueme para más datos." (never promise a "parte 2").
+Format: see `episodes/ep01/script.json` and the docstring of `pipeline/timeline.py`. Target **330–400 spoken words**
+(≈ 2,100–2,500 characters, 150–180 s). Check: `python3 pipeline/timeline.py episodes/epNN --tts-text | wc -w`.
+
+### Retention playbook (follow all of it)
+1. **Hook in the first 2 s**: start with the most surprising claim or a question, never with "Hola" or the channel name.
+   e.g. "Este animal puede sobrevivir en el espacio… y mide menos de un milímetro."
+2. **Open loop right after the hook**: promise the best part for the end. "…y el número uno casi nadie lo conoce."
+   Order items from good to best; the #1 must really be the most impressive.
+3. **Each item = its own scene, 22–30 s**, built as: name + big number reveal → the wow fact → a concrete comparison
+   people can picture ("como un auto compacto", "más rápido que un tren bala") → one extra detail → a mini-cliffhanger
+   bridge into the next item ("Pero eso no es nada comparado con…", "Y espera, que el siguiente es peor…").
+4. **Re-hook around 45–60 s and 100–120 s**: a short line that re-sells what's coming ("Y el número dos rompe todas las reglas.").
+5. **Something changes on screen every 2–4 s**: new tag, number, comparison graphic, camera zoom, the animal moving.
+   Never leave one static picture for more than 4 s.
+6. **Short spoken sentences** (≤ 14 words), conversational, second person ("imagínate…", "¿sabías que…?").
+7. **Payoff then a fast ending**: after #1, at most 2 sentences: a question that invites comments
+   ("¿Cuál te sorprendió más? Te leo en los comentarios.") + "Sígueme para más datos." Never promise a "parte 2".
+8. Use `chapter_bar(ctx, t, i, N)` in every item scene and `big_number()` for each item's number.
+
+Scene structure: `hook` (5–8 s, ends with the open loop) → one scene per item → `outro`. Scene names are lowercase, no spaces.
+Each sentence = a list of caption chunks `[caption, spoken]`, 1–4 words per caption. `*word` bold, `!word` bold + gold box
+(1 per scene max). Spoken text: numbers as words ("ochenta y ocho"); caption: digits ("*88").
+Put sentence breaks only where the narrator will clearly pause (end of sentence, "…", ":"); keep comma clauses in one sentence.
 
 ## 3. Voice (ElevenLabs)
 1. `python3 pipeline/timeline.py episodes/epNN --tts-text` gives the text.
-2. `account_get_usage`: if `character_limit - character_count` < text length + 200, skip to the fallback (step 3.5).
+2. `account_get_usage`: if `character_limit - character_count` < text length + 200, skip to the fallback (step 3.5). A long episode uses ≈2,300 credits.
 3. `creative_generate_speech`: voice_id given in the scheduled task's instructions, model_id `eleven_v4`, generations_count 1, prompt = that text.
    Call it ONCE (every call is charged). Wait ~20 s, then `creative_get_generations` with the flow_id and generation id.
 4. `curl -sS -o episodes/epNN/narration.mp3 "<preview_url>"`.
@@ -39,6 +58,8 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
   `EV[scene]` = local start times of that scene's caption chunks: time reveals (labels, gauges, bars) to them.
 - Use `pipeline/render_lib.py`: BG, ground, speed_lines, label (pill under the animal), gauge, bars, timer_ring, num_badge,
   glow, paw_icon, scene_outro, and the ready animals `quad(PRONG / CHEETAH)` and `falcon`. Study `episodes/ep01/scenes.py`.
+- Reuse animals already in render_lib (quad PRONG/CHEETAH, falcon, octopus) when they fit; add every new animal you draw
+  to render_lib.py (not only to scenes.py) so later episodes can reuse it.
 - New animals: draw them with cairo in the same flat-vector style (gradient body, lighter belly, simple shapes, small eye
   highlight, soft glow behind), side view, with a little motion (walk/run cycle, breathing, swimming, flapping).
 - Layout (1080×1920): captions are drawn automatically at y≈360; keep the main visual between y≈450 and y≈1250;
@@ -48,7 +69,7 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
 ## 6. Check, render
 1. `python3 pipeline/run.py episodes/epNN stills <3-4 busiest global times>` and LOOK at the PNGs (Read tool):
    nothing overlapping, animals recognizable, text readable. Fix and repeat.
-2. `python3 pipeline/run.py episodes/epNN render` → `final.mp4` (≈1 min). Look at 2–3 frames from it with ffmpeg.
+2. `python3 pipeline/run.py episodes/epNN render` → `final.mp4` (≈5–7 min for 2:30). Check the duration is ≥ 150 s. Look at 2–3 frames from it with ffmpeg.
 
 ## 7. Publish the file
 `git add episodes/epNN/{script.json,scenes.py,timeline.json,final.mp4}`; commit ("Add episode NN: <topic>"); `git push origin videos`.

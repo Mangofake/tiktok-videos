@@ -518,3 +518,24 @@ def tag(ctx, x, y, text, col, a):
     ctx.set_source_rgba(0.04, 0.05, 0.07, 0.7 * a); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.fill()
     ctx.set_source_rgba(*rgb(col, 0.9 * a)); ctx.set_line_width(2); rrect(ctx, x - w / 2, y - 22, w, 44, 22); ctx.stroke()
     ctx.set_source_rgba(1, 1, 1, a); spaced(ctx, text, x - w / 2 + 18, y + 9, 2)
+
+def chapter_bar(ctx, t, idx, total, col=(240, 190, 90), a=1.0, y=255):
+    """Progress strip for countdowns: `total` segments, segment `idx` (0-based) filling as the item plays.
+    Shows viewers how much is left (keeps them watching). Draw it in every item scene; skip it in hook/outro."""
+    if a <= 0: return
+    gap, wseg, x0 = 12, (720 - 12 * (total - 1)) / total, (W - 720) / 2
+    for i in range(total):
+        x = x0 + i * (wseg + gap)
+        ctx.set_source_rgba(1, 1, 1, 0.18 * a); rrect(ctx, x, y, wseg, 10, 5); ctx.fill()
+        f = 1.0 if i < idx else (clamp(t / 2.0) if i == idx else 0.0)
+        if f > 0: ctx.set_source_rgba(*rgb(col, 0.95 * a)); rrect(ctx, x, y, max(10, wseg * f), 10, 5); ctx.fill()
+
+def big_number(ctx, t, t0, txt, col, y=760, size=230):
+    """Big '#3' / '2/3' style reveal with a pop. Use for countdown numbers and key stats."""
+    k = t - t0
+    if k < 0: return
+    a = ease(k / 0.15); s = 0.6 + 0.4 * eback(k / 0.4)
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(s, s)
+    glow(ctx, 0, -size * 0.2, size * 1.1, col, 0.45 * a)
+    font(ctx, size, True); ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(-tw(ctx, txt) / 2, size * 0.35); ctx.show_text(txt)
+    ctx.restore()
