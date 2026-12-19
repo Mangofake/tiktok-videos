@@ -1,0 +1,163 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "El animal más !rápido",
+      "El animal más rápido"
+     ],
+     [
+      "del *planeta",
+      "del planeta"
+     ],
+     [
+      "no *corre…",
+      "no corre..."
+     ]
+    ],
+    [
+     [
+      "!¡vuela!",
+      "¡vuela!"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "berrendo",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el !berrendo.",
+      "el berrendo."
+     ]
+    ],
+    [
+     [
+      "corre a *88 *km/h",
+      "Corre a ochenta y ocho kilómetros por hora,"
+     ]
+    ],
+    [
+     [
+      "y aguanta el *ritmo",
+      "y aguanta el ritmo"
+     ],
+     [
+      "por *kilómetros.",
+      "por kilómetros."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "guepardo",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !guepardo.",
+      "el guepardo."
+     ]
+    ],
+    [
+     [
+      "llega a *110 *km/h",
+      "Llega a ciento diez kilómetros por hora,"
+     ]
+    ],
+    [
+     [
+      "de *0 a *100",
+      "de cero a cien"
+     ],
+     [
+      "en unos *3 *segundos.",
+      "en unos tres segundos."
+     ]
+    ],
+    [
+     [
+      "pero solo *aguanta",
+      "Pero solo aguanta"
+     ],
+     [
+      "unos !30 *segundos.",
+      "unos treinta segundos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "halcon",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el halcón !peregrino.",
+      "el halcón peregrino."
+     ]
+    ],
+    [
+     [
+      "En *picada",
+      "En picada,"
+     ],
+     [
+      "supera los *380 *km/h.",
+      "supera los trescientos ochenta kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Más de *tres *veces",
+      "Más de tres veces"
+     ],
+     [
+      "lo que corre el *guepardo.",
+      "lo que corre el guepardo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "!sorprendió *más?",
+      "sorprendió más?"
+     ]
+    ],
+    [
+     [
+      "Sígueme para la *parte *2",
+      "Sígueme para la parte dos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

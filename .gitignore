@@ -1,0 +1,6 @@
+__pycache__/
+*.tmp.mp4
+episodes/*/_*
+episodes/*/still_*.png
+episodes/*/voice.wav
+episodes/*/narration.*

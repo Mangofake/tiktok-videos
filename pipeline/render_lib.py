@@ -1,0 +1,435 @@
+import cairocffi as cairo, math, random, subprocess, sys, os
+import numpy as np
+
+W, H, FPS = 1080, 1920, 30
+FONT = "Poppins"
+CHANNEL = "Animalario"
+
+def lerp(a, b, t): return a + (b - a) * t
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def ease(t):
+    t = clamp(t); return t * t * (3 - 2 * t)
+def eout(t):
+    t = clamp(t); return 1 - (1 - t) ** 3
+def eback(t):
+    t = clamp(t); c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+def rgb(c, a=1.0): return (c[0] / 255, c[1] / 255, c[2] / 255, a)
+def mul(c, k): return tuple(min(255, int(v * k)) for v in c)
+
+def rrect(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+def font(ctx, size, bold=False):
+    ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL,
+                         cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(size)
+
+def tw(ctx, s): return ctx.text_extents(s)[4]
+
+def spaced(ctx, s, x, y, sp):
+    for ch in s:
+        ctx.move_to(x, y); ctx.show_text(ch); x += tw(ctx, ch) + sp
+
+def spaced_w(ctx, s, sp): return sum(tw(ctx, ch) + sp for ch in s) - sp
+
+def glow(ctx, x, y, r, col, a):
+    g = cairo.RadialGradient(x, y, 0, x, y, r)
+    g.add_color_stop_rgba(0, *rgb(col, a)); g.add_color_stop_rgba(1, *rgb(col, 0))
+    ctx.set_source(g); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+
+# ---------------------------------------------------------------- background
+class BG:
+    def __init__(self, top, bot, accent, seed):
+        self.top, self.bot, self.accent = top, bot, accent
+        r = random.Random(seed)
+        self.parts = [(r.random() * W, r.random() * H, r.uniform(2, 7), r.uniform(8, 30), r.random() * 6.28)
+                      for _ in range(38)]
+    def draw(self, ctx, t, glow_y=1050, glow_a=0.28):
+        g = cairo.LinearGradient(0, 0, 0, H)
+        g.add_color_stop_rgba(0, *rgb(self.top)); g.add_color_stop_rgba(0.62, *rgb(self.bot))
+        g.add_color_stop_rgba(1, *rgb(mul(self.bot, 0.55)))
+        ctx.set_source(g); ctx.paint()
+        glow(ctx, W / 2, glow_y, 620, self.accent, glow_a)
+        for (x, y, s, sp, ph) in self.parts:
+            yy = (y - t * sp) % H
+            a = 0.10 + 0.10 * math.sin(t * 1.3 + ph)
+            glow(ctx, x, yy, s * 4, self.accent, a)
+        # vignette
+        v = cairo.RadialGradient(W / 2, H * 0.45, 300, W / 2, H * 0.45, 1250)
+        v.add_color_stop_rgba(0, 0, 0, 0, 0); v.add_color_stop_rgba(1, 0, 0, 0, 0.6)
+        ctx.set_source(v); ctx.paint()
+
+def ground(ctx, y, t, speed, col):
+    g = cairo.LinearGradient(0, y, 0, y + 260)
+    g.add_color_stop_rgba(0, *rgb(col, 0.22)); g.add_color_stop_rgba(1, *rgb(col, 0))
+    ctx.set_source(g); ctx.rectangle(0, y, W, 260); ctx.fill()
+    lg = cairo.LinearGradient(0, 0, W, 0)
+    lg.add_color_stop_rgba(0, *rgb(col, 0)); lg.add_color_stop_rgba(0.5, *rgb(col, 0.7)); lg.add_color_stop_rgba(1, *rgb(col, 0))
+    ctx.set_source(lg); ctx.set_line_width(3); ctx.move_to(0, y); ctx.line_to(W, y); ctx.stroke()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(14):
+        x = (i * 97 - t * speed) % (W + 200) - 100
+        d = 1 - abs(x - W / 2) / (W / 2 + 100)
+        ctx.set_source_rgba(*rgb(col, 0.35 * d)); ctx.set_line_width(3)
+        yy = y + 18 + (i * 37 % 5) * 14
+        ctx.move_to(x, yy); ctx.line_to(x + 40 + (i % 3) * 25, yy); ctx.stroke()
+
+def speed_lines(ctx, t, col, n=16, speed=1600, ymin=700, ymax=1250, a=0.35, seed=3):
+    r = random.Random(seed)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        y = r.uniform(ymin, ymax); L = r.uniform(80, 260); off = r.random() * 3000; sp = speed * r.uniform(0.7, 1.3)
+        x = W + 300 - ((t * sp + off) % (W + 600))
+        lg = cairo.LinearGradient(x, 0, x + L, 0)
+        lg.add_color_stop_rgba(0, *rgb(col, a)); lg.add_color_stop_rgba(1, *rgb(col, 0))
+        ctx.set_source(lg); ctx.set_line_width(r.uniform(2, 4)); ctx.move_to(x, y); ctx.line_to(x + L, y); ctx.stroke()
+
+# ---------------------------------------------------------------- quadrupeds
+PRONG = dict(top=(176, 102, 46), body=(214, 146, 78), belly=(246, 236, 218), leg=(196, 128, 64),
+             spots=False, horns=True, tail_long=False, neck_up=1.0)
+CHEETAH = dict(top=(196, 138, 52), body=(232, 184, 96), belly=(248, 232, 196), leg=(222, 170, 86),
+               spots=True, horns=False, tail_long=True, neck_up=0.25)
+
+SPOTS = [(random.Random(7).uniform(-150, 150), random.Random(i * 13 + 1).uniform(-40, 30)) for i in range(0)]
+_r = random.Random(11)
+SPOTS = [(_r.uniform(-160, 150), _r.uniform(-45, 28), _r.uniform(4.5, 7.5)) for _ in range(85)]
+
+def leg(ctx, hip, th1, th2, L1, L2, w1, w2, col, hoof):
+    x0, y0 = hip
+    x1, y1 = x0 + L1 * math.sin(th1), y0 + L1 * math.cos(th1)
+    x2, y2 = x1 + L2 * math.sin(th2), y1 + L2 * math.cos(th2)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(col))
+    ctx.set_line_width(w1); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
+    ctx.set_line_width(w2); ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+    ctx.set_source_rgba(*rgb(hoof)); ctx.arc(x2 + 3, y2, w2 * 0.62, 0, 2 * math.pi); ctx.fill()
+
+def gait(p, off, front, run):
+    ph = 2 * math.pi * (p + off)
+    A = 0.62 * run + 0.02
+    th1 = A * math.sin(ph) + (0.05 if front else 0.18)
+    fold = max(0.0, math.cos(ph)) * run
+    if front:
+        th2 = th1 - 1.25 * fold - 0.05
+    else:
+        th2 = th1 - 0.55 - 0.5 * fold + 0.25 * run * math.sin(ph)
+    return th1, th2
+
+def body_path(ctx, stretch):
+    s = stretch
+    ctx.move_to(-150 * s, -30)
+    ctx.curve_to(-110 * s, -62, 40 * s, -52, 112 * s, -58)
+    ctx.curve_to(160 * s, -60, 178 * s, 5, 150 * s, 32)
+    ctx.curve_to(90 * s, 50, 0, 26, -70 * s, 30)
+    ctx.curve_to(-130 * s, 34, -175 * s, 20, -170 * s, -6)
+    ctx.curve_to(-168 * s, -20, -160 * s, -26, -150 * s, -30)
+    ctx.close_path()
+
+def quad(ctx, sp, x, y, scale, p, run, t=0.0, alpha=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale)
+    bob = -10 * run * abs(math.sin(2 * math.pi * p)) if run > 0 else -2 * math.sin(t * 2)
+    stretch = 1 + 0.07 * run * math.sin(2 * math.pi * p) * (1 if sp["spots"] else 0.4)
+    ctx.translate(0, -150 + bob)
+    ctx.rotate(0.04 * run * math.sin(2 * math.pi * p + 1))
+    dark = 0.62
+    fh, hh = (112 * stretch, 18), (-118 * stretch, 4)
+    offs = dict(FL=0.0, FR=0.12, HL=0.5, HR=0.62)
+    hoof = (40, 30, 26) if sp["horns"] else mul(sp["leg"], 0.85)
+    # far legs
+    for k, front in (("FR", True), ("HR", False)):
+        a, b = gait(p, offs[k], front, run)
+        leg(ctx, (fh if front else hh)[0] - 8, (fh if front else hh)[1], a, b, 72, 80, 26, 15,
+            mul(sp["leg"], dark), mul(hoof, dark)) if False else \
+        leg(ctx, ((fh if front else hh)[0] - 8, (fh if front else hh)[1]), a, b, 72, 80, 26, 15,
+            mul(sp["leg"], dark), mul(hoof, dark))
+    # tail
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if sp["tail_long"]:
+        wave = math.sin(2 * math.pi * p * 0.5 + t) * 25
+        ctx.set_source_rgba(*rgb(sp["body"])); ctx.set_line_width(14)
+        ctx.move_to(-160 * stretch, -20)
+        ctx.curve_to(-230 * stretch, -10, -270 * stretch, 30 + wave, -320 * stretch, 10 + wave); ctx.stroke()
+        ctx.set_source_rgba(0.12, 0.09, 0.07, 1); ctx.set_line_width(15)
+        ctx.move_to(-300 * stretch, 14 + wave); ctx.line_to(-322 * stretch, 9 + wave); ctx.stroke()
+    else:
+        ctx.set_source_rgba(*rgb(sp["belly"])); ctx.arc(-168 * stretch, -10, 30, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0.15, 0.1, 0.08, 1); ctx.set_line_width(10)
+        ctx.move_to(-185 * stretch, -26); ctx.line_to(-200 * stretch, -16); ctx.stroke()
+    # body
+    body_path(ctx, stretch)
+    g = cairo.LinearGradient(0, -60, 0, 40)
+    g.add_color_stop_rgba(0, *rgb(sp["top"])); g.add_color_stop_rgba(0.55, *rgb(sp["body"]))
+    g.add_color_stop_rgba(1, *rgb(sp["body"]))
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.save(); ctx.clip()
+    ctx.set_source_rgba(*rgb(sp["belly"])); ctx.new_path()
+    ctx.move_to(-200, 70); ctx.curve_to(-80, 6, 60, 0, 200, 14); ctx.line_to(200, 80); ctx.close_path(); ctx.fill()
+    if sp["spots"]:
+        ctx.set_source_rgba(0.14, 0.09, 0.05, 0.92)
+        for (sx, sy, r) in SPOTS:
+            ctx.arc(sx * stretch, sy, r, 0, 2 * math.pi); ctx.fill()
+    if not sp["spots"]:
+        ctx.set_source_rgba(*rgb(sp["belly"])); ctx.arc(-160 * stretch, -12, 34, 0, 2 * math.pi); ctx.fill()
+    hl = cairo.LinearGradient(0, -60, 0, -20)
+    hl.add_color_stop_rgba(0, 1, 1, 1, 0.18); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.paint()
+    ctx.restore()
+    # neck + head
+    nu = sp["neck_up"]
+    hx, hy = lerp(212, 196, nu) * stretch, lerp(-46, -150, nu)
+    ctx.set_source_rgba(*rgb(sp["body"]))
+    ctx.move_to(100 * stretch, -55); ctx.line_to(hx + 4, hy - 26); ctx.line_to(hx + 10, hy + 22); ctx.line_to(158 * stretch, 18); ctx.close_path(); ctx.fill()
+    if sp["horns"]:
+        ctx.set_source_rgba(*rgb(sp["belly"]))
+        for f in (0.35, 0.65):
+            ax, ay = lerp(130 * stretch, hx, f), lerp(-20, hy, f)
+            ctx.save(); ctx.translate(ax, ay); ctx.rotate(-0.9); ctx.rectangle(-22, -6, 44, 13); ctx.fill(); ctx.restore()
+    # head
+    ctx.save(); ctx.translate(hx, hy)
+    ctx.rotate(0.15 if sp["horns"] else 0.05)
+    if sp["horns"]:
+        ctx.set_source_rgba(0.1, 0.08, 0.07, 1); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-4, -26); ctx.curve_to(-6, -60, 4, -78, -14, -92); ctx.stroke()
+        ctx.move_to(-2, -52); ctx.line_to(10, -60); ctx.stroke()
+        ctx.set_source_rgba(*rgb(sp["top"]))
+        ctx.move_to(-22, -22); ctx.line_to(-34, -58); ctx.line_to(-8, -30); ctx.close_path(); ctx.fill()
+    else:
+        ctx.set_source_rgba(*rgb(sp["top"]))
+        ctx.arc(-14, -30, 12, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0.12, 0.08, 0.05, 1); ctx.arc(-14, -30, 6, 0, 2 * math.pi); ctx.fill()
+    hg = cairo.LinearGradient(0, -34, 0, 30)
+    hg.add_color_stop_rgba(0, *rgb(sp["top"])); hg.add_color_stop_rgba(1, *rgb(sp["body"]))
+    ctx.set_source(hg)
+    ctx.save(); ctx.scale(1.0, 0.82); ctx.arc(0, 0, 36, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.move_to(10, -22); ctx.curve_to(50, -20, 70, -4, 72, 8); ctx.curve_to(66, 24, 30, 26, 6, 24); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(sp["belly"]))
+    ctx.move_to(14, 10); ctx.curve_to(40, 12, 60, 14, 68, 14); ctx.curve_to(52, 26, 26, 28, 4, 24); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.07, 0.05, 1); ctx.arc(70, 6, 7, 0, 2 * math.pi); ctx.fill()
+    ctx.arc(22, -8, 5.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(24, -10, 1.8, 0, 2 * math.pi); ctx.fill()
+    if sp["spots"]:
+        ctx.set_source_rgba(0.1, 0.07, 0.05, 1); ctx.set_line_width(4.5)
+        ctx.move_to(26, -3); ctx.curve_to(30, 8, 38, 16, 50, 20); ctx.stroke()
+    ctx.restore()
+    # near legs
+    for k, front in (("FL", True), ("HL", False)):
+        a, b = gait(p, offs[k], front, run)
+        base = fh if front else hh
+        leg(ctx, base, a, b, 72, 80, 30, 17, sp["leg"], hoof)
+    ctx.restore()
+
+# ---------------------------------------------------------------- falcon
+SLATE, SLATE_D, CREAM, YEL = (70, 86, 112), (38, 46, 62), (238, 228, 206), (246, 196, 60)
+
+def falcon(ctx, x, y, scale, ang, spread, flap):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(scale, scale)
+    def wing(dark, dy, k):
+        tx = lerp(-175, -60, spread) ; ty = lerp(-6, -205 + 70 * flap, spread) * k
+        mx = lerp(-60, -10, spread); my = lerp(-26, -95 + 30 * flap, spread) * k
+        col = mul(SLATE, dark)
+        ctx.set_source_rgba(*rgb(col))
+        ctx.move_to(50, -14 + dy); ctx.curve_to(mx + 40, my, tx + 30, ty - 10 * k, tx, ty)
+        ctx.curve_to(tx + 50, ty + 40 * k * spread + 6, -40, -2 + dy, -60, 4 + dy); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(SLATE_D, dark)))
+        ctx.move_to(tx, ty); ctx.line_to(tx + 50, ty + lerp(4, 30, spread) * k); ctx.line_to(tx + 26, ty + lerp(10, 50, spread) * k); ctx.close_path(); ctx.fill()
+    wing(0.62, -4, 0.75)
+    # tail
+    ctx.set_source_rgba(*rgb(SLATE_D))
+    ctx.move_to(-90, -8); ctx.line_to(-178, -16 - 8 * spread); ctx.line_to(-182, 14 + 8 * spread); ctx.line_to(-90, 10); ctx.close_path(); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -30, 0, 30)
+    g.add_color_stop_rgba(0, *rgb(SLATE)); g.add_color_stop_rgba(0.5, *rgb(mul(SLATE, 1.1))); g.add_color_stop_rgba(0.52, *rgb(CREAM)); g.add_color_stop_rgba(1, *rgb(CREAM))
+    ctx.set_source(g)
+    ctx.move_to(96, 0); ctx.curve_to(80, -34, 0, -36, -100, -8); ctx.curve_to(-60, 20, 40, 40, 96, 0); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(SLATE_D, 0.55)); ctx.set_line_width(3)
+    for i in range(7):
+        bx = -40 + i * 16
+        ctx.move_to(bx, 10 + abs(i - 3)); ctx.line_to(bx + 8, 12 + abs(i - 3)); ctx.stroke()
+    # head
+    ctx.set_source_rgba(*rgb(SLATE_D)); ctx.arc(86, -6, 30, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(CREAM)); ctx.move_to(70, 8); ctx.curve_to(90, 26, 110, 20, 114, 4); ctx.line_to(96, 2); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(SLATE_D)); ctx.move_to(90, -2); ctx.curve_to(86, 14, 84, 22, 80, 26); ctx.line_to(76, 10); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(YEL)); ctx.arc(98, -12, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.05, 0.06, 1); ctx.arc(99, -12, 5.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(101, -14, 1.8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(YEL)); ctx.move_to(110, -8); ctx.line_to(126, -2); ctx.line_to(112, 2); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.15, 0.15, 0.18, 1); ctx.move_to(122, -4); ctx.curve_to(132, 0, 128, 8, 122, 8); ctx.line_to(118, 0); ctx.close_path(); ctx.fill()
+    wing(1.0, 4, 1.0)
+    ctx.restore()
+
+# ---------------------------------------------------------------- UI
+def caption(ctx, t, chunks):
+    for (t0, t1, words) in chunks:
+        if not (t0 - 0.01 <= t < t1): continue
+        out = clamp((t1 - t) / 0.14)
+        sizes = []
+        for w in words:
+            font(ctx, 64, w[1]); sizes.append(tw(ctx, w[0]))
+        font(ctx, 64, False); space = tw(ctx, " ") + 4
+        total = sum(sizes) + space * (len(words) - 1)
+        x = (W - total) / 2; y = 360
+        for i, w in enumerate(words):
+            ta = t0 + i * 0.13
+            a = ease((t - ta) / 0.16) * out
+            dy = (1 - eout((t - ta) / 0.22)) * 16
+            if a > 0:
+                bold = w[1]; box = len(w) > 2 and w[2]
+                if box:
+                    bp = eout((t - ta) / 0.3)
+                    font(ctx, 64, True)
+                    bw = sizes[i] + 34; bx = x - 17; by = y - 58
+                    ctx.set_source_rgba(*rgb((240, 190, 90), 0.95 * a)); ctx.set_line_width(4)
+                    rrect(ctx, bx, by, bw * bp, 80, 8); ctx.stroke()
+                    for (cx, cy) in ((bx, by), (bx + bw * bp, by + 80)):
+                        ctx.arc(cx, cy, 6, 0, 2 * math.pi); ctx.fill()
+                font(ctx, 64, bold)
+                ctx.set_source_rgba(1, 1, 1, a if bold else a * 0.68)
+                ctx.move_to(x, y + dy); ctx.show_text(w[0])
+            x += sizes[i] + space
+
+def label(ctx, t, t0, text, y=1340, col=(240, 200, 120), t1=None):
+    if t < t0: return
+    a = ease((t - t0) / 0.3)
+    if t1 is not None: a *= clamp((t1 - t) / 0.25)
+    if a <= 0: return
+    font(ctx, 30, True)
+    tw_ = spaced_w(ctx, text, 3)
+    p = eout((t - t0) / 0.45)
+    w = tw_ + 56; h = 62
+    x = W / 2 - w / 2
+    ctx.set_source_rgba(0.04, 0.05, 0.07, 0.65 * a); rrect(ctx, x, y - h / 2, w, h, h / 2); ctx.fill()
+    ctx.set_source_rgba(*rgb(col, 0.75 * a)); ctx.set_line_width(2.5); rrect(ctx, x, y - h / 2, w, h, h / 2); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); spaced(ctx, text, W / 2 - tw_ / 2, y + 11, 3)
+    lw = (w + 60) * p
+    ctx.set_source_rgba(*rgb(col, 0.6 * a)); ctx.set_line_width(2.5)
+    ctx.move_to(W / 2 - lw / 2, y + 62); ctx.line_to(W / 2 + lw / 2, y + 62); ctx.stroke()
+    for sx in (W / 2 - lw / 2, W / 2 + lw / 2):
+        ctx.move_to(sx, y + 50); ctx.line_to(sx, y + 74); ctx.stroke()
+
+def footer(ctx, a=1.0):
+    font(ctx, 34, True); s = CHANNEL
+    ctx.set_source_rgba(1, 1, 1, 0.38 * a); ctx.move_to(W / 2 - tw(ctx, s) / 2, 1470); ctx.show_text(s)
+
+def gauge(ctx, cx, cy, R, val, vmax, col, a, unit="km/h", over=0.0):
+    if a <= 0: return
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(1, 1, 1, 0.10 * a); ctx.set_line_width(22)
+    ctx.arc(cx, cy, R, math.pi, 2 * math.pi); ctx.stroke()
+    frac = clamp(val / vmax)
+    ang = math.pi + frac * math.pi
+    if frac > 0.005:
+        glow(ctx, cx + R * math.cos(ang), cy + R * math.sin(ang), 90 + 120 * over, col, (0.45 + 0.4 * over) * a)
+        ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(22)
+        ctx.arc(cx, cy, R, math.pi, ang); ctx.stroke()
+    font(ctx, 22, True)
+    for v in range(0, vmax + 1, 50):
+        aa = math.pi + v / vmax * math.pi
+        r0, r1 = R - 34, R - (52 if v % 100 == 0 else 44)
+        ctx.set_source_rgba(1, 1, 1, (0.55 if v % 100 == 0 else 0.3) * a); ctx.set_line_width(3)
+        ctx.move_to(cx + r0 * math.cos(aa), cy + r0 * math.sin(aa)); ctx.line_to(cx + r1 * math.cos(aa), cy + r1 * math.sin(aa)); ctx.stroke()
+        if v % 100 == 0:
+            s = str(v); rr = R - 78
+            ctx.move_to(cx + rr * math.cos(aa) - tw(ctx, s) / 2, cy + rr * math.sin(aa) + 8); ctx.show_text(s)
+    ctx.set_source_rgba(1, 1, 1, 0.9 * a); ctx.set_line_width(6)
+    ctx.move_to(cx, cy); ctx.line_to(cx + (R - 60) * math.cos(ang), cy + (R - 60) * math.sin(ang)); ctx.stroke()
+    ctx.arc(cx, cy, 12, 0, 2 * math.pi); ctx.fill()
+    font(ctx, 96, True); s = str(int(round(val)))
+    ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(cx - tw(ctx, s) / 2, cy + 100); ctx.show_text(s)
+    font(ctx, 28, False); ctx.set_source_rgba(1, 1, 1, 0.6 * a)
+    ctx.move_to(cx - tw(ctx, unit) / 2, cy + 142); ctx.show_text(unit)
+    ctx.restore()
+
+def num_badge(ctx, t, t0, n, col):
+    """big '#n' that pops in at the start of a ranking scene"""
+    k = t - t0
+    if k < 0 or k > 1.4: return
+    a = ease(k / 0.15) * clamp((1.4 - k) / 0.3)
+    s = 0.6 + 0.4 * eback(k / 0.4)
+    ctx.save(); ctx.translate(W / 2, 760); ctx.scale(s, s)
+    glow(ctx, 0, -40, 260, col, 0.5 * a)
+    font(ctx, 260, True); txt = "#%d" % n
+    ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(-tw(ctx, txt) / 2, 50); ctx.show_text(txt)
+    ctx.restore()
+
+def fade(ctx, t, dur, fin=0.25, fout=0.25):
+    a = max(clamp(1 - t / fin) if fin else 0, clamp(1 - (dur - t) / fout) if fout else 0)
+    if a > 0: ctx.set_source_rgba(0.02, 0.02, 0.03, a); ctx.paint()
+
+# ---------------------------------------------------------------- scenes (local time t, global offset T)
+def c(*ws):  # word helper: "word" regular, "*word" bold, "!word" bold + box
+    out = []
+    for w in ws:
+        if w.startswith("!"): out.append((w[1:], True, True))
+        elif w.startswith("*"): out.append((w[1:], True))
+        else: out.append((w, False))
+    return out
+
+def timer_ring(ctx, t, t0, accent):
+    a = ease((t - t0) / 0.3)
+    if a <= 0: return
+    k = clamp((t - t0 - 0.2) / 1.6)
+    cx, cy, R = W / 2, 720, 150
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(1, 1, 1, 0.1 * a); ctx.set_line_width(18); ctx.arc(cx, cy, R, 0, 2 * math.pi); ctx.stroke()
+    col = (255, 110, 90)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.arc(cx, cy, R, -math.pi / 2, -math.pi / 2 + 2 * math.pi * (1 - k)); ctx.stroke()
+    glow(ctx, cx, cy, 240, col, 0.25 * a)
+    font(ctx, 110, True); s = str(int(math.ceil(30 * (1 - k))))
+    ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(cx - tw(ctx, s) / 2, cy + 38); ctx.show_text(s)
+    font(ctx, 26, True); s = "SEGUNDOS"
+    ctx.set_source_rgba(1, 1, 1, 0.6 * a); ctx.move_to(cx - spaced_w(ctx, s, 3) / 2, cy + 82); spaced(ctx, s, cx - spaced_w(ctx, s, 3) / 2, cy + 82, 3)
+
+
+def bars(ctx, k, rows, accent, unit_max=None, y0=660, x0=130, maxw=820):
+    """rows: [(name, value, color)]; last row glows. Values scaled to unit_max (default: max value * 1.03)."""
+    vmax = unit_max or max(v for _, v, _ in rows) * 1.03
+    for i, (name, v, col) in enumerate(rows):
+        y = y0 + i * 200
+        a = ease((k - i * 0.25) / 0.3)
+        if a <= 0: continue
+        last = i == len(rows) - 1
+        p = eout((k - i * 0.25 - 0.1) / (1.1 if last else 0.6))
+        font(ctx, 40, True); ctx.set_source_rgba(1, 1, 1, 0.85 * a); ctx.move_to(x0, y - 22); ctx.show_text(name)
+        ctx.set_source_rgba(1, 1, 1, 0.08 * a); rrect(ctx, x0, y, maxw, 54, 27); ctx.fill()
+        w = max(54, maxw * v / vmax * p)
+        if last: glow(ctx, x0 + w, y + 27, 200, col, 0.5 * a * p)
+        g = cairo.LinearGradient(x0, 0, x0 + w, 0)
+        g.add_color_stop_rgba(0, *rgb(mul(col, 0.7), a)); g.add_color_stop_rgba(1, *rgb(col, a))
+        ctx.set_source(g); rrect(ctx, x0, y, w, 54, 27); ctx.fill()
+        font(ctx, 40, True); s = str(int(round(v * p)))
+        ctx.set_source_rgba(1, 1, 1, a)
+        ctx.move_to(x0 + w - tw(ctx, s) - 24 if w > 200 else x0 + w + 18, y + 41); ctx.show_text(s)
+
+def paw_icon(ctx, cx, cy, s, col=(240, 190, 90), a=1.0):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s)
+    ctx.set_source_rgba(*rgb(col, a))
+    ctx.save(); ctx.translate(0, 60); ctx.scale(1.2, 1.0); ctx.arc(0, 0, 145, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    for (x, y, r, an) in ((-205, -150, 70, -0.35), (-75, -235, 78, -0.1), (75, -235, 78, 0.1), (205, -150, 70, 0.35)):
+        ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.scale(0.82, 1.0); ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.restore()
+
+def scene_outro(ctx, t, T, bg, follow_t=1.2):
+    """Brand outro: Animalario badge. follow_t = local time the 'Sígueme' line is spoken."""
+    bg.draw(ctx, T, glow_y=900, glow_a=0.3)
+    a = ease((t - 0.2) / 0.4); s = 0.7 + 0.3 * eback((t - 0.2) / 0.6)
+    ctx.save(); ctx.translate(W / 2, 860); ctx.scale(s, s)
+    glow(ctx, 0, 0, 420, (240, 190, 90), 0.45 * a)
+    ctx.set_source_rgba(0.08, 0.07, 0.1, a); ctx.arc(0, 0, 250, 0, 2 * math.pi); ctx.fill()
+    ctx.set_line_width(10); ctx.set_source_rgba(*rgb((240, 190, 90), a)); ctx.arc(0, 0, 250, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_line_width(3); ctx.set_source_rgba(*rgb((240, 190, 90), 0.5 * a)); ctx.arc(0, 0, 222, 0, 2 * math.pi); ctx.stroke()
+    ctx.rotate(T * 0.4)
+    for i in range(36):
+        aa = i / 36 * 2 * math.pi
+        ctx.set_source_rgba(*rgb((240, 190, 90), 0.35 * a)); ctx.arc(268 * math.cos(aa), 268 * math.sin(aa), 3, 0, 2 * math.pi); ctx.fill()
+    ctx.rotate(-T * 0.4)
+    paw_icon(ctx, 0, -70, 0.27 + 0.01 * math.sin(T * 3), a=a)
+    font(ctx, 66, True); ctx.set_source_rgba(1, 1, 1, a)
+    word = CHANNEL.upper(); ctx.move_to(-tw(ctx, word) / 2, 100); ctx.show_text(word)
+    font(ctx, 20, True); sub = "DATOS DEL REINO ANIMAL"; ctx.set_source_rgba(*rgb((240, 190, 90), 0.9 * a))
+    spaced(ctx, sub, -spaced_w(ctx, sub, 3) / 2, 145, 3)
+    ctx.restore()
