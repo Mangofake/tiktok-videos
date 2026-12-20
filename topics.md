@@ -7,5 +7,6 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 - ep04 · 2026-12-19 · 5 datos (single animal) · El oso polar: el más grande (+650 kg), patas de 30 cm, olfato +1 km, nado de 687 km, piel negra/pelo transparente · 2:36 · scheduled 10:00
 - ep05 · 2026-12-19 · Top 5 · Los animales que más años viven (tortuga Jonathan 194, ballena de Groenlandia 211, tiburón de Groenlandia ~400, almeja Ming 507, esponja de vidrio ~11.000) · 2:42 · scheduled 16:00
 - ep06 · 2026-12-20 · 5 datos (single animal, little-known) · El pangolín: escamas de queratina (~20% del peso, el más traficado), se hace bola (leones no lo muerden), sin dientes/piedritas, ~70 millones de insectos al año, lengua +40 cm anclada cerca de la pelvis · 2:33 · backup voice · scheduled 10:00
+- ep07 · 2026-12-20 · 5 mitos vs. realidad · Mitos de animales (murciélagos no son ciegos +1.300 especies/UV; el rojo no enfurece al toro, MythBusters 2007; pez dorado recuerda ≥3 meses; el avestruz no entierra la cabeza, voltea huevos en un hoyo; joroba del camello = grasa hasta 36 kg, bebe +70 L de una vez) · 2:36 · backup voice · scheduled 16:00
 
 ## Requested next (use these first, then delete the line)
