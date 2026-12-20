@@ -1,0 +1,747 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Casi todo lo que",
+      "Casi todo lo que"
+     ],
+     [
+      "te *enseñaron",
+      "te enseñaron"
+     ],
+     [
+      "sobre estos *animales…",
+      "sobre estos animales..."
+     ],
+     [
+      "es !mentira.",
+      "es mentira."
+     ]
+    ],
+    [
+     [
+      "Hoy rompemos",
+      "Hoy vamos a romper"
+     ],
+     [
+      "*5 *mitos",
+      "cinco mitos"
+     ],
+     [
+      "que casi *todos *creen.",
+      "que casi todo el mundo cree."
+     ]
+    ],
+    [
+     [
+      "Y el número *uno…",
+      "Y el número uno..."
+     ],
+     [
+      "seguro lo *creíste",
+      "seguro que lo creíste"
+     ],
+     [
+      "toda tu *vida.",
+      "toda tu vida."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "murcielago",
+   "sentences": [
+    [
+     [
+      "Mito número *5:",
+      "Mito número cinco:"
+     ],
+     [
+      "ciego como un !murciélago.",
+      "ciego como un murciélago."
+     ]
+    ],
+    [
+     [
+      "*Falso.",
+      "Falso."
+     ]
+    ],
+    [
+     [
+      "Ningún murciélago",
+      "Ningún murciélago"
+     ],
+     [
+      "es *ciego.",
+      "es ciego."
+     ]
+    ],
+    [
+     [
+      "Hay más de",
+      "Existen más de"
+     ],
+     [
+      "*1.300 *especies,",
+      "mil trescientas especies,"
+     ],
+     [
+      "y *todas *pueden *ver.",
+      "y todas pueden ver."
+     ]
+    ],
+    [
+     [
+      "Muchos murciélagos",
+      "Muchos murciélagos"
+     ],
+     [
+      "de la *fruta",
+      "de la fruta"
+     ],
+     [
+      "ni usan *ecolocación…",
+      "ni siquiera usan ecolocación..."
+     ]
+    ],
+    [
+     [
+      "se guían con",
+      "se guían con"
+     ],
+     [
+      "la *vista.",
+      "la vista."
+     ]
+    ],
+    [
+     [
+      "Tienen una vista",
+      "Tienen una vista"
+     ],
+     [
+      "muy *aguda,",
+      "muy aguda,"
+     ],
+     [
+      "y algunos ven",
+      "y algunos hasta ven"
+     ],
+     [
+      "luz *ultravioleta.",
+      "luz ultravioleta."
+     ]
+    ],
+    [
+     [
+      "Algo que *tus *ojos",
+      "Algo que tus ojos"
+     ],
+     [
+      "no pueden *ver.",
+      "no pueden ver."
+     ]
+    ],
+    [
+     [
+      "Y el siguiente",
+      "Y el siguiente mito"
+     ],
+     [
+      "lo has visto",
+      "lo has visto"
+     ],
+     [
+      "en la *tele…",
+      "en la tele..."
+     ],
+     [
+      "*mil *veces.",
+      "mil veces."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "toro",
+   "sentences": [
+    [
+     [
+      "Mito número *4:",
+      "Mito número cuatro:"
+     ],
+     [
+      "el *rojo",
+      "el rojo"
+     ],
+     [
+      "enfurece a los !toros.",
+      "enfurece a los toros."
+     ]
+    ],
+    [
+     [
+      "*Falso.",
+      "Falso."
+     ]
+    ],
+    [
+     [
+      "Los toros no",
+      "Los toros no"
+     ],
+     [
+      "distinguen bien",
+      "distinguen bien"
+     ],
+     [
+      "el *rojo del *verde.",
+      "el rojo del verde."
+     ]
+    ],
+    [
+     [
+      "Para ellos,",
+      "Para ellos,"
+     ],
+     [
+      "la capa *no *es *roja.",
+      "la capa no es roja."
+     ]
+    ],
+    [
+     [
+      "En *2007,",
+      "En dos mil siete,"
+     ],
+     [
+      "el programa *MythBusters",
+      "el programa MythBusters"
+     ],
+     [
+      "lo puso a *prueba.",
+      "lo puso a prueba."
+     ]
+    ],
+    [
+     [
+      "Banderas *rojas,",
+      "Pusieron banderas rojas,"
+     ],
+     [
+      "*azules y *blancas…",
+      "azules y blancas..."
+     ],
+     [
+      "y el toro",
+      "y el toro"
+     ],
+     [
+      "embistió las *tres.",
+      "embistió las tres."
+     ]
+    ],
+    [
+     [
+      "Luego, alguien",
+      "Luego, una persona"
+     ],
+     [
+      "vestido de *rojo",
+      "vestida de rojo"
+     ],
+     [
+      "se quedó *quieto…",
+      "se quedó quieta..."
+     ],
+     [
+      "y el toro lo *ignoró.",
+      "y el toro la ignoró."
+     ]
+    ],
+    [
+     [
+      "Fue directo a",
+      "Fue directo a"
+     ],
+     [
+      "los que se *movían.",
+      "los vaqueros que se movían."
+     ]
+    ],
+    [
+     [
+      "Lo que lo provoca",
+      "Lo que lo provoca"
+     ],
+     [
+      "es el *movimiento,",
+      "es el movimiento,"
+     ],
+     [
+      "no el *color.",
+      "no el color."
+     ]
+    ],
+    [
+     [
+      "Y el siguiente",
+      "Y el siguiente"
+     ],
+     [
+      "seguro lo has",
+      "seguro lo has"
+     ],
+     [
+      "*dicho *tú.",
+      "dicho tú."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pez",
+   "sentences": [
+    [
+     [
+      "Mito número *3:",
+      "Mito número tres:"
+     ],
+     [
+      "el pez !dorado",
+      "el pez dorado"
+     ],
+     [
+      "tiene memoria",
+      "tiene memoria"
+     ],
+     [
+      "de *3 *segundos.",
+      "de tres segundos."
+     ]
+    ],
+    [
+     [
+      "*Falso.",
+      "Falso."
+     ]
+    ],
+    [
+     [
+      "Los científicos",
+      "Los científicos"
+     ],
+     [
+      "llevan *décadas",
+      "llevan décadas"
+     ],
+     [
+      "estudiándolos.",
+      "estudiándolos."
+     ]
+    ],
+    [
+     [
+      "Aprenden a",
+      "Pueden aprender a"
+     ],
+     [
+      "empujar una *palanca",
+      "empujar una palanca"
+     ],
+     [
+      "para recibir *comida.",
+      "para recibir comida."
+     ]
+    ],
+    [
+     [
+      "Aprenden *laberintos,",
+      "Aprenden laberintos,"
+     ],
+     [
+      "y a escapar",
+      "y a escapar"
+     ],
+     [
+      "de una *red.",
+      "de una red."
+     ]
+    ],
+    [
+     [
+      "Si les das comida",
+      "Si les das comida"
+     ],
+     [
+      "siempre en el",
+      "siempre en el"
+     ],
+     [
+      "*mismo *lado,",
+      "mismo lado,"
+     ],
+     [
+      "te *esperan *ahí.",
+      "te esperan ahí."
+     ]
+    ],
+    [
+     [
+      "En un estudio,",
+      "En un estudio,"
+     ],
+     [
+      "recordaron lo aprendido",
+      "recordaron lo aprendido"
+     ],
+     [
+      "al menos *3 *meses.",
+      "al menos tres meses."
+     ]
+    ],
+    [
+     [
+      "Eso es más de",
+      "Eso es más de"
+     ],
+     [
+      "*2 *millones de veces",
+      "dos millones de veces"
+     ],
+     [
+      "*3 *segundos.",
+      "tres segundos."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que el número *dos",
+      "que el número dos"
+     ],
+     [
+      "es todavía",
+      "es todavía"
+     ],
+     [
+      "más *famoso.",
+      "más famoso."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "avestruz",
+   "sentences": [
+    [
+     [
+      "Mito número *2:",
+      "Mito número dos:"
+     ],
+     [
+      "el !avestruz",
+      "el avestruz"
+     ],
+     [
+      "esconde la cabeza",
+      "esconde la cabeza"
+     ],
+     [
+      "en la *arena.",
+      "en la arena."
+     ]
+    ],
+    [
+     [
+      "*Falso.",
+      "Falso."
+     ]
+    ],
+    [
+     [
+      "Si lo hiciera,",
+      "Si lo hiciera,"
+     ],
+     [
+      "no podría *respirar.",
+      "no podría respirar."
+     ]
+    ],
+    [
+     [
+      "El avestruz",
+      "El avestruz"
+     ],
+     [
+      "cava un *hoyo",
+      "cava un hoyo"
+     ],
+     [
+      "en la arena",
+      "en la arena"
+     ],
+     [
+      "para sus *huevos.",
+      "para poner sus huevos."
+     ]
+    ],
+    [
+     [
+      "Y mete el *pico",
+      "Y mete el pico"
+     ],
+     [
+      "en el hoyo",
+      "en el hoyo"
+     ],
+     [
+      "para *voltear",
+      "para revisar y voltear"
+     ],
+     [
+      "los *huevos.",
+      "los huevos."
+     ]
+    ],
+    [
+     [
+      "Desde *lejos…",
+      "Desde lejos..."
+     ],
+     [
+      "parece que *entierra",
+      "parece que entierra"
+     ],
+     [
+      "la *cabeza.",
+      "la cabeza."
+     ]
+    ],
+    [
+     [
+      "Y si hay *peligro,",
+      "Y cuando hay peligro,"
+     ],
+     [
+      "se tumba *pegado",
+      "se tumba pegado"
+     ],
+     [
+      "al *suelo.",
+      "al suelo."
+     ]
+    ],
+    [
+     [
+      "Así parece",
+      "Así parece"
+     ],
+     [
+      "una *roca.",
+      "una roca."
+     ]
+    ],
+    [
+     [
+      "Este mito viene",
+      "Este mito viene"
+     ],
+     [
+      "de la antigua *Roma.",
+      "desde la antigua Roma."
+     ]
+    ],
+    [
+     [
+      "Pero el número *uno…",
+      "Pero el número uno..."
+     ],
+     [
+      "seguro lo creíste",
+      "seguro que lo creíste"
+     ],
+     [
+      "toda tu *vida.",
+      "toda tu vida."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "camello",
+   "sentences": [
+    [
+     [
+      "Mito número *1:",
+      "Mito número uno:"
+     ],
+     [
+      "el !camello",
+      "el camello"
+     ],
+     [
+      "guarda *agua",
+      "guarda agua"
+     ],
+     [
+      "en la *joroba.",
+      "en la joroba."
+     ]
+    ],
+    [
+     [
+      "*Falso.",
+      "Falso."
+     ]
+    ],
+    [
+     [
+      "La joroba está",
+      "La joroba está"
+     ],
+     [
+      "llena de *grasa.",
+      "llena de grasa."
+     ]
+    ],
+    [
+     [
+      "Puede tener hasta",
+      "Puede tener hasta"
+     ],
+     [
+      "*36 *kilos",
+      "treinta y seis kilos"
+     ],
+     [
+      "de *grasa.",
+      "de grasa."
+     ]
+    ],
+    [
+     [
+      "Sin comida,",
+      "Cuando no encuentra comida,"
+     ],
+     [
+      "convierte esa grasa",
+      "su cuerpo convierte esa grasa"
+     ],
+     [
+      "en *energía.",
+      "en energía."
+     ]
+    ],
+    [
+     [
+      "Por eso la joroba",
+      "Por eso la joroba"
+     ],
+     [
+      "cambia de *tamaño",
+      "cambia de tamaño"
+     ],
+     [
+      "según lo que *come.",
+      "según lo que come."
+     ]
+    ],
+    [
+     [
+      "¿Y el *agua?",
+      "¿Y el agua?"
+     ]
+    ],
+    [
+     [
+      "La guarda",
+      "La guarda"
+     ],
+     [
+      "en la *sangre.",
+      "en la sangre."
+     ]
+    ],
+    [
+     [
+      "Cuando la encuentra,",
+      "Cuando la encuentra,"
+     ],
+     [
+      "bebe más de",
+      "puede beber más de"
+     ],
+     [
+      "*70 *litros",
+      "setenta litros"
+     ],
+     [
+      "de una *vez.",
+      "de una sola vez."
+     ]
+    ],
+    [
+     [
+      "Como tomarte",
+      "Es como tomarte"
+     ],
+     [
+      "*140 *botellas",
+      "ciento cuarenta botellas"
+     ],
+     [
+      "de medio litro…",
+      "de medio litro..."
+     ],
+     [
+      "*seguidas.",
+      "seguidas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál de estos",
+      "¿Cuál de estos mitos"
+     ],
+     [
+      "!creías *tú?",
+      "creías tú?"
+     ]
+    ],
+    [
+     [
+      "Te leo en los",
+      "Te leo en los"
+     ],
+     [
+      "*comentarios.",
+      "comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme para",
+      "Sígueme para"
+     ],
+     [
+      "más *datos.",
+      "más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

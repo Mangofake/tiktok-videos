@@ -1288,3 +1288,258 @@ def termite_mound(ctx, x, y, s, a=1.0, col=(176, 112, 70), broken=0.0):
     if broken > 0:
         ctx.set_source_rgba(0.12, 0.07, 0.05, a * broken); _ellipse(ctx, 40, -120, 60 * broken, 80 * broken, 0.2); ctx.fill()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep07 animals: fruit bat, bull, goldfish, ostrich, camel
+BAT = dict(wing=(104, 74, 92), wing_d=(64, 44, 60), body=(150, 102, 70), belly=(196, 146, 100), ear=(96, 66, 60))
+
+def bat(ctx, x, y, s, T, flap=1.0, a=1.0, blindfold=0.0, eye_glow=0.0, pal=BAT):
+    """Fruit bat (flying fox), front view, wings flapping. Origin = body center. blindfold 0..1, eye_glow 0..1."""
+    if a <= 0: return
+    ctx.push_group(); ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ph = math.sin(T * 7) * flap
+    for side in (-1, 1):
+        ctx.save(); ctx.scale(side, 1)
+        lift = -70 * ph
+        wrist = (150, -80 + lift)
+        tips = [(310, -40 + lift * 1.3), (300, 60 + lift * 0.9), (230, 135 + lift * 0.5), (120, 150 + lift * 0.2)]
+        ctx.move_to(20, -40); ctx.line_to(*wrist); ctx.line_to(*tips[0])
+        prev = tips[0]
+        for tp in tips[1:]:
+            mx, my = (prev[0] + tp[0]) / 2 - 30, (prev[1] + tp[1]) / 2 - 20
+            ctx.curve_to(mx, my, mx, my, tp[0], tp[1]); prev = tp
+        ctx.curve_to(80, 100, 40, 80, 20, 70); ctx.close_path()
+        g = cairo.LinearGradient(0, -100, 0, 160)
+        g.add_color_stop_rgba(0, *rgb(pal["wing"])); g.add_color_stop_rgba(1, *rgb(pal["wing_d"]))
+        ctx.set_source(g); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(pal["wing_d"], 0.7))); ctx.set_line_width(6); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(20, -40); ctx.line_to(*wrist); ctx.stroke()
+        for tp in tips[:3]:
+            ctx.move_to(*wrist); ctx.line_to(*tp); ctx.stroke()
+        ctx.set_source_rgba(*rgb(pal["ear"])); ctx.arc(wrist[0], wrist[1] - 6, 9, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+    g = cairo.LinearGradient(0, -40, 0, 110)
+    g.add_color_stop_rgba(0, *rgb(pal["body"])); g.add_color_stop_rgba(1, *rgb(mul(pal["body"], 0.75)))
+    ctx.set_source(g); _ellipse(ctx, 0, 25, 50, 85); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"], 0.7)); _ellipse(ctx, 0, 10, 30, 50); ctx.fill()
+    for side in (-1, 1):  # ears
+        ctx.set_source_rgba(*rgb(pal["ear"]))
+        ctx.move_to(side * 18, -96); ctx.line_to(side * 44, -150); ctx.line_to(side * 46, -88); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 0, -72, 48, 42); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"])); _ellipse(ctx, 0, -48, 24, 18); ctx.fill()
+    ctx.set_source_rgba(0.12, 0.08, 0.08, 1); _ellipse(ctx, 0, -56, 9, 6); ctx.fill()
+    if eye_glow > 0:
+        for ex in (-19, 19): glow(ctx, ex, -80, 60, (255, 220, 120), 0.7 * eye_glow)
+    for ex in (-19, 19):
+        ctx.set_source_rgba(0.06, 0.04, 0.05, 1); ctx.arc(ex, -80, 11, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(ex + 3, -84, 3.5, 0, 2 * math.pi); ctx.fill()
+    if blindfold > 0:
+        ctx.set_source_rgba(0.75, 0.16, 0.2, blindfold)
+        rrect(ctx, -56, -96 - (1 - blindfold) * 60, 112, 30, 10); ctx.fill()
+    ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+BULL = dict(top=(44, 34, 32), body=(78, 58, 50), belly=(112, 88, 76), leg=(60, 46, 40), horn=(238, 226, 196), muzzle=(140, 112, 102))
+
+def bull(ctx, x, y, s, T, p=0.0, run=0.0, a=1.0, flip=False, pal=BULL, head_low=0.0):
+    """Bull, side view facing right. Origin = ground under the body. p = gait phase, run 0..1, head_low 0..1 (charge)."""
+    if a <= 0: return
+    ctx.push_group(); ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    bob = -8 * run * abs(math.sin(2 * math.pi * p)) - 2 * math.sin(T * 2)
+    ctx.translate(0, -175 + bob)
+    offs = dict(FL=0.0, FR=0.5, HL=0.5, HR=0.0)
+    fh, hh = (115, 40), (-125, 35)
+    hoof = (30, 24, 22)
+    for k, front in (("FR", True), ("HR", False)):
+        a1, b1 = gait(p, offs[k], front, run)
+        base = fh if front else hh
+        leg(ctx, (base[0] - 12, base[1]), a1, b1, 70, 72, 40, 26, mul(pal["leg"], 0.65), hoof)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(pal["top"])); ctx.set_line_width(9)
+    sw = 12 * math.sin(T * 2.5)
+    ctx.move_to(-190, -40); ctx.curve_to(-215, -10, -212 + sw, 40, -205 + sw, 85); ctx.stroke()
+    ctx.arc(-205 + sw, 92, 13, 0, 2 * math.pi); ctx.fill()
+    ctx.move_to(-195, -45)
+    ctx.curve_to(-130, -95, 20, -88, 80, -118)
+    ctx.curve_to(150, -132, 200, -70, 190, -10)
+    ctx.curve_to(185, 55, 110, 70, 20, 62)
+    ctx.curve_to(-80, 72, -185, 66, -200, 10)
+    ctx.curve_to(-205, -15, -202, -35, -195, -45); ctx.close_path()
+    g = cairo.LinearGradient(0, -120, 0, 70)
+    g.add_color_stop_rgba(0, *rgb(pal["top"])); g.add_color_stop_rgba(0.6, *rgb(pal["body"])); g.add_color_stop_rgba(1, *rgb(pal["belly"]))
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.save(); ctx.clip()
+    hl = cairo.LinearGradient(0, -120, 0, -60); hl.add_color_stop_rgba(0, 1, 1, 1, 0.14); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.paint(); ctx.restore(); ctx.new_path()
+    hx, hy = 225, lerp(-30, 40, head_low)
+    ctx.set_source_rgba(*rgb(pal["body"]))
+    ctx.move_to(120, -110); ctx.line_to(hx - 20, hy - 45); ctx.line_to(hx + 10, hy + 40); ctx.line_to(170, 50); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(lerp(0.15, 0.55, head_low))
+    ctx.set_source_rgba(*rgb(mul(pal["horn"], 0.8))); ctx.set_line_width(16)
+    ctx.move_to(-20, -40); ctx.curve_to(-50, -70, -10, -120, 25, -112); ctx.stroke()
+    hg = cairo.LinearGradient(0, -50, 0, 60); hg.add_color_stop_rgba(0, *rgb(pal["top"])); hg.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(hg); _ellipse(ctx, 0, 0, 58, 50); ctx.fill()
+    ctx.move_to(10, -35); ctx.curve_to(60, -30, 85, 0, 85, 30); ctx.curve_to(70, 60, 20, 55, 0, 40); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["muzzle"])); _ellipse(ctx, 62, 32, 32, 26); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.07, 0.07, 1); _ellipse(ctx, 76, 28, 6, 4); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["horn"])); ctx.set_line_width(20)
+    ctx.move_to(-8, -38); ctx.curve_to(-30, -80, 20, -130, 55, -118); ctx.stroke()
+    ctx.set_line_width(10); ctx.move_to(40, -122); ctx.line_to(62, -116); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["top"])); _ellipse(ctx, -40, -18, 26, 12, -0.4); ctx.fill()
+    ctx.set_source_rgba(0.06, 0.04, 0.04, 1); ctx.arc(22, -10, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(25, -13, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    for k, front in (("FL", True), ("HL", False)):
+        a1, b1 = gait(p, offs[k], front, run)
+        leg(ctx, fh if front else hh, a1, b1, 70, 72, 44, 28, pal["leg"], hoof)
+    ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+def goldfish(ctx, x, y, s, T, a=1.0, flip=False, top=(255, 176, 64), bot=(236, 104, 28)):
+    """Goldfish, side view facing right. Origin = body center."""
+    if a <= 0: return
+    ctx.push_group(); ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    sw = math.sin(T * 6)
+    ctx.set_source_rgba(*rgb(mul(top, 1.05), 0.85))
+    ctx.move_to(-75, 0); ctx.curve_to(-120, -40, -160, -95 + 15 * sw, -195, -85 + 25 * sw)
+    ctx.curve_to(-160, -30 + 10 * sw, -160, 30 + 10 * sw, -195, 85 + 25 * sw)
+    ctx.curve_to(-160, 95 + 15 * sw, -120, 40, -75, 0); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(bot, 0.5)); ctx.set_line_width(3)
+    for k in (-50, -20, 20, 50):
+        ctx.move_to(-85, 0); ctx.line_to(-175, k * 1.4 + 18 * sw); ctx.stroke()
+    ctx.set_source_rgba(*rgb(top, 0.9))
+    ctx.move_to(-40, -52); ctx.curve_to(-20, -115, 30, -105, 45, -55); ctx.close_path(); ctx.fill()
+    ctx.move_to(-10, 50); ctx.curve_to(0, 85, 25, 85, 30, 52); ctx.close_path(); ctx.fill()
+    g = cairo.LinearGradient(0, -65, 0, 65); g.add_color_stop_rgba(0, *rgb(top)); g.add_color_stop_rgba(1, *rgb(bot))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 100, 64); ctx.fill()
+    ctx.set_source_rgba(1, 0.92, 0.7, 0.45); _ellipse(ctx, 10, 28, 70, 24); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.22); ctx.set_line_width(3)
+    for i in range(4):
+        for j in range(3):
+            ctx.new_path(); ctx.arc(-40 + i * 22, -24 + j * 22, 11, -1.2, 1.2); ctx.stroke()
+    ctx.set_source_rgba(*rgb(bot, 0.8)); ctx.set_line_width(4); ctx.new_path(); ctx.arc(40, 0, 30, -1.1, 1.1); ctx.stroke()
+    ctx.set_source_rgba(*rgb(top, 0.9)); _ellipse(ctx, 25, 25, 26, 12, 0.6 + 0.3 * sw); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 1); ctx.arc(62, -14, 15, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.05, 0.08, 1); ctx.arc(66, -14, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(69, -17, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(bot, 0.7))); ctx.set_line_width(4); ctx.new_path(); ctx.arc(92, 10, 7, 0.3, 2.4); ctx.stroke()
+    ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+OSTRICH = dict(body=(46, 40, 44), body_l=(80, 72, 78), plume=(244, 240, 232), skin=(228, 168, 156), leg=(222, 156, 144))
+
+def ostrich(ctx, x, y, s, T, p=0.0, walk=0.0, a=1.0, head_down=0.0, flat=0.0, flip=False, pal=OSTRICH):
+    """Ostrich, side view facing right. Origin = ground. head_down 0..1 lowers the head to the ground (x≈+215 s),
+    flat 0..1 lies flat on the ground with the neck stretched forward."""
+    if a <= 0: return
+    ctx.push_group(); ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    by = lerp(-330, -70, flat) - 3 * math.sin(T * 2) * (1 - flat) - 8 * walk * abs(math.sin(2 * math.pi * p))
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k, off in ((0, 0.5), (1, 0.0)):
+        ph = 2 * math.pi * (p + off)
+        th1 = 0.45 * walk * math.sin(ph) - 0.15
+        th2 = th1 + 0.3 + 0.5 * walk * max(0, math.cos(ph))
+        th1 = lerp(th1, 1.45, flat); th2 = lerp(th2, -1.3, flat)
+        col = pal["leg"] if k else mul(pal["leg"], 0.7)
+        hx, hy = 10 - 14 * (1 - k), by + 40
+        x1, y1 = hx + 140 * math.sin(th1), hy + 140 * math.cos(th1)
+        x2, y2 = x1 + 160 * math.sin(th2), y1 + 160 * math.cos(th2)
+        ctx.set_source_rgba(*rgb(col)); ctx.set_line_width(30); ctx.move_to(hx, hy); ctx.line_to(x1, y1); ctx.stroke()
+        ctx.set_line_width(16); ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+        ctx.set_line_width(12); ctx.move_to(x2, y2); ctx.line_to(x2 + 30, y2 + 2); ctx.stroke()
+    # neck + head
+    sx, sy = 95, by - 40
+    hd = clamp(head_down)
+    stand = (175, by - 330); down = (215, -10); lie = (330, -40)
+    hx = lerp(lerp(stand[0], down[0], hd), lie[0], flat); hy = lerp(lerp(stand[1], down[1], hd), lie[1], flat)
+    c1 = (lerp(lerp(150, 200, hd), 200, flat), lerp(lerp(by - 120, by - 40, hd), -55, flat))
+    c2 = (lerp(lerp(165, 230, hd), 280, flat), lerp(lerp(by - 250, by + 120, hd), -45, flat))
+    ctx.set_source_rgba(*rgb(pal["skin"])); ctx.set_line_width(26)
+    ctx.move_to(sx, sy); ctx.curve_to(c1[0], c1[1], c2[0], c2[1], hx, hy); ctx.stroke()
+    ang = lerp(lerp(0.1, 1.4, hd), 0.05, flat)
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang)
+    ctx.set_source_rgba(*rgb(pal["skin"])); _ellipse(ctx, 0, 0, 30, 23); ctx.fill()
+    ctx.set_source_rgba(*rgb((236, 200, 150))); ctx.move_to(18, -8); ctx.line_to(58, 2); ctx.line_to(18, 12); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.04, 0.05, 1); ctx.arc(6, -6, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(8, -9, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.04, 0.05, 1); ctx.set_line_width(2.5)
+    for k in range(3): ctx.move_to(0 + k * 5, -14); ctx.line_to(-2 + k * 6, -21); ctx.stroke()
+    ctx.restore()
+    # body
+    ctx.save(); ctx.translate(0, by); ctx.rotate(-0.08 * (1 - flat))
+    ctx.set_source_rgba(*rgb(pal["plume"]))
+    for k in range(5): _ellipse(ctx, -150 - k * 6, -20 + k * 14, 50, 22, 0.5 - k * 0.15); ctx.fill()
+    g = cairo.LinearGradient(0, -90, 0, 90); g.add_color_stop_rgba(0, *rgb(pal["body_l"])); g.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 140, 88); ctx.fill()
+    for k in range(9):
+        ctx.arc(-110 + k * 27, 70 + 8 * math.sin(k * 1.7), 22, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["plume"], 0.92))
+    ctx.move_to(-110, -20); ctx.curve_to(-60, -60, 40, -50, 70, -10); ctx.curve_to(20, 20, -60, 25, -110, -20); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+CAMEL = dict(top=(190, 140, 84), body=(214, 170, 108), belly=(238, 208, 160), leg=(204, 160, 100), hoof=(120, 88, 58))
+
+def _camel_body(ctx, hump):
+    hh = 60 + 150 * hump
+    ctx.move_to(-170, 0)
+    ctx.curve_to(-175, -50, -120, -62, -90, -62)
+    ctx.curve_to(-70, -62 - hh, 70, -62 - hh, 95, -58)
+    ctx.curve_to(150, -52, 175, -30, 170, 10)
+    ctx.curve_to(165, 62, 60, 70, 0, 66)
+    ctx.curve_to(-80, 70, -165, 56, -170, 0); ctx.close_path()
+
+def camel(ctx, x, y, s, T, p=0.0, walk=0.0, a=1.0, hump=1.0, xray=0.0, kind="fat", drink=0.0, flip=False, pal=CAMEL):
+    """Dromedary, side view facing right. Origin = ground. hump 0..1 size; xray 0..1 shows inside the hump
+    (kind 'fat' = yellow fat, 'water' = blue drops); drink 0..1 lowers the head to the ground (x≈+300 s)."""
+    if a <= 0: return
+    ctx.push_group(); ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    by = -330 - 3 * math.sin(T * 2) - 6 * walk * abs(math.sin(2 * math.pi * p))
+    ctx.translate(0, by)
+    offs = dict(FL=0.0, FR=0.5, HL=0.5, HR=0.0)
+    fh, hh = (115, 40), (-115, 40)
+    for k, front in (("FR", True), ("HR", False)):
+        a1, b1 = gait(p, offs[k], front, walk * 0.3)
+        base = fh if front else hh
+        leg(ctx, (base[0] - 12, base[1]), a1, b1, 140, 150, 30, 18, mul(pal["leg"], 0.7), mul(pal["hoof"], 0.7))
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(pal["top"])); ctx.set_line_width(8)
+    sw = 8 * math.sin(T * 2.2)
+    ctx.move_to(-165, -20); ctx.curve_to(-185, 10, -180 + sw, 60, -178 + sw, 100); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(pal["top"], 0.6))); _ellipse(ctx, -178 + sw, 108, 9, 16); ctx.fill()
+    # neck + head
+    hd = clamp(drink)
+    hx, hy = lerp(330, 320, hd), lerp(-180, 300, hd)
+    ctx.set_source_rgba(*rgb(pal["body"])); ctx.set_line_width(56)
+    ctx.move_to(130, -10); ctx.curve_to(lerp(230, 250, hd), lerp(40, 60, hd), lerp(300, 300, hd), lerp(-20, 150, hd), hx - 10, hy + 20); ctx.stroke()
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(lerp(0.15, 1.2, hd))
+    hg = cairo.LinearGradient(0, -40, 0, 40); hg.add_color_stop_rgba(0, *rgb(pal["top"])); hg.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(hg)
+    ctx.move_to(-30, -32); ctx.curve_to(20, -42, 70, -30, 82, 0); ctx.curve_to(88, 22, 70, 34, 50, 30)
+    ctx.curve_to(20, 34, -20, 36, -35, 20); ctx.curve_to(-45, 0, -42, -26, -30, -32); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"])); _ellipse(ctx, 60, 24, 22, 10); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["top"])); _ellipse(ctx, -24, -36, 9, 14, -0.4); ctx.fill()
+    ctx.set_source_rgba(0.08, 0.05, 0.04, 1); ctx.arc(14, -12, 7, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(16, -14, 2.2, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["top"], 0.8))); ctx.set_line_width(5); ctx.move_to(4, -20); ctx.line_to(26, -22); ctx.stroke()
+    ctx.set_source_rgba(0.1, 0.07, 0.05, 1); ctx.set_line_width(3.5); ctx.move_to(72, -4); ctx.line_to(80, 4); ctx.stroke()
+    ctx.restore()
+    # body
+    _camel_body(ctx, hump)
+    g = cairo.LinearGradient(0, -62 - 60 - 150 * hump, 0, 70)
+    g.add_color_stop_rgba(0, *rgb(pal["top"])); g.add_color_stop_rgba(0.55, *rgb(pal["body"])); g.add_color_stop_rgba(1, *rgb(pal["belly"]))
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.save(); ctx.clip()
+    hl = cairo.LinearGradient(0, -220, 0, -60); hl.add_color_stop_rgba(0, 1, 1, 1, 0.16); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.paint()
+    if xray > 0:
+        top_y = -62 - (60 + 150 * hump) * 0.72
+        ctx.set_source_rgba(0.05, 0.06, 0.1, 0.55 * xray); _ellipse(ctx, 5, (top_y - 62) / 2 + 6, 105, (-62 - top_y) / 2 + 40); ctx.fill()
+        r = random.Random(5)
+        for i in range(16):
+            px = r.uniform(-75, 80); py = lerp(top_y + 30, -40, r.random())
+            if kind == "fat":
+                rr = r.uniform(14, 24) * (0.6 + 0.4 * hump)
+                ctx.set_source_rgba(1.0, 0.86, 0.36, 0.95 * xray); ctx.arc(px, py, rr, 0, 2 * math.pi); ctx.fill()
+                ctx.set_source_rgba(1, 1, 1, 0.5 * xray); ctx.arc(px - rr * 0.3, py - rr * 0.3, rr * 0.3, 0, 2 * math.pi); ctx.fill()
+            elif i < 9:
+                drop(ctx, px, py + 6 * math.sin(T * 3 + i), 0.22, (90, 170, 255), 0.95 * xray)
+    ctx.restore(); ctx.new_path()
+    for k, front in (("FL", True), ("HL", False)):
+        a1, b1 = gait(p, offs[k], front, walk * 0.3)
+        leg(ctx, fh if front else hh, a1, b1, 140, 150, 34, 20, pal["leg"], pal["hoof"])
+    ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
