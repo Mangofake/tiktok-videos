@@ -1,0 +1,875 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal *existe",
+      "Este animal existe"
+     ],
+     [
+      "de !verdad…",
+      "de verdad..."
+     ]
+    ],
+    [
+     [
+      "y casi *nadie",
+      "y casi nadie"
+     ],
+     [
+      "lo *conoce.",
+      "lo conoce."
+     ]
+    ],
+    [
+     [
+      "Parece una *piña",
+      "Parece una piña"
+     ],
+     [
+      "con *patas.",
+      "con patas."
+     ]
+    ],
+    [
+     [
+      "Es el *pangolín,",
+      "Es el pangolín,"
+     ],
+     [
+      "y aquí van *5 *datos",
+      "y aquí van cinco datos"
+     ],
+     [
+      "increíbles.",
+      "increíbles."
+     ]
+    ],
+    [
+     [
+      "El *último",
+      "El último"
+     ],
+     [
+      "parece *imposible.",
+      "parece imposible."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ],
+     [
+      "su !armadura.",
+      "su armadura."
+     ]
+    ],
+    [
+     [
+      "Es el único",
+      "Es el único"
+     ],
+     [
+      "*mamífero",
+      "mamífero"
+     ],
+     [
+      "cubierto",
+      "cubierto"
+     ],
+     [
+      "de *escamas.",
+      "de escamas."
+     ]
+    ],
+    [
+     [
+      "Existen *8 *especies:",
+      "Existen ocho especies:"
+     ],
+     [
+      "*4 en *África",
+      "cuatro en África"
+     ],
+     [
+      "y *4 en *Asia.",
+      "y cuatro en Asia."
+     ]
+    ],
+    [
+     [
+      "Y están hechas",
+      "Y están hechas"
+     ],
+     [
+      "de *queratina…",
+      "de queratina..."
+     ]
+    ],
+    [
+     [
+      "lo mismo",
+      "lo mismo"
+     ],
+     [
+      "que tus *uñas.",
+      "que tus uñas."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "tener el cuerpo",
+      "tener el cuerpo"
+     ],
+     [
+      "cubierto",
+      "cubierto"
+     ],
+     [
+      "de *uñas",
+      "de uñas"
+     ],
+     [
+      "gigantes.",
+      "gigantes."
+     ]
+    ],
+    [
+     [
+      "Esas escamas",
+      "Esas escamas"
+     ],
+     [
+      "pesan cerca",
+      "pesan cerca"
+     ],
+     [
+      "del *20 *%",
+      "del veinte por ciento"
+     ],
+     [
+      "de su *cuerpo.",
+      "de su cuerpo."
+     ]
+    ],
+    [
+     [
+      "Por desgracia,",
+      "Por desgracia,"
+     ],
+     [
+      "por ellas",
+      "por ellas"
+     ],
+     [
+      "es el mamífero",
+      "es el mamífero"
+     ],
+     [
+      "*salvaje",
+      "salvaje"
+     ],
+     [
+      "más *traficado",
+      "más traficado"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Pero su armadura",
+      "Pero su armadura"
+     ],
+     [
+      "esconde",
+      "esconde"
+     ],
+     [
+      "un *truco",
+      "un truco"
+     ],
+     [
+      "todavía mejor.",
+      "todavía mejor."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ],
+     [
+      "se hace !bola.",
+      "se hace bola."
+     ]
+    ],
+    [
+     [
+      "Cuando siente",
+      "Cuando siente"
+     ],
+     [
+      "*peligro,",
+      "peligro,"
+     ],
+     [
+      "se *enrolla",
+      "se enrolla"
+     ],
+     [
+      "como una *pelota.",
+      "como una pelota."
+     ]
+    ],
+    [
+     [
+      "Así queda",
+      "Así queda"
+     ],
+     [
+      "en menos",
+      "en menos"
+     ],
+     [
+      "de la *mitad",
+      "de la mitad"
+     ],
+     [
+      "de su tamaño.",
+      "de su tamaño."
+     ]
+    ],
+    [
+     [
+      "Esconde la *cara",
+      "Esconde la cara"
+     ],
+     [
+      "y la *panza,",
+      "y la panza,"
+     ],
+     [
+      "que no tienen",
+      "que no tienen"
+     ],
+     [
+      "escamas.",
+      "escamas."
+     ]
+    ],
+    [
+     [
+      "Y si eso no basta,",
+      "Y si eso no basta,"
+     ],
+     [
+      "suelta un *olor",
+      "suelta un olor"
+     ],
+     [
+      "muy *fuerte",
+      "muy fuerte"
+     ],
+     [
+      "desde la base",
+      "desde la base"
+     ],
+     [
+      "de la *cola.",
+      "de la cola."
+     ]
+    ],
+    [
+     [
+      "Su nombre",
+      "Su nombre"
+     ],
+     [
+      "viene del *malayo,",
+      "viene del malayo,"
+     ],
+     [
+      "y significa",
+      "y significa"
+     ],
+     [
+      "*el que",
+      "el que"
+     ],
+     [
+      "se *enrolla.",
+      "se enrolla."
+     ]
+    ],
+    [
+     [
+      "Hay videos",
+      "Hay videos"
+     ],
+     [
+      "de *leones",
+      "de leones"
+     ],
+     [
+      "intentando",
+      "intentando"
+     ],
+     [
+      "morderlo…",
+      "morderlo..."
+     ]
+    ],
+    [
+     [
+      "y se *rinden.",
+      "y se rinden."
+     ]
+    ],
+    [
+     [
+      "No logran *atravesar",
+      "No logran atravesar"
+     ],
+     [
+      "sus escamas.",
+      "sus escamas."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que lo que pasa",
+      "que lo que pasa"
+     ],
+     [
+      "en su *estómago",
+      "en su estómago"
+     ],
+     [
+      "es más raro.",
+      "es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ],
+     [
+      "no tiene !dientes.",
+      "no tiene dientes."
+     ]
+    ],
+    [
+     [
+      "Ni *uno.",
+      "Ni uno."
+     ]
+    ],
+    [
+     [
+      "Entonces,",
+      "Entonces,"
+     ],
+     [
+      "¿cómo *mastica?",
+      "¿cómo mastica?"
+     ]
+    ],
+    [
+     [
+      "No mastica:",
+      "No mastica:"
+     ],
+     [
+      "se traga",
+      "se traga"
+     ],
+     [
+      "la comida",
+      "la comida"
+     ],
+     [
+      "*entera.",
+      "entera."
+     ]
+    ],
+    [
+     [
+      "Y para molerla,",
+      "Y para molerla,"
+     ],
+     [
+      "se traga",
+      "se traga"
+     ],
+     [
+      "*piedritas.",
+      "piedritas."
+     ]
+    ],
+    [
+     [
+      "Su *estómago",
+      "Su estómago"
+     ],
+     [
+      "tiene *espinas",
+      "tiene espinas"
+     ],
+     [
+      "de queratina,",
+      "de queratina,"
+     ],
+     [
+      "y junto",
+      "y junto"
+     ],
+     [
+      "con las piedras,",
+      "con las piedras,"
+     ],
+     [
+      "*tritura",
+      "tritura"
+     ],
+     [
+      "los insectos.",
+      "los insectos."
+     ]
+    ],
+    [
+     [
+      "Es como tener",
+      "Es como tener"
+     ],
+     [
+      "un *molino",
+      "un molino"
+     ],
+     [
+      "en la *panza.",
+      "en la panza."
+     ]
+    ],
+    [
+     [
+      "Y mientras come,",
+      "Y mientras come,"
+     ],
+     [
+      "cierra las *orejas",
+      "cierra las orejas"
+     ],
+     [
+      "y la *nariz,",
+      "y la nariz,"
+     ],
+     [
+      "para que no",
+      "para que no"
+     ],
+     [
+      "se le metan",
+      "se le metan"
+     ],
+     [
+      "las hormigas.",
+      "las hormigas."
+     ]
+    ],
+    [
+     [
+      "Y el dato *cuatro",
+      "Y el dato cuatro"
+     ],
+     [
+      "es un número",
+      "es un número"
+     ],
+     [
+      "que *marea.",
+      "que marea."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ],
+     [
+      "su !apetito.",
+      "su apetito."
+     ]
+    ],
+    [
+     [
+      "Come casi solo",
+      "Come casi solo"
+     ],
+     [
+      "*hormigas",
+      "hormigas"
+     ],
+     [
+      "y *termitas.",
+      "y termitas."
+     ]
+    ],
+    [
+     [
+      "Con sus *garras",
+      "Con sus garras"
+     ],
+     [
+      "rompe",
+      "rompe"
+     ],
+     [
+      "los *hormigueros",
+      "los hormigueros"
+     ],
+     [
+      "y los nidos",
+      "y los nidos"
+     ],
+     [
+      "de termitas.",
+      "de termitas."
+     ]
+    ],
+    [
+     [
+      "Un solo",
+      "Un solo"
+     ],
+     [
+      "pangolín",
+      "pangolín"
+     ],
+     [
+      "puede comer",
+      "puede comer"
+     ],
+     [
+      "unos *70 *millones",
+      "unos setenta millones"
+     ],
+     [
+      "de insectos",
+      "de insectos"
+     ],
+     [
+      "al *año.",
+      "al año."
+     ]
+    ],
+    [
+     [
+      "Son más insectos",
+      "Son más insectos"
+     ],
+     [
+      "que personas",
+      "que personas"
+     ],
+     [
+      "en toda",
+      "en toda"
+     ],
+     [
+      "*España.",
+      "España."
+     ]
+    ],
+    [
+     [
+      "Es un control",
+      "Es un control"
+     ],
+     [
+      "de *plagas",
+      "de plagas"
+     ],
+     [
+      "natural.",
+      "natural."
+     ]
+    ],
+    [
+     [
+      "Pero para comer",
+      "Pero para comer"
+     ],
+     [
+      "tantos insectos,",
+      "tantos insectos,"
+     ],
+     [
+      "necesita",
+      "necesita"
+     ],
+     [
+      "un arma *secreta.",
+      "un arma secreta."
+     ]
+    ],
+    [
+     [
+      "Y es el dato",
+      "Y es el dato"
+     ],
+     [
+      "más *loco",
+      "más loco"
+     ],
+     [
+      "de todos.",
+      "de todos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ],
+     [
+      "su !lengua.",
+      "su lengua."
+     ]
+    ],
+    [
+     [
+      "Puede medir",
+      "Puede medir"
+     ],
+     [
+      "más de *40 *cm.",
+      "más de cuarenta centímetros."
+     ]
+    ],
+    [
+     [
+      "En algunos",
+      "En algunos"
+     ],
+     [
+      "pangolines,",
+      "pangolines,"
+     ],
+     [
+      "es más *larga",
+      "es más larga"
+     ],
+     [
+      "que su cabeza",
+      "que su cabeza"
+     ],
+     [
+      "y su cuerpo",
+      "y su cuerpo"
+     ],
+     [
+      "*juntos.",
+      "juntos."
+     ]
+    ],
+    [
+     [
+      "¿Y dónde",
+      "¿Y dónde"
+     ],
+     [
+      "la *guarda?",
+      "la guarda?"
+     ]
+    ],
+    [
+     [
+      "No en la boca…",
+      "No en la boca..."
+     ]
+    ],
+    [
+     [
+      "sino dentro",
+      "sino dentro"
+     ],
+     [
+      "del *pecho.",
+      "del pecho."
+     ]
+    ],
+    [
+     [
+      "La guarda",
+      "La guarda"
+     ],
+     [
+      "en una *funda",
+      "en una funda"
+     ],
+     [
+      "de *músculo,",
+      "de músculo,"
+     ],
+     [
+      "como una *espada",
+      "como una espada"
+     ],
+     [
+      "en su vaina.",
+      "en su vaina."
+     ]
+    ],
+    [
+     [
+      "Está *anclada",
+      "Está anclada"
+     ],
+     [
+      "cerca de",
+      "cerca de"
+     ],
+     [
+      "la *cadera",
+      "la cadera"
+     ],
+     [
+      "y las últimas",
+      "y las últimas"
+     ],
+     [
+      "*costillas.",
+      "costillas."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "que tu lengua",
+      "que tu lengua"
+     ],
+     [
+      "empezara",
+      "empezara"
+     ],
+     [
+      "en tu *cintura.",
+      "en tu cintura."
+     ]
+    ],
+    [
+     [
+      "Y es *pegajosa,",
+      "Y es pegajosa,"
+     ],
+     [
+      "perfecta",
+      "perfecta"
+     ],
+     [
+      "para sacar",
+      "para sacar"
+     ],
+     [
+      "hormigas",
+      "hormigas"
+     ],
+     [
+      "de sus *túneles.",
+      "de sus túneles."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "!sorprendió",
+      "sorprendió"
+     ],
+     [
+      "*más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los",
+      "en los"
+     ],
+     [
+      "*comentarios.",
+      "comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más",
+      "para más"
+     ],
+     [
+      "*datos.",
+      "datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

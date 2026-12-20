@@ -1087,3 +1087,204 @@ def harpoon_icon(ctx, x, y, s, a=1.0, ang=0.0):
     ctx.set_source(g); ctx.move_to(0, 0); ctx.line_to(-80, -34); ctx.line_to(-62, 0); ctx.line_to(-80, 34); ctx.close_path(); ctx.fill()
     rrect(ctx, -110, -14, 56, 28, 8); ctx.fill()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep06 pangolin (+ ant, stone, termite mound)
+PANGO = dict(scale=(176, 126, 78), edge=(104, 70, 40), hi=(222, 178, 120), skin=(222, 186, 156), skin_d=(186, 146, 116),
+             far=(132, 92, 56), claw=(60, 44, 32), tongue=(236, 112, 132))
+
+def _pg_scale(ctx, x, y, r, rot, pal, a, shade=1.0):
+    """One overlapping scale, rounded free edge pointing toward -x (the tail) after rotation."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    ctx.move_to(r * 0.55, -r); ctx.curve_to(-r * 0.4, -r * 1.05, -r * 1.15, -r * 0.45, -r * 1.1, 0)
+    ctx.curve_to(-r * 1.15, r * 0.45, -r * 0.4, r * 1.05, r * 0.55, r); ctx.close_path()
+    g = cairo.LinearGradient(-r, 0, r * 0.5, 0)
+    g.add_color_stop_rgba(0, *rgb(mul(pal["hi"], shade), a)); g.add_color_stop_rgba(1, *rgb(mul(pal["scale"], shade * 0.92), a))
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.set_source_rgba(*rgb(pal["edge"], 0.9 * a)); ctx.set_line_width(max(1.5, r * 0.09)); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["edge"], 0.35 * a)); ctx.set_line_width(max(1.0, r * 0.05))
+    ctx.move_to(-r * 0.7, 0); ctx.line_to(r * 0.3, 0); ctx.stroke()
+    ctx.restore()
+
+def _pg_body_path(ctx, br):
+    ctx.move_to(-175, -22)
+    ctx.curve_to(-200, -120, -110, -200 - 8 * br, -10, -198 - 8 * br)
+    ctx.curve_to(90, -196 - 6 * br, 150, -150, 168, -112)
+    ctx.line_to(160, -48)
+    ctx.curve_to(90, -20, -60, -10, -175, -22); ctx.close_path()
+
+def _pg_tail_path(ctx, sw):
+    ctx.move_to(-150, -150)
+    ctx.curve_to(-260, -150, -360, -90 + sw * 10, -430, -14 + sw * 6)
+    ctx.curve_to(-440, 0, -425, 6, -405, 2)
+    ctx.curve_to(-330, -10, -250, -16, -160, -24); ctx.close_path()
+
+def _pg_leg(ctx, hx, hy, ang, s_len, pal, a, front, far=False):
+    col = pal["far"] if far else pal["scale"]
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang)
+    ctx.set_source_rgba(*rgb(col, a)); rrect(ctx, -24, -10, 48, s_len, 22); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["edge"], 0.5 * a)); ctx.set_line_width(2.5); rrect(ctx, -24, -10, 48, s_len, 22); ctx.stroke()
+    # foot + claws (front claws are long, for digging)
+    ctx.set_source_rgba(*rgb(pal["skin_d"] if far else pal["skin"], a)); _ellipse(ctx, 6, s_len - 6, 30, 16); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["claw"], a)); ctx.set_line_width(7 if front else 5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    L = 46 if front else 22
+    for k in range(3):
+        ox = 2 + k * 12
+        ctx.move_to(ox, s_len - 2); ctx.curve_to(ox + L * 0.5, s_len, ox + L * 0.85, s_len + 4, ox + L, s_len + 10); ctx.stroke()
+    ctx.restore()
+
+def pangolin(ctx, x, y, s, T, p=0.0, walk=1.0, tongue=0.0, alpha=1.0, flip=False, pal=PANGO, sniff=0.0, xray=0.0, tongue_in=0.0):
+    """Ground pangolin, side view facing right. (x, y) = ground under the body. p = walk phase (cycles), walk 0..1.
+    tongue 0..1 = tongue sticking out (up to ~1.7x body length). xray 0..1 = see-through body showing ribs, hip and the
+    tongue's root near the pelvis (tongue_in 0..1 draws that inner tongue)."""
+    if alpha <= 0: return
+    ctx.push_group()
+    ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    br = math.sin(T * 2.2)
+    ph = 2 * math.pi * p
+    bob = -4 * abs(math.sin(ph)) * walk
+    sw = math.sin(T * 1.6) * 0.6 + math.sin(ph) * 0.4 * walk
+    ctx.translate(0, bob)
+    # far legs
+    _pg_leg(ctx, 110, -70, -0.45 * math.sin(ph + math.pi) * walk, 74, pal, 1, True, far=True)
+    _pg_leg(ctx, -120, -70, -0.45 * math.sin(ph) * walk, 74, pal, 1, False, far=True)
+    # tail
+    ctx.save(); _pg_tail_path(ctx, sw); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["scale"])); ctx.paint()
+    for i in range(12):
+        u = i / 11
+        tx = lerp(-410, -170, u); r = lerp(14, 30, u)
+        ty_top = lerp(-12, -146, u ** 1.2) + sw * 8 * (1 - u)
+        ty_bot = lerp(0, -26, u)
+        rows = max(1, int((ty_bot - ty_top) / (r * 1.4)) + 1)
+        for j in range(rows):
+            ty = lerp(ty_top + r * 0.6, ty_bot - r * 0.2, j / max(1, rows - 1)) if rows > 1 else (ty_top + ty_bot) / 2
+            _pg_scale(ctx, tx + (j % 2) * r * 0.5, ty, r, 0.25 * (1 - u), pal, 1, shade=1.0 - 0.15 * j / max(1, rows))
+    ctx.restore()
+    # head (behind the body's front scales)
+    hx, hy = 150, -80 - 20 * sniff
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(0.12 - 0.12 * sniff + 0.03 * math.sin(T * 3))
+    g = cairo.LinearGradient(0, -50, 0, 40); g.add_color_stop_rgba(0, *rgb(pal["skin"])); g.add_color_stop_rgba(1, *rgb(pal["skin_d"]))
+    ctx.move_to(-10, -52); ctx.curve_to(60, -56, 120, -26, 150, 2); ctx.curve_to(156, 8, 152, 14, 144, 14)
+    ctx.curve_to(100, 22, 40, 44, -10, 40); ctx.close_path(); ctx.set_source(g); ctx.fill()
+    # little head scales
+    for k in range(3):
+        _pg_scale(ctx, 8 + k * 28, -40 + k * 6, 18 - k * 3, 0.15, pal, 1)
+    # ear + eye
+    ctx.set_source_rgba(*rgb(pal["skin_d"])); _ellipse(ctx, 10, -18, 9, 12); ctx.fill()
+    ctx.set_source_rgba(0.08, 0.06, 0.05, 1); ctx.arc(62, -16, 8.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(65, -19, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.25, 0.16, 0.14, 1); ctx.arc(146, 6, 4, 0, 2 * math.pi); ctx.fill()
+    if tongue > 0:
+        L = 560 * tongue
+        ctx.set_source_rgba(*rgb(pal["tongue"])); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_line_width(9)
+        ctx.move_to(146, 10)
+        n = 24
+        for i in range(1, n + 1):
+            u = i / n
+            ctx.line_to(146 + L * u, 10 + 30 * u * u * tongue + 10 * math.sin(u * 7 - T * 9) * u)
+        ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, 0.35); ctx.set_line_width(3); ctx.move_to(150, 8); ctx.line_to(146 + L * 0.5, 6 + 8 * tongue); ctx.stroke()
+    ctx.restore()
+    # body scales
+    ctx.save(); _pg_body_path(ctx, br); ctx.clip()
+    g = cairo.LinearGradient(0, -200, 0, -10); g.add_color_stop_rgba(0, *rgb(pal["scale"])); g.add_color_stop_rgba(1, *rgb(mul(pal["scale"], 0.7)))
+    ctx.set_source(g); ctx.paint()
+    cols = list(range(-205, 190, 36))
+    for ci, cx_ in enumerate(cols):
+        for rj in range(8):
+            cy_ = -214 + rj * 30 + (ci % 2) * 15
+            sh = 1.0 - 0.28 * (rj / 7)
+            _pg_scale(ctx, cx_, cy_, 25, 0.10 - 0.05 * rj + 0.0, pal, 1, shade=sh)
+    # belly skin strip
+    ctx.set_source_rgba(*rgb(pal["skin_d"], 0.9)); ctx.move_to(-175, -22); ctx.curve_to(-60, -6, 90, -18, 162, -46); ctx.line_to(162, -30); ctx.curve_to(90, 0, -60, 6, -175, -10); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 0.92, 0.75, 0.3); ctx.set_line_width(6)
+    ctx.move_to(-170, -150); ctx.curve_to(-120, -196, -60, -202, -10, -196); ctx.stroke()
+    ctx.restore()
+    # near legs
+    _pg_leg(ctx, -110, -60, -0.45 * math.sin(ph + math.pi) * walk, 70, pal, 1, False)
+    _pg_leg(ctx, 120, -60, -0.45 * math.sin(ph) * walk, 70, pal, 1, True)
+    if xray > 0:
+        ctx.set_source_rgba(0.05, 0.1, 0.2, 0.72 * xray); _pg_body_path(ctx, br); ctx.fill()
+        ctx.set_source_rgba(0.7, 0.9, 1, 0.8 * xray); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-150, -150); ctx.curve_to(-60, -170, 60, -165, 150, -110); ctx.stroke()   # spine
+        for k in range(8):   # ribs
+            rx = -30 + k * 22
+            ctx.move_to(rx, -164 + abs(k - 4) * 2); ctx.curve_to(rx - 26, -120, rx - 18, -70, rx - 4, -50); ctx.stroke()
+        ctx.set_line_width(7); _ellipse(ctx, -125, -110, 34, 26, 0.4); ctx.stroke()   # pelvis
+        if tongue_in > 0:
+            ctx.set_source_rgba(*rgb(pal["tongue"], xray)); ctx.set_line_width(12)
+            pts = [(-118, -96), (-60, -70), (20, -62), (90, -70), (150, -58), (290, -64)]
+            n = len(pts) - 1; m = tongue_in * n
+            ctx.move_to(*pts[0])
+            for i in range(1, n + 1):
+                if i <= m: ctx.line_to(*pts[i])
+                else:
+                    f = m - (i - 1)
+                    if f > 0: ctx.line_to(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f))
+                    break
+            ctx.stroke()
+            glow(ctx, -118, -96, 60, pal["tongue"], 0.6 * xray * (0.7 + 0.3 * math.sin(T * 5)))
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(clamp(alpha))
+
+def pangolin_ball(ctx, x, y, s, T, roll=0.0, alpha=1.0, pal=PANGO, squash=0.0):
+    """Pangolin rolled into a tight ball. (x, y) = ground under it; radius 150*s. roll = rotation (rad)."""
+    if alpha <= 0: return
+    ctx.push_group()
+    R = 150
+    ctx.translate(x, y); ctx.scale(s * (1 + 0.08 * squash), s * (1 - 0.08 * squash)); ctx.translate(0, -R)
+    ctx.rotate(roll)
+    ctx.save(); ctx.arc(0, 0, R, 0, 2 * math.pi); ctx.clip()
+    ctx.set_source_rgba(*rgb(mul(pal["scale"], 0.75))); ctx.paint()
+    for ri, (rr, sz, n) in enumerate(((132, 30, 16), (100, 27, 13), (70, 24, 10), (42, 20, 6))):
+        for k in range(n):
+            an = k / n * 2 * math.pi + ri * 0.3
+            _pg_scale(ctx, rr * math.cos(an), rr * math.sin(an), sz, an + math.pi / 2, pal, 1, shade=1.0 - 0.06 * ri)
+    # tail wrapped over the front
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(10):
+        an = -2.4 + k * 0.32
+        rr = 120 - k * 6
+        _pg_scale(ctx, rr * math.cos(an), rr * math.sin(an), 26 - k * 1.2, an + math.pi / 2, pal, 1, shade=1.12)
+    ctx.restore()
+    ctx.rotate(-roll)
+    g = cairo.RadialGradient(-50, -60, 20, 0, 0, R)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0.18); g.add_color_stop_rgba(0.6, 1, 1, 1, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.35)
+    ctx.set_source(g); ctx.arc(0, 0, R, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(clamp(alpha))
+
+def ant(ctx, x, y, s, T, a=1.0, col=(40, 26, 20), rot=0.0):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(2.2); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in (-1, 0, 1):
+        sw_ = 0.4 * math.sin(T * 14 + k * 2)
+        ctx.move_to(k * 7, 0); ctx.line_to(k * 7 + 8 * math.sin(sw_), -12); ctx.stroke()
+        ctx.move_to(k * 7, 0); ctx.line_to(k * 7 - 8 * math.sin(sw_), 12); ctx.stroke()
+    _ellipse(ctx, -14, 0, 10, 7); ctx.fill(); _ellipse(ctx, 0, 0, 6, 5); ctx.fill(); _ellipse(ctx, 12, 0, 7, 6); ctx.fill()
+    ctx.move_to(17, -3); ctx.line_to(24, -10); ctx.move_to(17, 3); ctx.line_to(24, 10); ctx.stroke()
+    ctx.restore()
+
+def stone(ctx, x, y, r, a=1.0, seed=1, col=(140, 136, 130)):
+    if a <= 0: return
+    rr = random.Random(seed)
+    pts = [(r * rr.uniform(0.75, 1.1) * math.cos(k / 8 * 2 * math.pi), r * rr.uniform(0.7, 1.0) * math.sin(k / 8 * 2 * math.pi)) for k in range(8)]
+    ctx.move_to(x + pts[0][0], y + pts[0][1])
+    for px, py in pts[1:]: ctx.line_to(x + px, y + py)
+    ctx.close_path()
+    g = cairo.LinearGradient(x - r, y - r, x + r, y + r); g.add_color_stop_rgba(0, *rgb(mul(col, 1.25), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.7), a))
+    ctx.set_source(g); ctx.fill()
+
+def termite_mound(ctx, x, y, s, a=1.0, col=(176, 112, 70), broken=0.0):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    g = cairo.LinearGradient(0, -420, 0, 0); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.75), a))
+    ctx.set_source(g)
+    ctx.move_to(-170, 0); ctx.curve_to(-150, -140, -120, -200, -90, -260); ctx.curve_to(-70, -330, -40, -420, 0, -430)
+    ctx.curve_to(40, -400, 60, -320, 80, -250); ctx.curve_to(110, -180, 150, -100, 170, 0); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.6), 0.6 * a)); ctx.set_line_width(4)
+    for k in range(5):
+        ctx.move_to(-120 + k * 50, -30 - k * 20); ctx.curve_to(-110 + k * 50, -90, -100 + k * 45, -160, -90 + k * 40, -200 - k * 10); ctx.stroke()
+    if broken > 0:
+        ctx.set_source_rgba(0.12, 0.07, 0.05, a * broken); _ellipse(ctx, 40, -120, 60 * broken, 80 * broken, 0.2); ctx.fill()
+    ctx.restore()
