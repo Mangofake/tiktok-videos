@@ -1543,3 +1543,139 @@ def camel(ctx, x, y, s, T, p=0.0, walk=0.0, a=1.0, hump=1.0, xray=0.0, kind="fat
         a1, b1 = gait(p, offs[k], front, walk * 0.3)
         leg(ctx, fh if front else hh, a1, b1, 140, 150, 34, 20, pal["leg"], pal["hoof"])
     ctx.restore(); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+
+# ---------------------------------------------------------------- ep08 animals: hummingbird (+ flower, branch, jet icons)
+HUMMER = dict(back=(64, 178, 120), back_d=(30, 110, 84), belly=(232, 236, 226), belly_d=(184, 196, 186),
+              gorget=(64, 200, 140), wing=(70, 84, 92), tail=(40, 64, 60), bill=(28, 28, 32))
+ANNA = dict(HUMMER, gorget=(232, 48, 128), back=(96, 170, 110), back_d=(50, 110, 80))
+BEE_H = dict(HUMMER, gorget=(240, 70, 70), back=(96, 150, 190), back_d=(56, 96, 140), belly=(220, 220, 214))
+
+def _hb_wing(ctx, ang, pal, a, length=1.0):
+    ctx.save(); ctx.rotate(ang); ctx.scale(length, 1.0)
+    ctx.move_to(0, 0); ctx.curve_to(-30, -40, -60, -140, -40, -190); ctx.curve_to(-20, -200, 10, -170, 18, -120)
+    ctx.curve_to(22, -70, 14, -20, 0, 0); ctx.close_path()
+    g = cairo.LinearGradient(0, 0, -30, -190)
+    g.add_color_stop_rgba(0, *rgb(pal["wing"], a)); g.add_color_stop_rgba(1, *rgb(mul(pal["wing"], 1.5), a * 0.85))
+    ctx.set_source(g); ctx.fill()
+    ctx.restore()
+
+def hummingbird(ctx, x, y, s, T, ang=0.0, a=1.0, flip=False, pal=HUMMER, blur=1.0, perch=0.0, eyes=1.0, tongue=0.0, wing_rate=9.0):
+    """Side view, facing right, body centre at (x, y), ~260*s long incl. bill.
+    blur 1 = hovering wing fan (motion blur), 0 = single wing. perch 1 = wings folded, fluffed (torpor).
+    eyes 0 = closed. tongue 0..1 = tongue out past the bill tip."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.rotate(ang)
+    ctx.push_group()
+    fl = 1 + 0.12 * perch  # fluffed
+    # tail (forked)
+    ctx.set_source_rgba(*rgb(pal["tail"]))
+    tw_ = 0.25 * math.sin(T * 3) * (1 - perch)
+    ctx.move_to(-40, -4); ctx.line_to(-128, -26 + 20 * perch + 8 * tw_); ctx.line_to(-108, 2); ctx.line_to(-132, 22 + 6 * perch - 8 * tw_); ctx.line_to(-40, 14); ctx.close_path(); ctx.fill()
+    # far wing (behind body)
+    fold = perch
+    if fold < 1:
+        ph = T * wing_rate * 2 * math.pi
+        if blur > 0:
+            for k in range(7):
+                aa = lerp(-0.9, 1.0, k / 6)
+                _hb_wing_at(ctx, aa + 0.1, pal, 0.10 * blur * (1 - fold), far=True)
+        _hb_wing_at(ctx, 0.05 + 0.95 * math.sin(ph + 0.4), pal, (0.55 * (1 - blur) + 0.15 * blur) * (1 - fold), far=True)
+    # body
+    ctx.save(); ctx.scale(1, fl)
+    ctx.move_to(64, -18); ctx.curve_to(40, -46, -20, -40, -58, -8); ctx.curve_to(-40, 26, 20, 40, 56, 18); ctx.close_path()
+    g = cairo.LinearGradient(0, -40, 0, 36)
+    g.add_color_stop_rgba(0, *rgb(pal["back_d"])); g.add_color_stop_rgba(0.35, *rgb(pal["back"]))
+    g.add_color_stop_rgba(0.55, *rgb(pal["belly"])); g.add_color_stop_rgba(1, *rgb(pal["belly_d"]))
+    ctx.set_source(g); ctx.fill()
+    ctx.restore()
+    # head
+    hx, hy = 62, -26
+    g = cairo.LinearGradient(hx, hy - 30, hx, hy + 28)
+    g.add_color_stop_rgba(0, *rgb(pal["back_d"])); g.add_color_stop_rgba(1, *rgb(pal["back"]))
+    ctx.set_source(g); ctx.arc(hx, hy, 30, 0, 2 * math.pi); ctx.fill()
+    # gorget (throat patch, iridescent shimmer)
+    sh = 0.85 + 0.15 * math.sin(T * 2.2)
+    ctx.set_source_rgba(*rgb(mul(pal["gorget"], sh)))
+    ctx.move_to(hx + 26, hy + 6); ctx.curve_to(hx + 20, hy + 34, hx - 6, hy + 44, hx - 26, hy + 30)
+    ctx.curve_to(hx - 10, hy + 22, hx + 6, hy + 12, hx + 10, hy + 2); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.25); ctx.arc(hx + 4, hy + 22, 6, 0, 2 * math.pi); ctx.fill()
+    # bill + tongue
+    if tongue > 0:
+        ctx.set_source_rgba(0.95, 0.45, 0.55, 1); ctx.set_line_width(3)
+        ctx.move_to(hx + 140, hy + 4); ctx.line_to(hx + 140 + 34 * tongue, hy + 5); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["bill"]))
+    ctx.move_to(hx + 24, hy - 6); ctx.curve_to(hx + 70, hy - 2, hx + 110, hy + 2, hx + 146, hy + 4)
+    ctx.line_to(hx + 146, hy + 7); ctx.curve_to(hx + 110, hy + 8, hx + 70, hy + 9, hx + 24, hy + 8); ctx.close_path(); ctx.fill()
+    # eye
+    ex, ey = hx + 10, hy - 8
+    if eyes > 0.15:
+        ctx.set_source_rgba(0.04, 0.04, 0.06, 1); ctx.save(); ctx.translate(ex, ey); ctx.scale(1, eyes); ctx.arc(0, 0, 7.5, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9 * eyes); ctx.arc(ex + 2.5, ey - 2.5, 2.4, 0, 2 * math.pi); ctx.fill()
+    else:
+        ctx.set_source_rgba(0.04, 0.04, 0.06, 1); ctx.set_line_width(3); ctx.arc(ex, ey - 2, 7, 0.3, math.pi - 0.3); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(ex - 2, ey + 14, 3, 0, 2 * math.pi); ctx.fill()  # post-ocular spot
+    # near wing
+    if fold > 0:
+        ctx.save(); ctx.translate(30, -16); ctx.rotate(-1.66)
+        ctx.scale(0.6, 0.62); _hb_wing(ctx, 0, pal, fold, 1.0); ctx.restore()
+        ctx.set_source_rgba(0.12, 0.1, 0.1, fold); ctx.set_line_width(4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for fx in (-4, 12):
+            ctx.move_to(fx, 30 * fl); ctx.line_to(fx + 4, 44 * fl); ctx.line_to(fx + 14, 44 * fl); ctx.stroke()
+    if fold < 1:
+        ph = T * wing_rate * 2 * math.pi
+        if blur > 0:
+            for k in range(9):
+                aa = lerp(-1.0, 1.1, k / 8)
+                _hb_wing_at(ctx, aa, pal, 0.13 * blur * (1 - fold))
+            # blur fan outline
+            ctx.save(); ctx.translate(14, -18)
+            ctx.set_source_rgba(*rgb(mul(pal["wing"], 1.8), 0.18 * blur * (1 - fold))); ctx.set_line_width(3)
+            ctx.arc(0, 0, 185, -math.pi / 2 - 1.15, -math.pi / 2 + 1.15); ctx.stroke(); ctx.restore()
+        _hb_wing_at(ctx, 0.95 * math.sin(ph), pal, (1 - blur * 0.75) * (1 - fold))
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+def _hb_wing_at(ctx, ang, pal, a, far=False):
+    if a <= 0: return
+    ctx.save(); ctx.translate(14 if not far else 4, -18 if not far else -22)
+    _hb_wing(ctx, ang, pal if not far else dict(pal, wing=mul(pal["wing"], 0.7)), a, 0.92 if far else 1.0)
+    ctx.restore()
+
+def flower(ctx, x, y, s, T, col=(232, 60, 110), a=1.0, ang=0.0, stem=True):
+    """Trumpet flower (fuchsia-like), mouth pointing left, at (x, y)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang + 0.05 * math.sin(T * 1.3)); ctx.scale(s, s)
+    ctx.push_group()
+    if stem:
+        ctx.set_source_rgba(0.24, 0.55, 0.3, 1); ctx.set_line_width(8); ctx.move_to(70, -10); ctx.curve_to(120, -60, 130, 200, 150, 420); ctx.stroke()
+        ctx.set_source_rgba(0.3, 0.65, 0.36, 1); ctx.save(); ctx.translate(130, 160); ctx.rotate(-0.6); ctx.scale(60, 22); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    g = cairo.LinearGradient(70, 0, -40, 0)
+    g.add_color_stop_rgba(0, *rgb(mul(col, 0.7))); g.add_color_stop_rgba(1, *rgb(mul(col, 1.15)))
+    ctx.set_source(g)
+    ctx.move_to(70, -12); ctx.curve_to(30, -16, 0, -30, -30, -52); ctx.curve_to(-40, -20, -40, 20, -30, 52)
+    ctx.curve_to(0, 30, 30, 16, 70, 12); ctx.close_path(); ctx.fill()
+    for k in (-1, 1):
+        ctx.set_source_rgba(*rgb(mul(col, 1.25))); ctx.move_to(-30, 52 * k); ctx.curve_to(-60, 70 * k, -70, 40 * k, -44, 20 * k); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 0.9, 0.5, 1); ctx.set_line_width(3)
+    for k in (-8, 0, 8):
+        ctx.move_to(-30, k); ctx.line_to(-56, k * 1.6); ctx.stroke(); ctx.arc(-58, k * 1.6, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+def branch(ctx, x0, y0, x1, y1, a=1.0, col=(110, 76, 52)):
+    if a <= 0: return
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(22)
+    ctx.move_to(x0, y0); ctx.curve_to(lerp(x0, x1, 0.4), y0 + 20, lerp(x0, x1, 0.7), y1 - 14, x1, y1); ctx.stroke()
+    ctx.set_line_width(10); mx, my = lerp(x0, x1, 0.55), lerp(y0, y1, 0.55) + 8
+    ctx.move_to(mx, my); ctx.line_to(mx + 60, my - 70); ctx.stroke()
+    ctx.set_source_rgba(0.3, 0.6, 0.35, a); ctx.save(); ctx.translate(mx + 66, my - 80); ctx.rotate(-0.9); ctx.scale(40, 16); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+
+def jet_icon(ctx, x, y, s, col=(200, 210, 225), a=1.0, ang=0.0):
+    """Fighter-jet silhouette (top view), nose pointing right."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.set_source_rgba(*rgb(col, a))
+    ctx.move_to(120, 0); ctx.line_to(60, -12); ctx.line_to(10, -14); ctx.line_to(-30, -80); ctx.line_to(-55, -80); ctx.line_to(-40, -16)
+    ctx.line_to(-90, -14); ctx.line_to(-110, -46); ctx.line_to(-125, -46); ctx.line_to(-118, 0)
+    ctx.line_to(-125, 46); ctx.line_to(-110, 46); ctx.line_to(-90, 14); ctx.line_to(-40, 16); ctx.line_to(-55, 80); ctx.line_to(-30, 80); ctx.line_to(10, 14); ctx.line_to(60, 12); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.3, 0.6, 0.9, a); ctx.save(); ctx.translate(62, 0); ctx.scale(22, 7); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.restore()

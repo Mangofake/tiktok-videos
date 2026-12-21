@@ -1,0 +1,785 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este *pájaro",
+      "Este pájaro"
+     ],
+     [
+      "pesa menos",
+      "pesa menos"
+     ],
+     [
+      "de !2 *gramos…",
+      "de dos gramos..."
+     ]
+    ],
+    [
+     [
+      "y aguanta fuerzas",
+      "y aguanta fuerzas"
+     ],
+     [
+      "que *desmayan",
+      "que desmayan"
+     ],
+     [
+      "a un *piloto",
+      "a un piloto"
+     ],
+     [
+      "*de *caza.",
+      "de caza."
+     ]
+    ],
+    [
+     [
+      "Es el *colibrí.",
+      "Es el colibrí."
+     ]
+    ],
+    [
+     [
+      "Aquí van *5 *datos",
+      "Aquí van cinco datos"
+     ],
+     [
+      "increíbles…",
+      "increíbles..."
+     ]
+    ],
+    [
+     [
+      "y el *último",
+      "y el último"
+     ],
+     [
+      "te va a *volar",
+      "te va a volar"
+     ],
+     [
+      "la *cabeza.",
+      "la cabeza."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ],
+     [
+      "es el ave",
+      "es el ave"
+     ],
+     [
+      "más !pequeña",
+      "más pequeña"
+     ],
+     [
+      "del *mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Se llama",
+      "Se llama"
+     ],
+     [
+      "*zunzuncito,",
+      "zunzuncito,"
+     ],
+     [
+      "y vive en *Cuba.",
+      "y vive en Cuba."
+     ]
+    ],
+    [
+     [
+      "El macho mide",
+      "El macho mide"
+     ],
+     [
+      "unos *5,7 *cm.",
+      "unos cinco coma siete centímetros."
+     ]
+    ],
+    [
+     [
+      "Y la *mitad",
+      "Y la mitad"
+     ],
+     [
+      "es *pico y *cola.",
+      "es pico y cola."
+     ]
+    ],
+    [
+     [
+      "Pesa *1,6 *gramos.",
+      "Pesa uno coma seis gramos."
+     ]
+    ],
+    [
+     [
+      "Es más *corto",
+      "Es más corto"
+     ],
+     [
+      "que tu *dedo *índice.",
+      "que tu dedo índice."
+     ]
+    ],
+    [
+     [
+      "Según *Guinness,",
+      "Según Guinness,"
+     ],
+     [
+      "sería el *límite",
+      "sería el límite"
+     ],
+     [
+      "de *peso",
+      "de peso"
+     ],
+     [
+      "para un animal",
+      "para un animal"
+     ],
+     [
+      "de *sangre *caliente.",
+      "de sangre caliente."
+     ]
+    ],
+    [
+     [
+      "Y es solo una",
+      "Y es solo una"
+     ],
+     [
+      "de más de *330",
+      "de más de trescientas treinta"
+     ],
+     [
+      "especies de *colibríes.",
+      "especies de colibríes."
+     ]
+    ],
+    [
+     [
+      "Todas viven en *América.",
+      "Todas viven en América."
+     ]
+    ],
+    [
+     [
+      "Y espera",
+      "Y espera"
+     ],
+     [
+      "a verlo *volar.",
+      "a verlo volar."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ],
+     [
+      "su forma de *volar.",
+      "su forma de volar."
+     ]
+    ],
+    [
+     [
+      "Bate las alas",
+      "Bate las alas"
+     ],
+     [
+      "hasta !80 *veces",
+      "hasta ochenta veces"
+     ],
+     [
+      "por *segundo.",
+      "por segundo."
+     ]
+    ],
+    [
+     [
+      "Tan rápido",
+      "Tan rápido"
+     ],
+     [
+      "que solo ves",
+      "que solo ves"
+     ],
+     [
+      "un *borrón.",
+      "un borrón."
+     ]
+    ],
+    [
+     [
+      "Por eso *zumba,",
+      "Por eso zumba,"
+     ],
+     [
+      "como una *abeja.",
+      "como una abeja."
+     ]
+    ],
+    [
+     [
+      "Es la *única *ave",
+      "Es la única ave"
+     ],
+     [
+      "que de verdad",
+      "que de verdad"
+     ],
+     [
+      "se queda *quieta",
+      "se queda quieta"
+     ],
+     [
+      "en el *aire.",
+      "en el aire."
+     ]
+    ],
+    [
+     [
+      "Y puede volar",
+      "Y puede volar"
+     ],
+     [
+      "hacia *atrás,",
+      "hacia atrás,"
+     ],
+     [
+      "hacia *arriba",
+      "hacia arriba"
+     ],
+     [
+      "y hasta *boca *abajo.",
+      "y hasta boca abajo."
+     ]
+    ],
+    [
+     [
+      "Pero tanto *aleteo",
+      "Pero tanto aleteo"
+     ],
+     [
+      "gasta muchísima *energía…",
+      "gasta muchísima energía..."
+     ]
+    ],
+    [
+     [
+      "y eso nos lleva",
+      "y eso nos lleva"
+     ],
+     [
+      "al *dato *tres.",
+      "al dato tres."
+     ]
+    ],
+    [
+     [
+      "Y quédate,",
+      "Y quédate,"
+     ],
+     [
+      "porque el *dato *cinco",
+      "porque el dato cinco"
+     ],
+     [
+      "rompe todas",
+      "rompe todas"
+     ],
+     [
+      "las *reglas.",
+      "las reglas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ],
+     [
+      "su *hambre.",
+      "su hambre."
+     ]
+    ],
+    [
+     [
+      "Cada día come",
+      "Cada día come"
+     ],
+     [
+      "el !doble",
+      "el doble"
+     ],
+     [
+      "de su propio *peso,",
+      "de su propio peso,"
+     ],
+     [
+      "o incluso *más.",
+      "o incluso más."
+     ]
+    ],
+    [
+     [
+      "Visita *cientos",
+      "Visita cientos"
+     ],
+     [
+      "de *flores",
+      "de flores"
+     ],
+     [
+      "y caza *miles",
+      "y caza miles"
+     ],
+     [
+      "de *insectos *diminutos.",
+      "de insectos diminutos."
+     ]
+    ],
+    [
+     [
+      "Su lengua *entra",
+      "Su lengua entra"
+     ],
+     [
+      "y *sale",
+      "y sale"
+     ],
+     [
+      "unas *13 *veces",
+      "unas trece veces"
+     ],
+     [
+      "por *segundo.",
+      "por segundo."
+     ]
+    ],
+    [
+     [
+      "Si fuera *humano,",
+      "Si fuera humano,"
+     ],
+     [
+      "necesitaría unas",
+      "necesitaría unas"
+     ],
+     [
+      "*155.000 *calorías",
+      "ciento cincuenta y cinco mil calorías"
+     ],
+     [
+      "al *día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Más de *70 *veces",
+      "Más de setenta veces"
+     ],
+     [
+      "lo que come",
+      "lo que come"
+     ],
+     [
+      "una *persona.",
+      "una persona."
+     ]
+    ],
+    [
+     [
+      "Y pasar unas horas",
+      "Y pasar unas horas"
+     ],
+     [
+      "sin comer",
+      "sin comer"
+     ],
+     [
+      "puede *matarlo.",
+      "puede matarlo."
+     ]
+    ],
+    [
+     [
+      "Entonces…",
+      "Entonces…"
+     ],
+     [
+      "¿cómo sobrevive",
+      "¿cómo sobrevive"
+     ],
+     [
+      "a la *noche?",
+      "a la noche?"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ],
+     [
+      "su *corazón.",
+      "su corazón."
+     ]
+    ],
+    [
+     [
+      "De día,",
+      "De día,"
+     ],
+     [
+      "late hasta",
+      "late hasta"
+     ],
+     [
+      "!1.200 *veces",
+      "mil doscientas veces"
+     ],
+     [
+      "por *minuto.",
+      "por minuto."
+     ]
+    ],
+    [
+     [
+      "El tuyo late",
+      "El tuyo late"
+     ],
+     [
+      "unas *70.",
+      "unas setenta."
+     ]
+    ],
+    [
+     [
+      "En proporción",
+      "En proporción"
+     ],
+     [
+      "a su cuerpo,",
+      "a su cuerpo,"
+     ],
+     [
+      "es el corazón",
+      "es el corazón"
+     ],
+     [
+      "más *grande",
+      "más grande"
+     ],
+     [
+      "del reino *animal.",
+      "del reino animal."
+     ]
+    ],
+    [
+     [
+      "Pero de *noche",
+      "Pero de noche"
+     ],
+     [
+      "hace algo *increíble:",
+      "hace algo increíble:"
+     ]
+    ],
+    [
+     [
+      "entra en *letargo.",
+      "entra en letargo."
+     ]
+    ],
+    [
+     [
+      "Su corazón *baja",
+      "Su corazón baja"
+     ],
+     [
+      "a unos *40 *latidos.",
+      "a unos cuarenta latidos."
+     ]
+    ],
+    [
+     [
+      "Su metabolismo",
+      "Su metabolismo"
+     ],
+     [
+      "cae hasta",
+      "cae hasta"
+     ],
+     [
+      "un *95 *%.",
+      "un noventa y cinco por ciento."
+     ]
+    ],
+    [
+     [
+      "Y un colibrí",
+      "Y un colibrí"
+     ],
+     [
+      "de los *Andes",
+      "de los Andes"
+     ],
+     [
+      "enfrió su cuerpo",
+      "enfrió su cuerpo"
+     ],
+     [
+      "hasta *3,3 *°C.",
+      "hasta tres coma tres grados."
+     ]
+    ],
+    [
+     [
+      "¡Casi *congelado!",
+      "¡Casi congelado"
+     ]
+    ],
+    [
+     [
+      "Por la mañana",
+      "Por la mañana"
+     ],
+     [
+      "se *despierta",
+      "se despierta"
+     ],
+     [
+      "y vuelve a *volar.",
+      "y vuelve a volar."
+     ]
+    ],
+    [
+     [
+      "Y ahora sí:",
+      "Y ahora sí:"
+     ],
+     [
+      "el dato *cinco",
+      "el dato cinco"
+     ],
+     [
+      "es el más *loco.",
+      "es el más loco."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ],
+     [
+      "la *picada",
+      "la picada"
+     ],
+     [
+      "del colibrí de *Anna.",
+      "del colibrí de Anna."
+     ]
+    ],
+    [
+     [
+      "Para *conquistar",
+      "Para conquistar"
+     ],
+     [
+      "a una *hembra,",
+      "a una hembra,"
+     ],
+     [
+      "el macho sube *alto…",
+      "el macho sube alto..."
+     ]
+    ],
+    [
+     [
+      "y se lanza",
+      "y se lanza"
+     ],
+     [
+      "en *picada.",
+      "en picada."
+     ]
+    ],
+    [
+     [
+      "Llega a casi",
+      "Llega a casi"
+     ],
+     [
+      "*100 *km/h.",
+      "cien kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Pero mide solo",
+      "Pero mide solo"
+     ],
+     [
+      "unos *10 *cm.",
+      "unos diez centímetros."
+     ]
+    ],
+    [
+     [
+      "Eso es !385 *veces",
+      "Eso es trescientas ochenta y cinco veces"
+     ],
+     [
+      "su *largo",
+      "su largo"
+     ],
+     [
+      "por *segundo.",
+      "por segundo."
+     ]
+    ],
+    [
+     [
+      "Lo midió",
+      "Lo midió"
+     ],
+     [
+      "un científico",
+      "un científico"
+     ],
+     [
+      "de la Universidad",
+      "de la Universidad"
+     ],
+     [
+      "de *California.",
+      "de California."
+     ]
+    ],
+    [
+     [
+      "Ningún vertebrado",
+      "Ningún vertebrado"
+     ],
+     [
+      "medido hasta hoy",
+      "medido hasta hoy"
+     ],
+     [
+      "es *más *rápido",
+      "es más rápido"
+     ],
+     [
+      "en *proporción.",
+      "en proporción."
+     ]
+    ],
+    [
+     [
+      "Y al frenar,",
+      "Y al frenar,"
+     ],
+     [
+      "aguanta *9 *veces",
+      "aguanta nueve veces"
+     ],
+     [
+      "la *gravedad.",
+      "la gravedad."
+     ]
+    ],
+    [
+     [
+      "Un piloto de caza",
+      "Un piloto de caza"
+     ],
+     [
+      "se *desmaya",
+      "se desmaya"
+     ],
+     [
+      "con unas *7.",
+      "con unas siete."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál de los *cinco",
+      "¿Cuál de los cinco"
+     ],
+     [
+      "te !sorprendió",
+      "te sorprendió"
+     ],
+     [
+      "*más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme para *más *datos.",
+      "Sígueme para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
