@@ -1,0 +1,801 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Si saltaras como",
+      "Si saltaras como"
+     ],
+     [
+      "el *número *uno",
+      "el número uno"
+     ],
+     [
+      "de esta lista…",
+      "de esta lista..."
+     ]
+    ],
+    [
+     [
+      "pasarías por encima",
+      "pasarías por encima"
+     ],
+     [
+      "de un *edificio",
+      "de un edificio"
+     ],
+     [
+      "de !60 *pisos.",
+      "de sesenta pisos."
+     ]
+    ],
+    [
+     [
+      "Hoy te muestro",
+      "Hoy te muestro"
+     ],
+     [
+      "los *5 mejores *saltadores",
+      "los cinco mejores saltadores"
+     ],
+     [
+      "del reino animal…",
+      "del reino animal..."
+     ]
+    ],
+    [
+     [
+      "y el *número *uno",
+      "y el número uno"
+     ],
+     [
+      "casi *nadie lo *conoce.",
+      "casi nadie lo conoce."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "canguro",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el canguro !rojo.",
+      "el canguro rojo."
+     ]
+    ],
+    [
+     [
+      "Es el *marsupial",
+      "Es el marsupial"
+     ],
+     [
+      "más *grande",
+      "más grande"
+     ],
+     [
+      "del mundo:",
+      "del mundo:"
+     ]
+    ],
+    [
+     [
+      "un macho puede medir",
+      "un macho puede medir"
+     ],
+     [
+      "*2 *metros.",
+      "dos metros."
+     ]
+    ],
+    [
+     [
+      "Y puede correr",
+      "Y puede correr"
+     ],
+     [
+      "a más de",
+      "a más de"
+     ],
+     [
+      "*56 *km/h.",
+      "a más de cincuenta y seis kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Salta casi",
+      "Salta casi"
+     ],
+     [
+      "*2 metros",
+      "dos metros"
+     ],
+     [
+      "de *alto.",
+      "de alto."
+     ]
+    ],
+    [
+     [
+      "Y en *1951,",
+      "Y en mil novecientos cincuenta y uno,"
+     ],
+     [
+      "en *Australia,",
+      "en Australia,"
+     ],
+     [
+      "una hembra perseguida",
+      "una hembra perseguida"
+     ],
+     [
+      "saltó *12,8 *metros.",
+      "saltó doce metros con ochenta."
+     ]
+    ],
+    [
+     [
+      "Más *largo",
+      "Más largo"
+     ],
+     [
+      "que un *autobús.",
+      "que un autobús."
+     ]
+    ],
+    [
+     [
+      "Sus patas traseras",
+      "Sus patas traseras"
+     ],
+     [
+      "funcionan como *resortes,",
+      "funcionan como resortes,"
+     ],
+     [
+      "y su *cola",
+      "y su cola"
+     ],
+     [
+      "le da *equilibrio.",
+      "le da equilibrio."
+     ]
+    ],
+    [
+     [
+      "Pero el *número *cuatro",
+      "Pero el número cuatro"
+     ],
+     [
+      "salta todavía",
+      "salta todavía"
+     ],
+     [
+      "más *alto.",
+      "más alto."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "impala",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el !impala.",
+      "el impala."
+     ]
+    ],
+    [
+     [
+      "Es un *antílope",
+      "Es un antílope"
+     ],
+     [
+      "de las *sabanas",
+      "de las sabanas"
+     ],
+     [
+      "de *África.",
+      "de África."
+     ]
+    ],
+    [
+     [
+      "Corre a unos",
+      "Corre a unos"
+     ],
+     [
+      "*90 *km/h,",
+      "noventa kilómetros por hora,"
+     ],
+     [
+      "pero su *arma",
+      "pero su arma"
+     ],
+     [
+      "es el *salto.",
+      "es el salto."
+     ]
+    ],
+    [
+     [
+      "Puede saltar",
+      "Puede saltar"
+     ],
+     [
+      "*3 metros de *alto…",
+      "tres metros de alto..."
+     ],
+     [
+      "casi la altura",
+      "casi la altura"
+     ],
+     [
+      "de un aro",
+      "de un aro"
+     ],
+     [
+      "de *básquetbol.",
+      "de básquetbol."
+     ]
+    ],
+    [
+     [
+      "Y *10 metros",
+      "Y diez metros"
+     ],
+     [
+      "de *largo,",
+      "de largo,"
+     ],
+     [
+      "en un *solo *salto.",
+      "en un solo salto."
+     ]
+    ],
+    [
+     [
+      "Cuando lo persigue",
+      "Cuando lo persigue"
+     ],
+     [
+      "un *depredador,",
+      "un depredador,"
+     ],
+     [
+      "salta en *todas",
+      "salta en todas"
+     ],
+     [
+      "*direcciones",
+      "direcciones"
+     ],
+     [
+      "para *confundirlo.",
+      "para confundirlo."
+     ]
+    ],
+    [
+     [
+      "Y a veces",
+      "Y a veces"
+     ],
+     [
+      "salta así…",
+      "salta así..."
+     ],
+     [
+      "sin ningún *peligro,",
+      "sin ningún peligro,"
+     ],
+     [
+      "solo por *diversión.",
+      "solo por diversión."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que el siguiente",
+      "que el siguiente"
+     ],
+     [
+      "es mucho más *pequeño…",
+      "es mucho más pequeño..."
+     ]
+    ],
+    [
+     [
+      "y mucho más",
+      "y mucho más"
+     ],
+     [
+      "*impresionante.",
+      "impresionante."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "rana",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "la rana de",
+      "la rana de"
+     ],
+     [
+      "nariz !puntiaguda,",
+      "nariz puntiaguda,"
+     ],
+     [
+      "de *África.",
+      "de África."
+     ]
+    ],
+    [
+     [
+      "Mide apenas",
+      "Mide apenas"
+     ],
+     [
+      "unos *6 *centímetros.",
+      "unos seis centímetros."
+     ]
+    ],
+    [
+     [
+      "En *1975,",
+      "En mil novecientos setenta y cinco,"
+     ],
+     [
+      "en un *concurso",
+      "en un concurso"
+     ],
+     [
+      "de saltos de ranas",
+      "de saltos de ranas"
+     ],
+     [
+      "en *California,",
+      "en California,"
+     ],
+     [
+      "una saltó",
+      "una saltó"
+     ],
+     [
+      "*5,35 *metros.",
+      "cinco metros con treinta y cinco."
+     ]
+    ],
+    [
+     [
+      "Más de *90 veces",
+      "Más de noventa veces"
+     ],
+     [
+      "su propio *cuerpo.",
+      "su propio cuerpo."
+     ]
+    ],
+    [
+     [
+      "Imagínate:",
+      "Imagínate:"
+     ],
+     [
+      "es como si tú",
+      "es como si tú"
+     ],
+     [
+      "saltaras casi",
+      "saltaras casi"
+     ],
+     [
+      "un *campo y medio",
+      "un campo y medio"
+     ],
+     [
+      "de *fútbol.",
+      "de fútbol."
+     ]
+    ],
+    [
+     [
+      "Y el *número *dos…",
+      "Y el número dos..."
+     ],
+     [
+      "quizás lo tiene",
+      "quizás lo tiene"
+     ],
+     [
+      "tu *perro",
+      "tu perro"
+     ],
+     [
+      "o tu *gato.",
+      "o tu gato."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pulga",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "la !pulga.",
+      "la pulga."
+     ]
+    ],
+    [
+     [
+      "Mide unos",
+      "Mide unos"
+     ],
+     [
+      "*2 o *3",
+      "dos o tres"
+     ],
+     [
+      "*milímetros.",
+      "milímetros."
+     ]
+    ],
+    [
+     [
+      "Y salta",
+      "Y salta"
+     ],
+     [
+      "más de *30",
+      "más de treinta"
+     ],
+     [
+      "*centímetros",
+      "centímetros"
+     ],
+     [
+      "de largo:",
+      "de largo:"
+     ]
+    ],
+    [
+     [
+      "más de *100 *veces",
+      "más de cien veces"
+     ],
+     [
+      "su *tamaño.",
+      "su tamaño."
+     ]
+    ],
+    [
+     [
+      "No usa solo *músculos:",
+      "No usa solo músculos:"
+     ],
+     [
+      "tiene un *resorte",
+      "tiene un resorte"
+     ],
+     [
+      "hecho de una proteína",
+      "hecho de una proteína"
+     ],
+     [
+      "llamada *resilina.",
+      "llamada resilina."
+     ]
+    ],
+    [
+     [
+      "Lo aprieta,",
+      "Lo aprieta,"
+     ],
+     [
+      "guarda *energía…",
+      "guarda energía..."
+     ],
+     [
+      "y la suelta",
+      "y la suelta"
+     ],
+     [
+      "de golpe,",
+      "de golpe,"
+     ],
+     [
+      "como una *catapulta.",
+      "como una catapulta."
+     ]
+    ],
+    [
+     [
+      "Durante años",
+      "Durante años"
+     ],
+     [
+      "fue la *campeona",
+      "fue la campeona"
+     ],
+     [
+      "del salto",
+      "del salto"
+     ],
+     [
+      "entre los *insectos.",
+      "entre los insectos."
+     ]
+    ],
+    [
+     [
+      "Hasta que en *2003,",
+      "Hasta que en dos mil tres,"
+     ],
+     [
+      "un científico",
+      "un científico"
+     ],
+     [
+      "le encontró",
+      "le encontró"
+     ],
+     [
+      "un *rival.",
+      "un rival."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "salivazo",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el !salivazo.",
+      "el salivazo."
+     ]
+    ],
+    [
+     [
+      "Es un insecto",
+      "Es un insecto"
+     ],
+     [
+      "de unos *6 *milímetros",
+      "de unos seis milímetros"
+     ],
+     [
+      "que vive en",
+      "que vive en"
+     ],
+     [
+      "*plantas y *jardines.",
+      "plantas y jardines."
+     ]
+    ],
+    [
+     [
+      "Sus crías se esconden",
+      "Sus crías se esconden"
+     ],
+     [
+      "en una bolita",
+      "en una bolita"
+     ],
+     [
+      "de *espuma",
+      "de espuma"
+     ],
+     [
+      "que parece *saliva…",
+      "que parece saliva..."
+     ]
+    ],
+    [
+     [
+      "de ahí",
+      "de ahí"
+     ],
+     [
+      "su *nombre.",
+      "su nombre."
+     ]
+    ],
+    [
+     [
+      "Pero lo increíble",
+      "Pero lo increíble"
+     ],
+     [
+      "es su *salto:",
+      "es su salto:"
+     ],
+     [
+      "*70 *centímetros",
+      "setenta centímetros"
+     ],
+     [
+      "de *altura.",
+      "de altura."
+     ]
+    ],
+    [
+     [
+      "Unas *100 veces",
+      "Unas cien veces"
+     ],
+     [
+      "su *cuerpo,",
+      "su cuerpo,"
+     ],
+     [
+      "y más del *doble",
+      "y más del doble"
+     ],
+     [
+      "que la *pulga.",
+      "que la pulga."
+     ]
+    ],
+    [
+     [
+      "Al despegar",
+      "Al despegar"
+     ],
+     [
+      "soporta",
+      "soporta"
+     ],
+     [
+      "unos *400 *G.",
+      "unos cuatrocientos G."
+     ]
+    ],
+    [
+     [
+      "Un *astronauta,",
+      "Un astronauta,"
+     ],
+     [
+      "al despegar",
+      "al despegar"
+     ],
+     [
+      "en un *cohete,",
+      "en un cohete,"
+     ],
+     [
+      "siente unos *3.",
+      "siente unos tres."
+     ]
+    ],
+    [
+     [
+      "¿Recuerdas el",
+      "¿Recuerdas el"
+     ],
+     [
+      "*edificio de *60 *pisos?",
+      "¿Recuerdas el edificio de sesenta pisos?"
+     ]
+    ],
+    [
+     [
+      "Si tú saltaras",
+      "Si tú saltaras"
+     ],
+     [
+      "como él,",
+      "como él,"
+     ],
+     [
+      "ese sería",
+      "ese sería"
+     ],
+     [
+      "tu *salto.",
+      "tu salto."
+     ]
+    ],
+    [
+     [
+      "Es el *campeón",
+      "Es el campeón"
+     ],
+     [
+      "del salto",
+      "del salto"
+     ],
+     [
+      "entre los *insectos…",
+      "entre los insectos..."
+     ]
+    ],
+    [
+     [
+      "y el *número *uno",
+      "y el número uno"
+     ],
+     [
+      "de esta lista.",
+      "de esta lista."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió",
+      "¿Cuál te sorprendió"
+     ],
+     [
+      "*más?",
+      "más?"
+     ],
+     [
+      "Te leo en",
+      "Te leo en"
+     ],
+     [
+      "los *comentarios.",
+      "los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
