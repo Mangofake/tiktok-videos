@@ -1,0 +1,829 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal tiene",
+      "Este animal tiene"
+     ],
+     [
+      "rayas de *cebra…",
+      "rayas de cebra..."
+     ]
+    ],
+    [
+     [
+      "pero es pariente",
+      "pero es pariente"
+     ],
+     [
+      "de la !jirafa.",
+      "de la jirafa."
+     ]
+    ],
+    [
+     [
+      "Y la ciencia",
+      "Y la ciencia"
+     ],
+     [
+      "no lo conocía",
+      "no lo conocía"
+     ],
+     [
+      "hasta *1901.",
+      "hasta mil novecientos uno."
+     ]
+    ],
+    [
+     [
+      "Es el *okapi.",
+      "Es el okapi."
+     ]
+    ],
+    [
+     [
+      "Aquí van *5 datos",
+      "Aquí van cinco datos"
+     ],
+     [
+      "*increíbles…",
+      "increíbles..."
+     ]
+    ],
+    [
+     [
+      "y el último",
+      "y el último"
+     ],
+     [
+      "casi *nadie",
+      "casi nadie"
+     ],
+     [
+      "se lo *cree.",
+      "se lo cree."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ]
+    ],
+    [
+     [
+      "no es una !cebra.",
+      "no es una cebra."
+     ]
+    ],
+    [
+     [
+      "Es el único",
+      "Es el único"
+     ],
+     [
+      "pariente *vivo",
+      "pariente vivo"
+     ],
+     [
+      "de la *jirafa.",
+      "de la jirafa."
+     ]
+    ],
+    [
+     [
+      "Mide *1,5 metros",
+      "Mide un metro y medio"
+     ],
+     [
+      "hasta el *hombro,",
+      "hasta el hombro,"
+     ],
+     [
+      "y pesa de *200",
+      "y pesa de doscientos"
+     ],
+     [
+      "a *350 kilos.",
+      "a trescientos cincuenta kilos."
+     ]
+    ],
+    [
+     [
+      "Más o menos",
+      "Más o menos"
+     ],
+     [
+      "como un *caballo.",
+      "como un caballo."
+     ]
+    ],
+    [
+     [
+      "Los machos tienen",
+      "Los machos tienen"
+     ],
+     [
+      "dos *cuernitos",
+      "dos cuernitos"
+     ],
+     [
+      "cubiertos de *piel,",
+      "cubiertos de piel,"
+     ],
+     [
+      "como los",
+      "como los"
+     ],
+     [
+      "de la *jirafa.",
+      "de la jirafa."
+     ]
+    ],
+    [
+     [
+      "Su pelaje",
+      "Su pelaje"
+     ],
+     [
+      "es *marrón rojizo.",
+      "es marrón rojizo."
+     ]
+    ],
+    [
+     [
+      "Y sus rayas",
+      "Y sus rayas"
+     ],
+     [
+      "solo están",
+      "solo están"
+     ],
+     [
+      "en las *patas",
+      "en las patas"
+     ],
+     [
+      "y el *trasero.",
+      "y el trasero."
+     ]
+    ],
+    [
+     [
+      "Imitan los *rayos",
+      "Imitan los rayos"
+     ],
+     [
+      "de *sol",
+      "de sol"
+     ],
+     [
+      "entre los árboles.",
+      "entre los árboles."
+     ]
+    ],
+    [
+     [
+      "Un camuflaje",
+      "Un camuflaje"
+     ],
+     [
+      "*perfecto.",
+      "perfecto."
+     ]
+    ],
+    [
+     [
+      "Pero lo más raro",
+      "Pero lo más raro"
+     ],
+     [
+      "no es su *cuerpo…",
+      "no es su cuerpo..."
+     ]
+    ],
+    [
+     [
+      "es su *historia.",
+      "es su historia."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ]
+    ],
+    [
+     [
+      "la ciencia",
+      "la ciencia"
+     ],
+     [
+      "lo !descubrió",
+      "lo descubrió"
+     ],
+     [
+      "en *1901.",
+      "en mil novecientos uno."
+     ]
+    ],
+    [
+     [
+      "Los pueblos",
+      "Los pueblos"
+     ],
+     [
+      "de la selva",
+      "de la selva"
+     ],
+     [
+      "ya lo *conocían.",
+      "ya lo conocían."
+     ]
+    ],
+    [
+     [
+      "Pero los exploradores",
+      "Pero los exploradores"
+     ],
+     [
+      "europeos solo",
+      "europeos solo"
+     ],
+     [
+      "oían *rumores.",
+      "oían rumores."
+     ]
+    ],
+    [
+     [
+      "Un británico,",
+      "Un británico,"
+     ],
+     [
+      "Harry *Johnston,",
+      "Harry Johnston,"
+     ],
+     [
+      "consiguió *pieles",
+      "consiguió pieles"
+     ],
+     [
+      "y *cráneos.",
+      "y cráneos."
+     ]
+    ],
+    [
+     [
+      "Por eso su nombre",
+      "Por eso su nombre"
+     ],
+     [
+      "científico es",
+      "científico es"
+     ],
+     [
+      "*Okapia johnstoni.",
+      "Okapia johnstoni."
+     ]
+    ],
+    [
+     [
+      "Hoy le dicen",
+      "Hoy le dicen"
+     ],
+     [
+      "el *unicornio",
+      "el unicornio"
+     ],
+     [
+      "*africano.",
+      "africano."
+     ]
+    ],
+    [
+     [
+      "En libertad",
+      "En libertad"
+     ],
+     [
+      "solo vive",
+      "solo vive"
+     ],
+     [
+      "en un *país:",
+      "en un país:"
+     ]
+    ],
+    [
+     [
+      "la República",
+      "la República"
+     ],
+     [
+      "Democrática",
+      "Democrática"
+     ],
+     [
+      "del *Congo.",
+      "del Congo."
+     ]
+    ],
+    [
+     [
+      "En *Uganda",
+      "En Uganda"
+     ],
+     [
+      "ya *desapareció.",
+      "ya desapareció."
+     ]
+    ],
+    [
+     [
+      "Y está en",
+      "Y está en"
+     ],
+     [
+      "*peligro",
+      "peligro"
+     ],
+     [
+      "de *extinción.",
+      "de extinción."
+     ]
+    ],
+    [
+     [
+      "Y espera",
+      "Y espera"
+     ],
+     [
+      "a ver su *lengua.",
+      "a ver su lengua."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ]
+    ],
+    [
+     [
+      "su !lengua.",
+      "su lengua."
+     ]
+    ],
+    [
+     [
+      "Mide hasta unos",
+      "Mide hasta unos"
+     ],
+     [
+      "*45 *centímetros.",
+      "cuarenta y cinco centímetros."
+     ]
+    ],
+    [
+     [
+      "Como una regla",
+      "Como una regla"
+     ],
+     [
+      "de *30 y media más.",
+      "de treinta, y media más."
+     ]
+    ],
+    [
+     [
+      "La de la jirafa",
+      "La de la jirafa"
+     ],
+     [
+      "mide unos *50.",
+      "mide unos cincuenta."
+     ]
+    ],
+    [
+     [
+      "Pero en proporción",
+      "Pero en proporción"
+     ],
+     [
+      "a su cuerpo,",
+      "a su cuerpo,"
+     ],
+     [
+      "la del okapi",
+      "la del okapi"
+     ],
+     [
+      "es más *larga.",
+      "es más larga."
+     ]
+    ],
+    [
+     [
+      "Es oscura,",
+      "Es oscura,"
+     ],
+     [
+      "casi *morada,",
+      "casi morada,"
+     ],
+     [
+      "y la usa",
+      "y la usa"
+     ],
+     [
+      "como una *mano.",
+      "como una mano."
+     ]
+    ],
+    [
+     [
+      "Con ella arranca",
+      "Con ella arranca"
+     ],
+     [
+      "las *hojas",
+      "las hojas"
+     ],
+     [
+      "de las ramas.",
+      "de las ramas."
+     ]
+    ],
+    [
+     [
+      "Y lo mejor:",
+      "Y lo mejor:"
+     ]
+    ],
+    [
+     [
+      "se lame",
+      "se lame"
+     ],
+     [
+      "sus propios *ojos",
+      "sus propios ojos"
+     ],
+     [
+      "y *orejas.",
+      "y orejas."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "limpiarte la oreja",
+      "limpiarte la oreja"
+     ],
+     [
+      "con la *lengua.",
+      "con la lengua."
+     ]
+    ],
+    [
+     [
+      "Y quédate,",
+      "Y quédate,"
+     ],
+     [
+      "porque el dato *cinco",
+      "porque el dato cinco"
+     ],
+     [
+      "es el más *raro.",
+      "es el más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ]
+    ],
+    [
+     [
+      "habla en !secreto.",
+      "habla en secreto."
+     ]
+    ],
+    [
+     [
+      "La mamá llama",
+      "La mamá llama"
+     ],
+     [
+      "a su *cría",
+      "a su cría"
+     ],
+     [
+      "con *infrasonidos.",
+      "con infrasonidos."
+     ]
+    ],
+    [
+     [
+      "Sonidos tan *graves",
+      "Sonidos tan graves"
+     ],
+     [
+      "que el oído *humano",
+      "que el oído humano"
+     ],
+     [
+      "no los *capta.",
+      "no los capta."
+     ]
+    ],
+    [
+     [
+      "Unos *14 *hercios.",
+      "Unos catorce hercios."
+     ]
+    ],
+    [
+     [
+      "Nosotros oímos",
+      "Nosotros oímos"
+     ],
+     [
+      "desde unos *20.",
+      "desde unos veinte."
+     ]
+    ],
+    [
+     [
+      "Los *elefantes",
+      "Los elefantes"
+     ],
+     [
+      "y las *ballenas",
+      "y las ballenas"
+     ],
+     [
+      "hacen algo *parecido.",
+      "hacen algo parecido."
+     ]
+    ],
+    [
+     [
+      "Así se comunican",
+      "Así se comunican"
+     ],
+     [
+      "en la selva",
+      "en la selva"
+     ],
+     [
+      "sin *delatarse.",
+      "sin delatarse."
+     ]
+    ],
+    [
+     [
+      "Y además",
+      "Y además"
+     ],
+     [
+      "marca su territorio",
+      "marca su territorio"
+     ],
+     [
+      "con *glándulas",
+      "con glándulas"
+     ],
+     [
+      "en las *pezuñas.",
+      "en las pezuñas."
+     ]
+    ],
+    [
+     [
+      "Y ahora sí:",
+      "Y ahora sí:"
+     ]
+    ],
+    [
+     [
+      "el dato *cinco.",
+      "el dato cinco."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ]
+    ],
+    [
+     [
+      "las crías",
+      "las crías"
+     ],
+     [
+      "no hacen !caca.",
+      "no hacen caca."
+     ]
+    ],
+    [
+     [
+      "Al nacer,",
+      "Al nacer,"
+     ],
+     [
+      "la cría ya *camina",
+      "la cría ya camina"
+     ],
+     [
+      "en *media hora.",
+      "en media hora."
+     ]
+    ],
+    [
+     [
+      "Luego se esconde",
+      "Luego se esconde"
+     ],
+     [
+      "en un *nido",
+      "en un nido"
+     ],
+     [
+      "de la selva.",
+      "de la selva."
+     ]
+    ],
+    [
+     [
+      "Y pasa de *4",
+      "Y pasa de cuatro"
+     ],
+     [
+      "a *8 semanas",
+      "a ocho semanas"
+     ],
+     [
+      "sin hacer *caca.",
+      "sin hacer caca."
+     ]
+    ],
+    [
+     [
+      "¿Por *qué?",
+      "¿Por qué?"
+     ]
+    ],
+    [
+     [
+      "Porque el *olor",
+      "Porque el olor"
+     ],
+     [
+      "atraería a",
+      "atraería a"
+     ],
+     [
+      "*depredadores,",
+      "depredadores,"
+     ],
+     [
+      "como el *leopardo.",
+      "como el leopardo."
+     ]
+    ],
+    [
+     [
+      "Si la mamá",
+      "Si la mamá"
+     ],
+     [
+      "se aleja,",
+      "se aleja,"
+     ],
+     [
+      "la cría *bala,",
+      "la cría bala,"
+     ],
+     [
+      "*tose y *silba.",
+      "tose y silba."
+     ]
+    ],
+    [
+     [
+      "Sin olor,",
+      "Sin olor,"
+     ],
+     [
+      "la cría es",
+      "la cría es"
+     ],
+     [
+      "casi *invisible.",
+      "casi invisible."
+     ]
+    ],
+    [
+     [
+      "Mientras, toma",
+      "Mientras, toma"
+     ],
+     [
+      "la leche",
+      "la leche"
+     ],
+     [
+      "de su *mamá.",
+      "de su mamá."
+     ]
+    ],
+    [
+     [
+      "Y a los *6 meses",
+      "Y a los seis meses"
+     ],
+     [
+      "ya se las arregla",
+      "ya se las arregla"
+     ],
+     [
+      "*sola.",
+      "sola."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "sorprendió *más?",
+      "sorprendió más?"
+     ]
+    ],
+    [
+     [
+      "Te leo en los",
+      "Te leo en los"
+     ],
+     [
+      "*comentarios.",
+      "comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme para",
+      "Sígueme para"
+     ],
+     [
+      "más *datos.",
+      "más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

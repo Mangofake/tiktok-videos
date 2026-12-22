@@ -2014,3 +2014,203 @@ def trophy_icon(ctx, x, y, s, a=1.0, col=(246, 200, 80)):
     ctx.rectangle(-12, 20, 24, 40); ctx.fill(); rrect(ctx, -50, 58, 100, 24, 6); ctx.fill()
     ctx.set_source_rgba(1, 1, 1, 0.35 * a); _ellipse(ctx, -30, -60, 10, 30); ctx.fill()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep10: okapi (+ giraffe variant), leaf, sound waves
+OKAPI = dict(top=(58, 26, 24), body=(98, 44, 36), belly=(70, 32, 28), leg=(244, 238, 228), stripe=(70, 34, 30),
+             face=(236, 226, 206), muzzle=(44, 30, 30), ear=(176, 104, 96), hoof=(40, 30, 28), tongue=(96, 60, 120),
+             spots=None, rump=True)
+GIRAFFE = dict(top=(206, 150, 74), body=(230, 182, 104), belly=(244, 222, 176), leg=(236, 196, 128), stripe=None,
+               face=(236, 200, 140), muzzle=(150, 104, 62), ear=(210, 160, 100), hoof=(70, 50, 40), tongue=(70, 60, 110),
+               spots=(150, 84, 42), rump=False, legk=1.7)
+_okr = random.Random(31)
+GIR_SPOTS = [(_okr.uniform(-170, 150), _okr.uniform(-60, 50)) for _ in range(30)]
+
+def _ok_leg(ctx, hx, hy, th1, th2, L1, L2, w, pal, a, stripes=True):
+    x1, y1 = hx + L1 * math.sin(th1), hy + L1 * math.cos(th1)
+    x2, y2 = x1 + L2 * math.sin(th2), y1 + L2 * math.cos(th2)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if pal["stripe"]:  # okapi: dark thigh with white bands, white lower leg, dark fetlock ring
+        ctx.set_source_rgba(*rgb(pal["body"], a)); ctx.set_line_width(w * 1.25)
+        ctx.move_to(hx, hy - 20); ctx.line_to(x1, y1); ctx.stroke()
+        ctx.set_source_rgba(*rgb(pal["leg"], a)); ctx.set_line_width(w * 0.8)
+        ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+        if stripes:
+            ctx.set_line_cap(cairo.LINE_CAP_BUTT); ctx.set_line_width(7)
+            nx, ny = math.cos(th1), -math.sin(th1)
+            for f in (0.25, 0.45, 0.65, 0.85):
+                px, py = lerp(hx, x1, f), lerp(hy - 10, y1, f)
+                hw = w * 0.62
+                ctx.set_source_rgba(*rgb(pal["leg"], a)); ctx.move_to(px - nx * hw, py - ny * hw - 4); ctx.line_to(px + nx * hw, py + ny * hw + 4); ctx.stroke()
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgba(*rgb(pal["stripe"], a)); ctx.set_line_width(w * 0.85)
+        fx, fy = lerp(x1, x2, 0.82), lerp(y1, y2, 0.82)
+        ctx.move_to(fx, fy); ctx.line_to(lerp(x1, x2, 0.9), lerp(y1, y2, 0.9)); ctx.stroke()
+    else:
+        ctx.set_source_rgba(*rgb(pal["leg"], a)); ctx.set_line_width(w)
+        ctx.move_to(hx, hy - 20); ctx.line_to(x1, y1); ctx.stroke()
+        ctx.set_line_width(w * 0.7); ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["hoof"], a)); rrect(ctx, x2 - w * 0.45, y2 - 6, w * 1.0, 14, 5); ctx.fill()
+
+def okapi(ctx, x, y, s, T, p=0.0, walk=0.0, a=1.0, flip=False, horns=True, tongue=0.0, lick=0.0, pal=OKAPI,
+          neck=1.0, head_dip=0.0, ear_twitch=1.0, calf=False, lick_to=(14, -10)):
+    """Okapi (or giraffe with pal=GIRAFFE, neck~2.3), side view facing right, hooves at (x, y). ~470*s tall (okapi).
+    p = walk phase (advance with T), walk 0..1. tongue 0..1 sticks the long dark tongue out; lick 0..1 curls it up to the eye.
+    head_dip 0..1 lowers the head (browsing / sniffing a calf). calf=True: rounder proportions, no ossicones.
+    lick_to = head-local point the curled tongue reaches (eye (14,-10) by default; ear ~ (-20,-34)). GIRAFFE has long legs (legk)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    bob = -6 * walk * abs(math.sin(2 * math.pi * p)) - 2 * math.sin(T * 1.8)
+    ctx.translate(0, bob)
+    L1, L2, lw = (95, 105, 30) if not calf else (95, 110, 26)
+    lk = pal.get("legk", 1.0); L1, L2 = L1 * lk, L2 * lk; ctx.translate(0, -(lk - 1) * 205)
+    hipY, shY = -215, -222
+    def g(off, front):
+        ph = 2 * math.pi * (p + off); A = 0.38 * walk
+        th1 = A * math.sin(ph) + (0.02 if front else 0.08)
+        th2 = th1 - (0.55 * max(0.0, math.cos(ph)) * walk if front else -0.05 + 0.35 * max(0.0, math.cos(ph)) * walk)
+        return th1, th2
+    # far legs (darker)
+    dp = {k: tuple(int(c * 0.72) for c in v) if isinstance(v, tuple) else v for k, v in pal.items()}
+    for off, front, hx in ((0.5, True, 92), (0.0, False, -118)):
+        t1, t2 = g(off, front); _ok_leg(ctx, hx - 10, shY if front else hipY, t1, t2, L1, L2, lw, dp, a)
+    # tail
+    sw = 8 * math.sin(T * 2.3)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(pal["top"], a)); ctx.set_line_width(8)
+    ctx.move_to(-165, -290); ctx.curve_to(-190, -270, -192 + sw, -230, -186 + sw, -200); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["muzzle"], a)); ctx.set_line_width(14); ctx.move_to(-186 + sw, -210); ctx.line_to(-185 + sw, -190); ctx.stroke()
+    # body (shoulders higher than rump)
+    def body():
+        ctx.move_to(-170, -268)
+        ctx.curve_to(-160, -312, -60, -322, 40, -330)
+        ctx.curve_to(110, -340, 160, -330, 168, -290)
+        ctx.curve_to(176, -240, 140, -200, 90, -198)
+        ctx.curve_to(20, -194, -60, -190, -120, -196)
+        ctx.curve_to(-165, -200, -182, -230, -170, -268); ctx.close_path()
+    body()
+    gr = cairo.LinearGradient(0, -340, 0, -190)
+    gr.add_color_stop_rgba(0, *rgb(pal["top"], a)); gr.add_color_stop_rgba(0.5, *rgb(pal["body"], a)); gr.add_color_stop_rgba(1, *rgb(pal["belly"], a))
+    ctx.set_source(gr); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.new_path()
+    if pal["rump"]:  # white horizontal stripes on the hindquarters
+        ctx.set_source_rgba(*rgb(pal["leg"], 0.95 * a)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for i, yy in enumerate((-292, -270, -248, -226, -206)):
+            ctx.set_line_width(9 - i * 0.6); ctx.move_to(-200, yy); ctx.curve_to(-150, yy - 6, -110, yy + 4, -78 + 10 * (i % 2), yy + 10); ctx.stroke()
+    if pal["spots"]:
+        ctx.set_source_rgba(*rgb(pal["spots"], a))
+        for sx, sy in GIR_SPOTS:
+            rrect(ctx, sx - 16, -262 + sy - 13, 32, 26, 9); ctx.fill()
+    hl = cairo.LinearGradient(0, -340, 0, -290); hl.add_color_stop_rgba(0, 1, 1, 1, 0.16 * a); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.paint()
+    ctx.restore()
+    # neck + head
+    dip = head_dip
+    nb = (120, -300)                                   # neck base
+    hx = 190 + 40 * neck * (1 - 0.3 * dip) + 50 * dip
+    hy = -330 - 150 * neck * (1 - dip) + 120 * dip * (0.5 + 0.5 * neck) + 4 * math.sin(T * 1.6)
+    if calf: hx, hy = hx - 10, hy + 30
+    nw = 46 if not pal["spots"] else 40
+    ctx.set_source_rgba(*rgb(pal["body"], a))
+    ctx.move_to(nb[0] - 40, nb[1] - 30); ctx.curve_to(nb[0], nb[1] - 60, hx - nw * 0.9, hy + 20, hx - nw * 0.6, hy - 10)
+    ctx.line_to(hx + nw * 0.35, hy + 26)
+    ctx.curve_to(hx - 10, hy + 90, 175, -250, 162, -228); ctx.close_path()
+    gn = cairo.LinearGradient(nb[0] - 40, 0, hx + 30, 0)
+    gn.add_color_stop_rgba(0, *rgb(pal["top"], a)); gn.add_color_stop_rgba(1, *rgb(pal["body"], a))
+    ctx.set_source(gn); ctx.fill_preserve()
+    if pal["spots"]:
+        ctx.save(); ctx.clip(); ctx.new_path(); ctx.set_source_rgba(*rgb(pal["spots"], a))
+        for i in range(10):
+            f = i / 9; sx, sy = lerp(nb[0] - 10, hx - 10, f), lerp(nb[1] - 20, hy + 20, f)
+            rrect(ctx, sx - 14 + (i % 2) * 14, sy - 12, 26, 24, 8); ctx.fill()
+        ctx.restore()
+        # mane
+        ctx.set_source_rgba(*rgb(pal["muzzle"], a)); ctx.set_line_width(8)
+        ctx.move_to(nb[0] - 36, nb[1] - 34); ctx.curve_to(nb[0], nb[1] - 64, hx - nw * 0.9, hy + 16, hx - nw * 0.6, hy - 14); ctx.stroke()
+    else:
+        ctx.new_path()
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(0.35 + 0.55 * dip)
+    hs = 1.15 if calf else 1.0; ctx.scale(hs, hs)
+    # ears (big, okapi-like)
+    tw_ = 0.15 * math.sin(T * 1.1) * ear_twitch * (1 if math.sin(T * 0.7) > 0.6 else 0.2)
+    for k, (ex, sc_) in enumerate(((-18, 0.8), (-6, 1.0))):
+        ctx.save(); ctx.translate(ex, -22); ctx.rotate(-2.2 + tw_ + 0.15 * k)
+        col = pal["body"] if k == 1 else pal["top"]
+        ctx.set_source_rgba(*rgb(col, a)); ctx.save(); ctx.scale(1.0, 0.42); ctx.arc(30 * sc_, 0, 34 * sc_, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        if k == 1:
+            ctx.set_source_rgba(*rgb(pal["ear"], a)); ctx.save(); ctx.scale(1.0, 0.25); ctx.arc(32, 0, 24, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.restore()
+    if horns and not calf:  # ossicones: skin-covered, dark tips
+        for ox, lean in ((2, -0.25), (14, -0.15)):
+            ctx.save(); ctx.translate(ox, -26); ctx.rotate(lean)
+            ctx.set_source_rgba(*rgb(pal["body"] if pal["stripe"] else pal["top"], a)); rrect(ctx, -6, -40, 12, 44, 6); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["muzzle"], a)); ctx.arc(0, -40, 7.5, 0, 2 * math.pi); ctx.fill()
+            ctx.restore()
+    # skull + long muzzle
+    hg = cairo.LinearGradient(0, -30, 0, 40)
+    hg.add_color_stop_rgba(0, *rgb(pal["body"], a)); hg.add_color_stop_rgba(1, *rgb(pal["face"], a))
+    ctx.set_source(hg)
+    ctx.move_to(-30, -10); ctx.curve_to(-30, -40, 20, -40, 40, -22)
+    ctx.curve_to(70, -6, 96, 10, 100, 26); ctx.curve_to(102, 44, 80, 48, 60, 44)
+    ctx.curve_to(30, 40, -20, 40, -30, 18); ctx.close_path(); ctx.fill()
+    if pal["stripe"]:  # white cheek patch, dark nose band
+        ctx.set_source_rgba(*rgb(pal["face"], a)); ctx.save(); ctx.translate(10, 18); ctx.scale(1.3, 0.8); ctx.arc(0, 0, 24, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["muzzle"], a))
+    ctx.move_to(78, 2); ctx.curve_to(94, 10, 104, 22, 101, 34); ctx.curve_to(96, 44, 82, 46, 72, 44); ctx.curve_to(70, 28, 72, 12, 78, 2); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.6 * a); ctx.arc(92, 20, 3.5, 0, 2 * math.pi); ctx.fill()
+    # eye
+    ctx.set_source_rgba(0.07, 0.05, 0.05, a); ctx.save(); ctx.translate(14, -10); ctx.scale(1.2, 1.0); ctx.arc(0, 0, 7.5, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85 * a); ctx.arc(17, -12, 2.4, 0, 2 * math.pi); ctx.fill()
+    # tongue
+    if tongue > 0:
+        mx, my = 92, 42
+        L = 150 * tongue
+        ex, ey = lick_to
+        tx = lerp(mx + L, ex, lick); ty = lerp(my + 30, ey, lick)
+        c1x, c1y = mx + 40 + 60 * lick, my + 40 + 30 * lick; c2x, c2y = lerp(tx + 20, 150, lick), lerp(ty, -50, lick)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgba(*rgb(pal["tongue"], a)); ctx.set_line_width(15)
+        ctx.move_to(mx, my); ctx.curve_to(c1x, c1y, c2x, c2y, tx, ty); ctx.stroke()
+        ctx.set_source_rgba(*rgb(mix(pal["tongue"], (200, 170, 220), 0.35), a * 0.6)); ctx.set_line_width(4)
+        ctx.move_to(mx + 4, my - 2); ctx.curve_to(c1x, c1y - 5, c2x, c2y - 5, tx, ty - 3); ctx.stroke()
+    ctx.restore()
+    # near legs
+    for off, front, hx2 in ((0.0, True, 108), (0.5, False, -100)):
+        t1, t2 = g(off, front); _ok_leg(ctx, hx2, shY if front else hipY, t1, t2, L1, L2, lw, pal, a)
+    ctx.restore()
+
+def leaf(ctx, x, y, s, rot=0.0, a=1.0, col=(96, 180, 90)):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    ctx.move_to(0, 0); ctx.curve_to(20, -26, 60, -26, 80, 0); ctx.curve_to(60, 26, 20, 26, 0, 0); ctx.close_path()
+    ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.7), a)); ctx.set_line_width(2.5); ctx.move_to(4, 0); ctx.line_to(74, 0); ctx.stroke()
+    ctx.restore()
+
+def jungle(ctx, T, a=1.0, y=1250, col=(40, 90, 60), seed=12):
+    """Rainforest backdrop: tree trunks, hanging leaves and light shafts. Draw before the animal."""
+    if a <= 0: return
+    r = random.Random(seed)
+    for i in range(6):  # light shafts
+        x = r.uniform(80, W - 80); w = r.uniform(40, 110)
+        g = cairo.LinearGradient(0, 300, 0, y)
+        sa = 0.10 * a * (0.7 + 0.3 * math.sin(T * 0.8 + i))
+        g.add_color_stop_rgba(0, 1, 0.95, 0.7, 0); g.add_color_stop_rgba(0.2, 1, 0.95, 0.7, sa); g.add_color_stop_rgba(1, 1, 0.95, 0.7, 0)
+        ctx.set_source(g); ctx.move_to(x, 300); ctx.line_to(x + w, 300); ctx.line_to(x + w - 160, y); ctx.line_to(x - 160, y); ctx.close_path(); ctx.fill()
+    for i in range(5):  # trunks
+        x = r.uniform(0, W); w = r.uniform(26, 60)
+        tg = cairo.LinearGradient(0, 280, 0, 520); tg.add_color_stop_rgba(0, *rgb(mul(col, 0.55), 0)); tg.add_color_stop_rgba(1, *rgb(mul(col, 0.55), 0.75 * a))
+        ctx.set_source(tg); ctx.rectangle(x, 280, w, y - 280); ctx.fill()
+    for i in range(26):  # leaves
+        lx = r.uniform(-40, W); ly = r.choice([r.uniform(420, 560), r.uniform(1120, 1240)])
+        leaf(ctx, lx, ly + 6 * math.sin(T * 1.2 + i), r.uniform(0.9, 1.6), r.uniform(-2.8, 0.3), 0.8 * a, mix(col, (120, 200, 110), r.random() * 0.6))
+    ctx.set_source_rgba(*rgb(mul(col, 0.5), 0.9 * a)); ctx.rectangle(0, y, W, H - y); ctx.fill()
+    ctx.set_source_rgba(*rgb(mix(col, (140, 210, 120), 0.4), 0.7 * a)); ctx.set_line_width(4); ctx.move_to(0, y); ctx.line_to(W, y); ctx.stroke()
+
+def sound_waves(ctx, x, y, T, col, a=1.0, n=4, spread=0.6, ang=0.0, rmax=260):
+    """Expanding arcs from (x, y) toward angle ang (radians): for calls / infrasound."""
+    if a <= 0: return
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        k = ((T * 0.6) + i / n) % 1.0
+        r = 30 + rmax * k
+        ctx.set_source_rgba(*rgb(col, a * (1 - k) * 0.9)); ctx.set_line_width(8 * (1 - k) + 2)
+        ctx.new_path(); ctx.arc(x, y, r, ang - spread, ang + spread); ctx.stroke()
