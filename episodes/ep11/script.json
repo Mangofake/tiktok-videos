@@ -1,0 +1,915 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "El sonido más !fuerte",
+      "El sonido más fuerte"
+     ],
+     [
+      "del reino animal…",
+      "del reino animal…"
+     ],
+     [
+      "no es un *rugido.",
+      "no es un rugido."
+     ]
+    ],
+    [
+     [
+      "Tampoco es",
+      "Tampoco es"
+     ],
+     [
+      "un *grito.",
+      "un grito."
+     ]
+    ],
+    [
+     [
+      "Hoy te muestro",
+      "Hoy te muestro"
+     ],
+     [
+      "los *5 animales",
+      "los cinco animales"
+     ],
+     [
+      "más *ruidosos",
+      "más ruidosos"
+     ],
+     [
+      "del planeta…",
+      "del planeta…"
+     ]
+    ],
+    [
+     [
+      "y el *número *uno",
+      "y el número uno"
+     ],
+     [
+      "hace el sonido",
+      "hace el sonido"
+     ],
+     [
+      "más fuerte *jamás",
+      "más fuerte jamás"
+     ],
+     [
+      "medido en un animal.",
+      "medido en un animal."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "mono",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el mono !aullador,",
+      "el mono aullador,"
+     ],
+     [
+      "de las selvas",
+      "de las selvas"
+     ],
+     [
+      "de *América.",
+      "de América."
+     ]
+    ],
+    [
+     [
+      "Su grito",
+      "Su grito"
+     ],
+     [
+      "se oye",
+      "se oye"
+     ],
+     [
+      "a casi *5 km.",
+      "a casi cinco kilómetros."
+     ]
+    ],
+    [
+     [
+      "Es como oír",
+      "Es como oír"
+     ],
+     [
+      "a alguien gritar",
+      "a alguien gritar"
+     ],
+     [
+      "a *50 cuadras.",
+      "a cincuenta cuadras."
+     ]
+    ],
+    [
+     [
+      "Su secreto:",
+      "Su secreto:"
+     ],
+     [
+      "un hueso *hueco",
+      "un hueso hueco"
+     ],
+     [
+      "en la garganta",
+      "en la garganta"
+     ],
+     [
+      "que hace de *altavoz.",
+      "que hace de altavoz."
+     ]
+    ],
+    [
+     [
+      "Ese hueso",
+      "Ese hueso"
+     ],
+     [
+      "es más grande",
+      "es más grande"
+     ],
+     [
+      "en los *machos…",
+      "en los machos…"
+     ],
+     [
+      "por eso",
+      "por eso"
+     ],
+     [
+      "ellos gritan",
+      "ellos gritan"
+     ],
+     [
+      "más fuerte.",
+      "más fuerte."
+     ]
+    ],
+    [
+     [
+      "Y como les estorba",
+      "Y como les estorba"
+     ],
+     [
+      "al mover los brazos,",
+      "al mover los brazos,"
+     ],
+     [
+      "se ayudan",
+      "se ayudan"
+     ],
+     [
+      "con la *cola.",
+      "con la cola."
+     ]
+    ],
+    [
+     [
+      "Los machos aúllan",
+      "Los machos aúllan"
+     ],
+     [
+      "al *amanecer…",
+      "al amanecer…"
+     ],
+     [
+      "para avisar",
+      "para avisar"
+     ],
+     [
+      "qué árboles",
+      "qué árboles"
+     ],
+     [
+      "son *suyos.",
+      "son suyos."
+     ]
+    ],
+    [
+     [
+      "Pero espera…",
+      "Pero espera…"
+     ],
+     [
+      "el siguiente",
+      "el siguiente"
+     ],
+     [
+      "es *diminuto.",
+      "es diminuto."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "barquero",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el barquero !acuático,",
+      "el barquero acuático,"
+     ],
+     [
+      "un insecto",
+      "un insecto"
+     ],
+     [
+      "de río.",
+      "de río."
+     ]
+    ],
+    [
+     [
+      "Mide apenas",
+      "Mide apenas"
+     ],
+     [
+      "*2 milímetros…",
+      "dos milímetros…"
+     ],
+     [
+      "menos que",
+      "menos que"
+     ],
+     [
+      "un grano",
+      "un grano"
+     ],
+     [
+      "de *arroz.",
+      "de arroz."
+     ]
+    ],
+    [
+     [
+      "Y aun así",
+      "Y aun así"
+     ],
+     [
+      "llega a casi",
+      "llega a casi"
+     ],
+     [
+      "*100 decibelios.",
+      "cien decibelios."
+     ]
+    ],
+    [
+     [
+      "Se oye",
+      "Se oye"
+     ],
+     [
+      "desde la *orilla…",
+      "desde la orilla…"
+     ],
+     [
+      "aunque canta",
+      "aunque canta"
+     ],
+     [
+      "bajo el *agua.",
+      "bajo el agua."
+     ]
+    ],
+    [
+     [
+      "Para cantar",
+      "Para cantar"
+     ],
+     [
+      "frota una pieza",
+      "frota una pieza"
+     ],
+     [
+      "de su cuerpo",
+      "de su cuerpo"
+     ],
+     [
+      "del grosor",
+      "del grosor"
+     ],
+     [
+      "de un *pelo.",
+      "de un pelo."
+     ]
+    ],
+    [
+     [
+      "Lo hace",
+      "Lo hace"
+     ],
+     [
+      "el *macho",
+      "el macho"
+     ],
+     [
+      "para atraer",
+      "para atraer"
+     ],
+     [
+      "a las *hembras.",
+      "a las hembras."
+     ]
+    ],
+    [
+     [
+      "Para su *tamaño,",
+      "Para su tamaño,"
+     ],
+     [
+      "es de los animales",
+      "es de los animales"
+     ],
+     [
+      "más ruidosos",
+      "más ruidosos"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Y ahora,",
+      "Y ahora,"
+     ],
+     [
+      "ojo…",
+      "ojo…"
+     ],
+     [
+      "los *tres primeros",
+      "los tres primeros"
+     ],
+     [
+      "viven",
+      "viven"
+     ],
+     [
+      "en el *mar.",
+      "en el mar."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ballena",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "la ballena !azul,",
+      "la ballena azul,"
+     ],
+     [
+      "el animal más *grande",
+      "el animal más grande"
+     ],
+     [
+      "que ha existido.",
+      "que ha existido."
+     ]
+    ],
+    [
+     [
+      "Mide hasta",
+      "Mide hasta"
+     ],
+     [
+      "*30 metros.",
+      "treinta metros."
+     ]
+    ],
+    [
+     [
+      "Y su corazón",
+      "Y su corazón"
+     ],
+     [
+      "es del tamaño",
+      "es del tamaño"
+     ],
+     [
+      "de un *auto",
+      "de un auto"
+     ],
+     [
+      "pequeño.",
+      "pequeño."
+     ]
+    ],
+    [
+     [
+      "Sus llamadas",
+      "Sus llamadas"
+     ],
+     [
+      "llegan a",
+      "llegan a"
+     ],
+     [
+      "*188 decibelios…",
+      "ciento ochenta y ocho decibelios…"
+     ]
+    ],
+    [
+     [
+      "y viajan",
+      "y viajan"
+     ],
+     [
+      "*cientos",
+      "cientos"
+     ],
+     [
+      "de kilómetros",
+      "de kilómetros"
+     ],
+     [
+      "por el océano.",
+      "por el océano."
+     ]
+    ],
+    [
+     [
+      "Pero son tan *graves",
+      "Pero son tan graves"
+     ],
+     [
+      "que tu oído",
+      "que tu oído"
+     ],
+     [
+      "casi no",
+      "casi no"
+     ],
+     [
+      "las capta.",
+      "las capta."
+     ]
+    ],
+    [
+     [
+      "Bajo el agua",
+      "Bajo el agua"
+     ],
+     [
+      "los decibelios",
+      "los decibelios"
+     ],
+     [
+      "no se comparan",
+      "no se comparan"
+     ],
+     [
+      "*directo",
+      "directo"
+     ],
+     [
+      "con el aire…",
+      "con el aire…"
+     ]
+    ],
+    [
+     [
+      "aun así,",
+      "aun así,"
+     ],
+     [
+      "es de los sonidos",
+      "es de los sonidos"
+     ],
+     [
+      "más *potentes",
+      "más potentes"
+     ],
+     [
+      "del planeta.",
+      "del planeta."
+     ]
+    ],
+    [
+     [
+      "Y el número *dos…",
+      "Y el número dos…"
+     ],
+     [
+      "casi la *iguala…",
+      "casi la iguala…"
+     ],
+     [
+      "y cabe",
+      "y cabe"
+     ],
+     [
+      "en tu *mano.",
+      "en tu mano."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "camaron",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el camarón !pistola.",
+      "el camarón pistola."
+     ]
+    ],
+    [
+     [
+      "Mide como",
+      "Mide como"
+     ],
+     [
+      "tu dedo",
+      "tu dedo"
+     ],
+     [
+      "*meñique.",
+      "meñique."
+     ]
+    ],
+    [
+     [
+      "Cierra su *pinza",
+      "Cierra su pinza"
+     ],
+     [
+      "tan rápido",
+      "tan rápido"
+     ],
+     [
+      "que dispara",
+      "que dispara"
+     ],
+     [
+      "agua a unos",
+      "agua a unos"
+     ],
+     [
+      "*90 km/h.",
+      "noventa kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Eso crea",
+      "Eso crea"
+     ],
+     [
+      "una *burbuja",
+      "una burbuja"
+     ],
+     [
+      "que revienta",
+      "que revienta"
+     ],
+     [
+      "con hasta",
+      "con hasta"
+     ],
+     [
+      "*189 decibelios.",
+      "ciento ochenta y nueve decibelios."
+     ]
+    ],
+    [
+     [
+      "Casi igual",
+      "Casi igual"
+     ],
+     [
+      "que la ballena *azul.",
+      "que la ballena azul."
+     ]
+    ],
+    [
+     [
+      "Y dentro",
+      "Y dentro"
+     ],
+     [
+      "de la burbuja,",
+      "de la burbuja,"
+     ],
+     [
+      "por un *instante,",
+      "por un instante,"
+     ],
+     [
+      "hay más de",
+      "hay más de"
+     ],
+     [
+      "*4.700 grados.",
+      "cuatro mil setecientos grados."
+     ]
+    ],
+    [
+     [
+      "Casi tan caliente",
+      "Casi tan caliente"
+     ],
+     [
+      "como la superficie",
+      "como la superficie"
+     ],
+     [
+      "del *Sol.",
+      "del Sol."
+     ]
+    ],
+    [
+     [
+      "Y hasta suelta",
+      "Y hasta suelta"
+     ],
+     [
+      "un pequeño",
+      "un pequeño"
+     ],
+     [
+      "destello",
+      "destello"
+     ],
+     [
+      "de *luz.",
+      "de luz."
+     ]
+    ],
+    [
+     [
+      "Con ese golpe",
+      "Con ese golpe"
+     ],
+     [
+      "*aturde",
+      "aturde"
+     ],
+     [
+      "a sus presas.",
+      "a sus presas."
+     ]
+    ],
+    [
+     [
+      "Pero el *número *uno",
+      "Pero el número uno"
+     ],
+     [
+      "rompe",
+      "rompe"
+     ],
+     [
+      "todos los *récords.",
+      "todos los récords."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cachalote",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el !cachalote.",
+      "el cachalote."
+     ]
+    ],
+    [
+     [
+      "Los machos",
+      "Los machos"
+     ],
+     [
+      "miden",
+      "miden"
+     ],
+     [
+      "unos *16 metros.",
+      "unos dieciséis metros."
+     ]
+    ],
+    [
+     [
+      "Su cabeza",
+      "Su cabeza"
+     ],
+     [
+      "es más",
+      "es más"
+     ],
+     [
+      "de un *tercio",
+      "de un tercio"
+     ],
+     [
+      "de su cuerpo…",
+      "de su cuerpo…"
+     ]
+    ],
+    [
+     [
+      "y dentro",
+      "y dentro"
+     ],
+     [
+      "tiene un *órgano",
+      "tiene un órgano"
+     ],
+     [
+      "enorme",
+      "enorme"
+     ],
+     [
+      "para hacer *clics.",
+      "para hacer clics."
+     ]
+    ],
+    [
+     [
+      "Esos clics",
+      "Esos clics"
+     ],
+     [
+      "llegan a",
+      "llegan a"
+     ],
+     [
+      "unos *230 decibelios.",
+      "unos doscientos treinta decibelios."
+     ]
+    ],
+    [
+     [
+      "Es el sonido",
+      "Es el sonido"
+     ],
+     [
+      "más fuerte",
+      "más fuerte"
+     ],
+     [
+      "*jamás medido",
+      "jamás medido"
+     ],
+     [
+      "en un animal.",
+      "en un animal."
+     ]
+    ],
+    [
+     [
+      "Los usa",
+      "Los usa"
+     ],
+     [
+      "como un *sonar",
+      "como un sonar"
+     ],
+     [
+      "para cazar",
+      "para cazar"
+     ],
+     [
+      "*calamares…",
+      "calamares…"
+     ]
+    ],
+    [
+     [
+      "hasta unos",
+      "hasta unos"
+     ],
+     [
+      "*3.000 metros",
+      "tres mil metros"
+     ],
+     [
+      "de profundidad,",
+      "de profundidad,"
+     ],
+     [
+      "sin nada de *luz.",
+      "sin nada de luz."
+     ]
+    ],
+    [
+     [
+      "Y tiene",
+      "Y tiene"
+     ],
+     [
+      "el cerebro",
+      "el cerebro"
+     ],
+     [
+      "más *grande",
+      "más grande"
+     ],
+     [
+      "del planeta:",
+      "del planeta:"
+     ]
+    ],
+    [
+     [
+      "pesa unas",
+      "pesa unas"
+     ],
+     [
+      "*5 veces",
+      "cinco veces"
+     ],
+     [
+      "más",
+      "más"
+     ],
+     [
+      "que el *tuyo.",
+      "que el tuyo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "*sorprendió",
+      "sorprendió"
+     ],
+     [
+      "más?",
+      "más?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -2214,3 +2214,361 @@ def sound_waves(ctx, x, y, T, col, a=1.0, n=4, spread=0.6, ang=0.0, rmax=260):
         r = 30 + rmax * k
         ctx.set_source_rgba(*rgb(col, a * (1 - k) * 0.9)); ctx.set_line_width(8 * (1 - k) + 2)
         ctx.new_path(); ctx.arc(x, y, r, ang - spread, ang + spread); ctx.stroke()
+
+# ---------------------------------------------------------------- ep11 animals: howler monkey, water boatman, pistol shrimp, blue whale, sperm whale (+ icons)
+HOWLER = dict(fur=(58, 36, 28), fur_d=(34, 22, 18), mantle=(150, 96, 52), skin=(40, 30, 30), mouth=(120, 30, 40))
+
+def howler_monkey(ctx, x, y, s, T, howl=0.0, a=1.0, flip=False, pal=HOWLER, hyoid=0.0, hang=0.0):
+    """Howler monkey sitting on a branch, facing right. (x, y) = where it sits on the branch; ~420*s tall.
+    howl 0..1 opens the mouth and tilts the head up; hyoid 0..1 glows the big throat bone; hang 0..1 shows the tail gripping."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    br = 1 + 0.02 * math.sin(T * 2.2)
+    fur, dark = pal["fur"], pal["fur_d"]
+    # tail: hangs down from the rump and curls (prehensile)
+    ctx.set_source_rgba(*rgb(dark)); ctx.set_line_width(26); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    sw = 12 * math.sin(T * 1.3)
+    ctx.move_to(-70, -10); ctx.curve_to(-120, 60, -90 + sw, 170, -40 + sw, 200)
+    ctx.curve_to(0 + sw, 220, 10 + sw, 180, -20 + sw, 170); ctx.stroke()
+    if hang > 0:
+        glow(ctx, -20 + sw, 190, 70, (240, 190, 90), 0.6 * hang)
+    # far leg
+    ctx.set_source_rgba(*rgb(mul(dark, 0.9))); _ellipse(ctx, 40, -10, 55, 30, 0.2); ctx.fill()
+    # body
+    g = cairo.LinearGradient(-90, -260, 60, 0); g.add_color_stop_rgba(0, *rgb(mul(fur, 1.2))); g.add_color_stop_rgba(1, *rgb(dark))
+    ctx.set_source(g); ctx.save(); ctx.scale(br, br); _ellipse(ctx, -20, -120, 95, 130, -0.15); ctx.restore(); ctx.fill()
+    # golden mantle along the flank
+    ctx.set_source_rgba(*rgb(pal["mantle"], 0.55)); _ellipse(ctx, -60, -100, 40, 95, -0.2); ctx.fill()
+    # near leg + foot on branch
+    ctx.set_source_rgba(*rgb(fur)); _ellipse(ctx, 10, -20, 70, 36, 0.15); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["skin"])); _ellipse(ctx, 70, -4, 26, 12); ctx.fill()
+    # arm reaching down to the branch
+    ctx.set_source_rgba(*rgb(fur)); ctx.set_line_width(34)
+    ctx.move_to(30, -190); ctx.curve_to(80, -140, 100, -80, 100, -8); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["skin"])); _ellipse(ctx, 104, -4, 22, 12); ctx.fill()
+    # head
+    tilt = -0.35 * howl
+    ctx.save(); ctx.translate(40, -250); ctx.rotate(tilt)
+    # beard / swollen throat
+    ctx.set_source_rgba(*rgb(dark)); _ellipse(ctx, 18, 40, 62, 58); ctx.fill()
+    if hyoid > 0:
+        glow(ctx, 18, 50, 110, (255, 210, 120), 0.7 * hyoid)
+        ctx.set_source_rgba(1, 0.86, 0.55, 0.9 * hyoid); _ellipse(ctx, 18, 50, 34, 26); ctx.fill()
+        ctx.set_source_rgba(0.5, 0.3, 0.1, 0.9 * hyoid); _ellipse(ctx, 18, 50, 18, 13); ctx.fill()
+    g = cairo.LinearGradient(0, -70, 0, 40); g.add_color_stop_rgba(0, *rgb(mul(fur, 1.25))); g.add_color_stop_rgba(1, *rgb(fur))
+    ctx.set_source(g); _ellipse(ctx, 0, -10, 62, 60); ctx.fill()
+    # bare dark face + muzzle
+    ctx.set_source_rgba(*rgb(pal["skin"])); _ellipse(ctx, 34, 0, 40, 34, 0.1); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["skin"], 1.5))); _ellipse(ctx, 58, 14, 22, 18); ctx.fill()
+    # mouth (opens when howling)
+    m = clamp(howl)
+    if m > 0.02:
+        ctx.set_source_rgba(*rgb(mul(pal["skin"], 1.5))); _ellipse(ctx, 66, 26, 26 + 6 * m, 14 + 20 * m, 0.25); ctx.fill()
+        ctx.set_source_rgba(*rgb(pal["mouth"])); _ellipse(ctx, 70, 28, 16 + 6 * m, 6 + 18 * m, 0.25); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.move_to(62, 14 - 6 * m); ctx.line_to(66, 24 - 6 * m); ctx.line_to(70, 14 - 6 * m); ctx.close_path(); ctx.fill()
+    else:
+        ctx.set_source_rgba(0, 0, 0, 0.6); ctx.set_line_width(3); ctx.move_to(56, 28); ctx.line_to(76, 24); ctx.stroke()
+    # nostrils + eye
+    ctx.set_source_rgba(0, 0, 0, 0.7); ctx.arc(74, 8, 3, 0, 2 * math.pi); ctx.fill()
+    blink = 1.0 if (T % 3.7) > 0.12 else 0.15
+    ctx.set_source_rgba(0.95, 0.75, 0.4, 1); _ellipse(ctx, 40, -14, 10, 9 * blink); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.03, 0.02, 1); ctx.arc(42, -14, 5 * blink, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(44, -17, 2, 0, 2 * math.pi); ctx.fill()
+    # brow + ear tuft
+    ctx.set_source_rgba(*rgb(dark)); ctx.set_line_width(8); ctx.move_to(22, -30); ctx.line_to(56, -28); ctx.stroke()
+    ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def tree_branch(ctx, x0, x1, y, T, a=1.0, col=(92, 64, 44)):
+    """Horizontal jungle branch with leaves, from x0 to x1 at height y."""
+    if a <= 0: return
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(30); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(x0, y + 10); ctx.curve_to((x0 + x1) / 2, y - 6, (x0 + x1) / 2, y + 14, x1, y); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.12 * a); ctx.set_line_width(6); ctx.move_to(x0, y + 2); ctx.line_to(x1, y - 6); ctx.stroke()
+    r = random.Random(int(x0) + 7)
+    for i in range(9):
+        lx = lerp(x0, x1, r.random())
+        leaf(ctx, lx, y + r.uniform(-10, 10), r.uniform(0.7, 1.1), r.uniform(-2.6, -0.4) if i % 2 else r.uniform(0.4, 2.6) + 0.05 * math.sin(T + i), a, (80, 160, 80))
+
+BOATMAN = dict(body=(196, 170, 110), dark=(120, 98, 60), stripe=(92, 74, 44), eye=(170, 60, 50), leg=(180, 156, 104))
+
+def water_boatman(ctx, x, y, s, T, a=1.0, flip=False, pal=BOATMAN, row=1.0, sing=0.0):
+    """Lesser water boatman (Micronecta), side view facing right, swimming. (x, y) = body centre; ~300*s long.
+    row 0..1 = oar-leg stroke; sing 0..1 glows the tiny sound organ at the tail end."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 4 * math.sin(T * 3)); ctx.scale(-s if flip else s, s); ctx.push_group()
+    st = math.sin(T * 9) * row
+    # hind oar legs (fringed)
+    for k, (hx, ph, dk) in enumerate(((-10, 0.0, 0.8), (10, 0.6, 1.0))):
+        ang = -0.55 + 0.45 * math.sin(T * 9 + ph) * row
+        ctx.save(); ctx.translate(hx, 30); ctx.rotate(ang)
+        ctx.set_source_rgba(*rgb(mul(pal["leg"], dk * 1.1))); ctx.set_line_width(11); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(0, 0); ctx.line_to(-80, 10); ctx.line_to(-170, 0); ctx.stroke()
+        ctx.set_source_rgba(*rgb(mul(pal["leg"], dk * 1.2), 0.75)); ctx.set_line_width(3)
+        for j in range(10): ctx.move_to(-80 - j * 9, 8); ctx.line_to(-88 - j * 9, 26); ctx.stroke()
+        ctx.restore()
+    # small front legs
+    ctx.set_source_rgba(*rgb(pal["leg"])); ctx.set_line_width(6)
+    for k in range(2):
+        ctx.move_to(70 - k * 25, 25); ctx.line_to(95 - k * 25 + 6 * st, 55); ctx.stroke()
+    # body
+    g = cairo.LinearGradient(0, -60, 0, 50); g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.1))); g.add_color_stop_rgba(1, *rgb(pal["dark"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 130, 52); ctx.fill()
+    ctx.save(); _ellipse(ctx, 0, 0, 130, 52); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["stripe"], 0.6)); ctx.set_line_width(5)
+    for k in range(6): ctx.move_to(-90 + k * 28, -60); ctx.curve_to(-80 + k * 28, -20, -96 + k * 28, 20, -84 + k * 28, 60); ctx.stroke()
+    ctx.restore()
+    ctx.set_source_rgba(1, 1, 1, 0.25); _ellipse(ctx, -10, -26, 90, 14); ctx.fill()
+    # air bubble film on the belly (they carry air)
+    ctx.set_source_rgba(0.85, 0.95, 1, 0.35); _ellipse(ctx, -10, 34, 90, 14); ctx.fill()
+    # head + eye
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 125, 4, 34, 40); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"])); _ellipse(ctx, 135, -8, 18, 22); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(140, -16, 5, 0, 2 * math.pi); ctx.fill()
+    if sing > 0:
+        glow(ctx, -125, 10, 70, (240, 190, 90), 0.8 * sing)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+PISTOL = dict(body=(236, 120, 80), dark=(190, 70, 50), claw=(248, 150, 100), tip=(255, 214, 180), eye=(30, 20, 20))
+
+def pistol_shrimp(ctx, x, y, s, T, snap=0.0, a=1.0, flip=False, pal=PISTOL):
+    """Pistol (snapping) shrimp, side view facing right, with one oversized claw. (x, y) = body centre; ~520*s long.
+    snap 0..1: 0 = claw cocked open, 1 = snapped shut. Returns the claw tip position (for the bubble)."""
+    if a <= 0: return (x, y)
+    ctx.save(); ctx.translate(x, y + 4 * math.sin(T * 2)); ctx.scale(-s if flip else s, s); ctx.push_group()
+    # walking legs
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(6)
+    for k in range(5):
+        lx = -60 + k * 28; ctx.set_source_rgba(*rgb(pal["dark"], 0.9))
+        ctx.move_to(lx, 30); ctx.line_to(lx + 10 + 6 * math.sin(T * 6 + k), 74); ctx.stroke()
+    # tail fan
+    for k, ang in enumerate((-0.45, -0.15, 0.15, 0.45)):
+        ctx.save(); ctx.translate(-200, 10); ctx.rotate(math.pi + ang); ctx.set_source_rgba(*rgb(mul(pal["body"], 0.9 + 0.05 * k)))
+        _ellipse(ctx, 38, 0, 42, 14); ctx.fill(); ctx.restore()
+    # segmented abdomen (curved) + carapace
+    for k in range(5):
+        sx = -175 + k * 38
+        g = cairo.LinearGradient(0, -40, 0, 40); g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.15))); g.add_color_stop_rgba(1, *rgb(pal["dark"]))
+        ctx.set_source(g); _ellipse(ctx, sx, 6 - k * 3, 28, 34 - abs(k - 3) * 2); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.15); ctx.set_line_width(3); ctx.move_to(sx + 22, -22); ctx.line_to(sx + 22, 30); ctx.stroke()
+    g = cairo.LinearGradient(0, -50, 0, 45); g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.2))); g.add_color_stop_rgba(1, *rgb(pal["dark"]))
+    ctx.set_source(g); _ellipse(ctx, 40, -6, 85, 44, -0.05); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.22); _ellipse(ctx, 30, -30, 60, 10); ctx.fill()
+    # eye (hidden under the hood, a dark dot) + antennae
+    ctx.set_source_rgba(*rgb(pal["eye"])); ctx.arc(110, -24, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(112, -26, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["dark"], 0.9)); ctx.set_line_width(3)
+    for k in range(2):
+        ctx.move_to(118, -28); ctx.curve_to(170, -80 - 20 * k, 220, -110 + 10 * math.sin(T * 3 + k), 280, -120 + 20 * k); ctx.stroke()
+    # small claw
+    ctx.set_source_rgba(*rgb(pal["claw"])); ctx.set_line_width(10); ctx.move_to(100, 20); ctx.line_to(150, 40); ctx.stroke()
+    _ellipse(ctx, 160, 42, 16, 9, 0.3); ctx.fill()
+    # BIG claw
+    p = clamp(snap)
+    ctx.set_line_width(22); ctx.move_to(90, 10); ctx.line_to(150, 0); ctx.stroke()
+    cx, cy = 150, 0
+    g = cairo.LinearGradient(cx, -60, cx, 50); g.add_color_stop_rgba(0, *rgb(mul(pal["claw"], 1.1))); g.add_color_stop_rgba(1, *rgb(pal["dark"]))
+    ctx.set_source(g); _ellipse(ctx, cx + 70, cy - 5, 80, 46, -0.1); ctx.fill()   # palm
+    ctx.set_source_rgba(1, 1, 1, 0.25); _ellipse(ctx, cx + 60, cy - 30, 50, 10, -0.1); ctx.fill()
+    # fixed finger (bottom) + moving finger (top, the hammer)
+    ctx.set_source_rgba(*rgb(pal["claw"])); ctx.move_to(cx + 130, cy + 10); ctx.curve_to(cx + 175, cy + 14, cx + 205, cy + 2, cx + 215, cy - 10)
+    ctx.curve_to(cx + 190, cy + 26, cx + 160, cy + 32, cx + 130, cy + 30); ctx.close_path(); ctx.fill()
+    ang = lerp(-0.85, 0.0, p)
+    ctx.save(); ctx.translate(cx + 135, cy - 22); ctx.rotate(ang)
+    ctx.set_source_rgba(*rgb(mul(pal["claw"], 1.05))); ctx.move_to(0, 0); ctx.curve_to(30, -14, 60, -12, 82, 6)
+    ctx.curve_to(60, 16, 30, 18, 0, 16); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["tip"], 0.9)); ctx.arc(76, 6, 6, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+    sx = -1 if flip else 1
+    return (x + sx * (cx + 225) * s, y + (cy - 4) * s)
+
+def blue_whale(ctx, x, y, s, T, a=1.0, flip=False, col=(84, 120, 160), sing=0.0):
+    """Blue whale swimming, facing right. (x, y) = body centre; ~1000*s long. Long slim body, mottled blue-grey,
+    flat U-shaped head, throat pleats, tiny dorsal fin far back. Returns the head-tip position."""
+    if a <= 0: return (x, y)
+    ctx.save(); ctx.translate(x, y + 10 * math.sin(T * 0.8)); ctx.scale(-s if flip else s, s); ctx.rotate(0.02 * math.sin(T * 0.8)); ctx.push_group()
+    f = math.sin(T * 1.6)
+    # tail stock + flukes
+    ctx.set_source_rgba(*rgb(mul(col, 0.8)))
+    ctx.move_to(-250, -40); ctx.curve_to(-360, -30, -420, -10 + 15 * f, -470, 0 + 25 * f); ctx.line_to(-470, 16 + 25 * f)
+    ctx.curve_to(-420, 30 + 10 * f, -350, 40, -250, 45); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(-480, 8 + 25 * f); ctx.rotate(0.22 * f)
+    ctx.move_to(0, 0); ctx.curve_to(-14, -50, -50, -95, -34, -110); ctx.curve_to(-14, -80, 10, -36, 16, 0)
+    ctx.curve_to(10, 36, -14, 80, -34, 110); ctx.curve_to(-50, 95, -14, 50, 0, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    # body
+    def body():
+        ctx.move_to(-260, -45); ctx.curve_to(-120, -100, 160, -110, 360, -78)
+        ctx.curve_to(460, -62, 520, -30, 530, 0)
+        ctx.curve_to(520, 40, 440, 82, 300, 92)
+        ctx.curve_to(100, 104, -120, 80, -260, 45); ctx.close_path()
+    g = cairo.LinearGradient(0, -110, 0, 100); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.7)))
+    body(); ctx.set_source(g); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    r = random.Random(11)
+    for _ in range(60):  # mottling
+        ctx.set_source_rgba(1, 1, 1, r.uniform(0.05, 0.14)); _ellipse(ctx, r.uniform(-250, 480), r.uniform(-90, 60), r.uniform(6, 16), r.uniform(4, 9)); ctx.fill()
+    # throat pleats
+    ctx.set_source_rgba(0.9, 0.95, 1, 0.35); ctx.set_line_width(3)
+    for k in range(6):
+        yy = 40 + k * 10
+        ctx.move_to(500 - k * 10, yy - 20); ctx.curve_to(420, yy + 2, 300, yy + 8, 140 + k * 10, yy + 6); ctx.stroke()
+    ctx.restore()
+    # mouth line + eye
+    ctx.set_source_rgba(0.05, 0.08, 0.12, 0.8); ctx.set_line_width(5)
+    ctx.move_to(528, 6); ctx.curve_to(480, 14, 400, 22, 340, 16); ctx.stroke()
+    ctx.set_source_rgba(0.02, 0.03, 0.05, 1); ctx.arc(330, 4, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(332, 2, 2.5, 0, 2 * math.pi); ctx.fill()
+    # small dorsal fin far back + flipper
+    ctx.set_source_rgba(*rgb(mul(col, 0.85))); ctx.move_to(-150, -66); ctx.curve_to(-170, -96, -190, -104, -200, -100); ctx.curve_to(-196, -80, -190, -64, -176, -58); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(220, 70); ctx.rotate(0.6 + 0.15 * math.sin(T * 1.4)); _ellipse(ctx, 0, 45, 22, 70); ctx.fill(); ctx.restore()
+    # blowhole highlight
+    ctx.set_source_rgba(1, 1, 1, 0.15); _ellipse(ctx, 120, -86, 260, 14, -0.04); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+    sx = -1 if flip else 1
+    return (x + sx * 530 * s, y)
+
+def sperm_whale(ctx, x, y, s, T, a=1.0, flip=False, col=(78, 82, 92), xray=0.0):
+    """Sperm whale swimming, facing right. (x, y) = body centre; ~1000*s long. Huge box-shaped head (~1/3 of the body),
+    narrow lower jaw, wrinkled skin, dorsal hump. xray 0..1 shows the spermaceti organ glowing in the head.
+    Returns the front of the head (where the clicks come out)."""
+    if a <= 0: return (x, y)
+    ctx.save(); ctx.translate(x, y + 10 * math.sin(T * 0.8)); ctx.scale(-s if flip else s, s); ctx.rotate(0.02 * math.sin(T * 0.8)); ctx.push_group()
+    f = math.sin(T * 1.5)
+    ctx.set_source_rgba(*rgb(mul(col, 0.8)))
+    ctx.move_to(-260, -50); ctx.curve_to(-360, -40, -420, -10 + 15 * f, -470, 0 + 25 * f); ctx.line_to(-470, 18 + 25 * f)
+    ctx.curve_to(-420, 34 + 10 * f, -350, 48, -260, 55); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(-480, 8 + 25 * f); ctx.rotate(0.22 * f)
+    ctx.move_to(0, 0); ctx.curve_to(-14, -55, -55, -100, -36, -120); ctx.curve_to(-14, -86, 10, -40, 16, 0)
+    ctx.curve_to(10, 40, -14, 86, -36, 120); ctx.curve_to(-55, 100, -14, 55, 0, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    def body():
+        ctx.move_to(-270, -55)
+        ctx.curve_to(-180, -95, -60, -110, 40, -120)                  # back
+        ctx.line_to(150, -135); ctx.curve_to(300, -145, 470, -140, 515, -110)   # top of the box head
+        ctx.curve_to(540, -80, 540, 40, 510, 70)                      # blunt front
+        ctx.curve_to(420, 95, 260, 110, 120, 112)
+        ctx.curve_to(-60, 110, -180, 80, -270, 60); ctx.close_path()
+    g = cairo.LinearGradient(0, -145, 0, 115); g.add_color_stop_rgba(0, *rgb(mul(col, 1.2))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.65)))
+    body(); ctx.set_source(g); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(3)   # wrinkles on the back half
+    for k in range(9):
+        xx = -230 + k * 34
+        ctx.move_to(xx, -90); ctx.curve_to(xx + 10, -40, xx - 8, 20, xx + 6, 90); ctx.stroke()
+    if xray > 0:
+        glow(ctx, 340, -60, 230, (255, 210, 120), 0.6 * xray)
+        ctx.set_source_rgba(1, 0.86, 0.5, 0.75 * xray); _ellipse(ctx, 340, -70, 170, 50, 0.02); ctx.fill()
+        ctx.set_source_rgba(1, 0.95, 0.8, 0.6 * xray); _ellipse(ctx, 330, 10, 150, 30); ctx.fill()
+    ctx.restore()
+    # head highlight
+    ctx.set_source_rgba(1, 1, 1, 0.13); _ellipse(ctx, 330, -125, 170, 12); ctx.fill()
+    # narrow lower jaw with teeth
+    ctx.set_source_rgba(*rgb(mul(col, 1.35))); ctx.move_to(130, 108); ctx.curve_to(260, 120, 400, 112, 440, 96)
+    ctx.curve_to(420, 108, 280, 130, 140, 122); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.95, 0.94, 0.88, 0.9)
+    for k in range(7): ctx.move_to(200 + k * 32, 108); ctx.line_to(206 + k * 32, 98); ctx.line_to(212 + k * 32, 109); ctx.close_path(); ctx.fill()
+    # eye near the jaw corner + dorsal hump + flipper
+    ctx.set_source_rgba(0.02, 0.02, 0.04, 1); ctx.arc(120, 70, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8); ctx.arc(122, 68, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.9))); ctx.move_to(-110, -96); ctx.curve_to(-130, -126, -160, -122, -175, -86); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(60, 100); ctx.rotate(0.6 + 0.15 * math.sin(T * 1.4)); _ellipse(ctx, 0, 30, 18, 46); ctx.fill(); ctx.restore()
+    # blowhole at the front-left of the head
+    ctx.set_source_rgba(0, 0, 0, 0.4); _ellipse(ctx, 500, -122, 10, 4); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+    sx = -1 if flip else 1
+    return (x + sx * 540 * s, y - 30 * s)
+
+def squid(ctx, x, y, s, T, a=1.0, flip=False, col=(220, 120, 110)):
+    """Squid swimming left-to-right, mantle first. (x, y) = mantle centre; ~360*s long."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ctx.set_source_rgba(*rgb(mul(col, 0.85))); ctx.set_line_width(8); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(6):
+        off = (k - 2.5) * 9
+        ctx.move_to(-60, off); ctx.curve_to(-110, off * 1.4 + 10 * math.sin(T * 4 + k), -150, off * 2 + 12 * math.sin(T * 3 + k), -190, off * 2.4); ctx.stroke()
+    g = cairo.LinearGradient(0, -40, 0, 40); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.75)))
+    ctx.set_source(g); ctx.move_to(-70, -34); ctx.curve_to(40, -44, 130, -20, 170, 0); ctx.curve_to(130, 20, 40, 44, -70, 34); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(col)); ctx.move_to(120, -10); ctx.line_to(175, -50); ctx.line_to(160, 0); ctx.line_to(175, 50); ctx.line_to(120, 10); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 1); ctx.arc(-50, -8, 12, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.05, 0.08, 1); ctx.arc(-50, -8, 7, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def small_fish(ctx, x, y, s, T, a=1.0, flip=False, col=(120, 200, 220), dazed=0.0):
+    """Simple little fish facing right; dazed 0..1 tilts it and adds spinning stars."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(0.6 * dazed * math.sin(T * 3)); ctx.scale(-s if flip else s, s)
+    ctx.set_source_rgba(*rgb(mul(col, 0.8), a)); ctx.move_to(-40, 0); ctx.line_to(-75, -26 + 6 * math.sin(T * 8)); ctx.line_to(-75, 26 + 6 * math.sin(T * 8)); ctx.close_path(); ctx.fill()
+    g = cairo.LinearGradient(0, -30, 0, 30); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.7), a))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 55, 30); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(28, -6, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.05, 0.08, a)
+    if dazed > 0.3:
+        ctx.set_line_width(3); ctx.move_to(23, -11); ctx.line_to(33, -1); ctx.move_to(33, -11); ctx.line_to(23, -1); ctx.stroke()
+    else:
+        ctx.arc(30, -6, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    if dazed > 0:
+        for k in range(3):
+            ang = T * 4 + k * 2.1
+            sx, sy = x + 50 * s * math.cos(ang), y - 60 * s + 14 * s * math.sin(ang)
+            ctx.set_source_rgba(1, 0.9, 0.4, a * dazed); ctx.save(); ctx.translate(sx, sy); ctx.scale(s, s)
+            for i in range(5):
+                aa = i / 5 * 2 * math.pi - math.pi / 2; aa2 = aa + math.pi / 5
+                (ctx.move_to if i == 0 else ctx.line_to)(12 * math.cos(aa), 12 * math.sin(aa)); ctx.line_to(5 * math.cos(aa2), 5 * math.sin(aa2))
+            ctx.close_path(); ctx.fill(); ctx.restore()
+
+def car_icon(ctx, x, y, w, a=1.0, col=(240, 120, 90)):
+    """Small car side view, bottom centre at (x, y), width w."""
+    if a <= 0: return
+    h = w * 0.42
+    ctx.set_source_rgba(*rgb(col, a)); rrect(ctx, x - w / 2, y - h * 0.62, w, h * 0.42, h * 0.12); ctx.fill()
+    ctx.move_to(x - w * 0.3, y - h * 0.6); ctx.curve_to(x - w * 0.2, y - h, x + w * 0.2, y - h, x + w * 0.3, y - h * 0.6); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.6, 0.8, 0.95, 0.8 * a); ctx.move_to(x - w * 0.22, y - h * 0.62); ctx.curve_to(x - w * 0.15, y - h * 0.92, x + w * 0.15, y - h * 0.92, x + w * 0.22, y - h * 0.62); ctx.close_path(); ctx.fill()
+    for wx in (x - w * 0.28, x + w * 0.28):
+        ctx.set_source_rgba(0.1, 0.1, 0.12, a); ctx.arc(wx, y - h * 0.2, h * 0.2, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0.6, 0.6, 0.65, a); ctx.arc(wx, y - h * 0.2, h * 0.08, 0, 2 * math.pi); ctx.fill()
+
+def sun_icon(ctx, x, y, r, T, a=1.0):
+    if a <= 0: return
+    glow(ctx, x, y, r * 2.4, (255, 190, 80), 0.6 * a)
+    ctx.set_source_rgba(1, 0.8, 0.3, a); ctx.set_line_width(r * 0.14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(12):
+        aa = i / 12 * 2 * math.pi + T * 0.3
+        ctx.move_to(x + r * 1.2 * math.cos(aa), y + r * 1.2 * math.sin(aa)); ctx.line_to(x + r * 1.5 * math.cos(aa), y + r * 1.5 * math.sin(aa)); ctx.stroke()
+    g = cairo.RadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r); g.add_color_stop_rgba(0, 1, 0.95, 0.7, a); g.add_color_stop_rgba(1, 1, 0.6, 0.15, a)
+    ctx.set_source(g); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+
+def thermometer(ctx, x, y, h, k, a=1.0, col=(255, 110, 70)):
+    """Vertical thermometer, bulb centre at (x, y), height h; k 0..1 fill."""
+    if a <= 0: return
+    ctx.set_source_rgba(1, 1, 1, 0.9 * a); rrect(ctx, x - 26, y - h, 52, h, 26); ctx.fill(); ctx.arc(x, y, 46, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(col, a)); ctx.arc(x, y, 34, 0, 2 * math.pi); ctx.fill()
+    fh = (h - 30) * clamp(k); rrect(ctx, x - 14, y - fh - 10, 28, fh + 20, 14); ctx.fill()
+    glow(ctx, x, y - fh, 90, col, 0.5 * a * clamp(k))
+
+def bubble(ctx, x, y, r, a=1.0, flash=0.0):
+    """Cavitation bubble; flash 0..1 = bright light at collapse."""
+    if a <= 0: return
+    ctx.set_source_rgba(0.8, 0.95, 1, 0.25 * a); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8 * a); ctx.set_line_width(max(2, r * 0.06)); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.7 * a); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.18, 0, 2 * math.pi); ctx.fill()
+    if flash > 0:
+        glow(ctx, x, y, r * 4 + 60, (255, 240, 200), 0.9 * flash); glow(ctx, x, y, r * 1.5 + 20, (255, 255, 255), flash)
+
+def ear_icon(ctx, x, y, s, a=1.0, col=(240, 200, 170)):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.move_to(0, 90); ctx.curve_to(-60, 90, -70, 30, -60, -20); ctx.curve_to(-50, -90, 40, -110, 60, -40)
+    ctx.curve_to(75, 10, 30, 30, 20, 60); ctx.curve_to(15, 80, 10, 90, 0, 90); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.7), a)); ctx.set_line_width(10); ctx.new_path(); ctx.arc(0, -20, 34, math.pi, 2.2 * math.pi); ctx.stroke()
+    ctx.restore()
+
+def brain_big(ctx, x, y, s, a=1.0, col=(240, 170, 180)):
+    """Side-view brain blob with folds; ~200*s wide."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.set_source_rgba(*rgb(col, a)); _ellipse(ctx, 0, 0, 100, 70); ctx.fill(); _ellipse(ctx, 50, 50, 40, 24); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.75), a)); ctx.set_line_width(6); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for (x0, y0, x1, y1) in ((-70, -20, -20, -40), (-50, 20, 10, 0), (10, -50, 40, -10), (30, 20, 80, 10), (-80, 40, -30, 50), (50, -40, 90, -20)):
+        ctx.move_to(x0, y0); ctx.curve_to((x0 + x1) / 2, y0 - 20, (x0 + x1) / 2, y1 + 20, x1, y1); ctx.stroke()
+    ctx.restore()
