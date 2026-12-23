@@ -1,0 +1,887 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un animal",
+      "Hay un animal"
+     ],
+     [
+      "que pasa !meses",
+      "que pasa meses"
+     ],
+     [
+      "bajo el agua…",
+      "bajo el agua…"
+     ],
+     [
+      "sin salir",
+      "sin salir"
+     ],
+     [
+      "a respirar.",
+      "a respirar."
+     ]
+    ],
+    [
+     [
+      "Hoy te muestro",
+      "Hoy te muestro"
+     ],
+     [
+      "los *5 animales",
+      "los cinco animales"
+     ],
+     [
+      "que más tiempo",
+      "que más tiempo"
+     ],
+     [
+      "aguantan",
+      "aguantan"
+     ],
+     [
+      "sin respirar…",
+      "sin respirar…"
+     ]
+    ],
+    [
+     [
+      "Spoiler:",
+      "Spoiler:"
+     ],
+     [
+      "*ninguno",
+      "ninguno"
+     ],
+     [
+      "es un pez.",
+      "es un pez."
+     ]
+    ],
+    [
+     [
+      "Y el *número *uno",
+      "Y el número uno"
+     ],
+     [
+      "lo hace",
+      "lo hace"
+     ],
+     [
+      "de una forma",
+      "de una forma"
+     ],
+     [
+      "que no te vas",
+      "que no te vas"
+     ],
+     [
+      "a creer.",
+      "a creer."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "perezoso",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el !perezoso.",
+      "el perezoso."
+     ]
+    ],
+    [
+     [
+      "Sí, ese que vive",
+      "Sí, ese que vive"
+     ],
+     [
+      "en *cámara lenta.",
+      "en cámara lenta."
+     ]
+    ],
+    [
+     [
+      "Pues en el agua",
+      "Pues en el agua"
+     ],
+     [
+      "es buen *nadador…",
+      "es buen nadador…"
+     ],
+     [
+      "y va unas *3 veces",
+      "y va unas tres veces"
+     ],
+     [
+      "más rápido",
+      "más rápido"
+     ],
+     [
+      "que en tierra.",
+      "que en tierra."
+     ]
+    ],
+    [
+     [
+      "Puede aguantar",
+      "Puede aguantar"
+     ],
+     [
+      "la respiración",
+      "la respiración"
+     ],
+     [
+      "hasta *40 minutos.",
+      "hasta cuarenta minutos."
+     ]
+    ],
+    [
+     [
+      "La mayoría",
+      "La mayoría"
+     ],
+     [
+      "de las personas",
+      "de las personas"
+     ],
+     [
+      "aguanta entre",
+      "aguanta entre"
+     ],
+     [
+      "*30 segundos",
+      "treinta segundos"
+     ],
+     [
+      "y *2 minutos.",
+      "y dos minutos."
+     ]
+    ],
+    [
+     [
+      "Su truco:",
+      "Su truco:"
+     ],
+     [
+      "baja el ritmo",
+      "baja el ritmo"
+     ],
+     [
+      "de su *corazón…",
+      "de su corazón…"
+     ],
+     [
+      "y así ahorra",
+      "y así ahorra"
+     ],
+     [
+      "oxígeno.",
+      "oxígeno."
+     ]
+    ],
+    [
+     [
+      "Pero espera…",
+      "Pero espera…"
+     ],
+     [
+      "el siguiente",
+      "el siguiente"
+     ],
+     [
+      "aguanta",
+      "aguanta"
+     ],
+     [
+      "más del *doble.",
+      "más del doble."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cachalote",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el !cachalote,",
+      "el cachalote,"
+     ],
+     [
+      "la ballena",
+      "la ballena"
+     ],
+     [
+      "de cabeza *gigante.",
+      "de cabeza gigante."
+     ]
+    ],
+    [
+     [
+      "Los machos miden",
+      "Los machos miden"
+     ],
+     [
+      "unos *16 metros.",
+      "unos dieciséis metros."
+     ]
+    ],
+    [
+     [
+      "Su cabeza",
+      "Su cabeza"
+     ],
+     [
+      "es más de",
+      "es más de"
+     ],
+     [
+      "*un tercio",
+      "un tercio"
+     ],
+     [
+      "de su cuerpo.",
+      "de su cuerpo."
+     ]
+    ],
+    [
+     [
+      "Puede bajar",
+      "Puede bajar"
+     ],
+     [
+      "a más de",
+      "a más de"
+     ],
+     [
+      "*2.200 metros…",
+      "dos mil doscientos metros…"
+     ],
+     [
+      "donde no llega",
+      "donde no llega"
+     ],
+     [
+      "ni un rayo",
+      "ni un rayo"
+     ],
+     [
+      "de luz.",
+      "de luz."
+     ]
+    ],
+    [
+     [
+      "Allí abajo",
+      "Allí abajo"
+     ],
+     [
+      "caza *calamares",
+      "caza calamares"
+     ],
+     [
+      "a oscuras.",
+      "a oscuras."
+     ]
+    ],
+    [
+     [
+      "Y aguanta",
+      "Y aguanta"
+     ],
+     [
+      "unos *90 minutos",
+      "unos noventa minutos"
+     ],
+     [
+      "sin respirar.",
+      "sin respirar."
+     ]
+    ],
+    [
+     [
+      "Es como ver",
+      "Es como ver"
+     ],
+     [
+      "una *película entera",
+      "una película entera"
+     ],
+     [
+      "bajo el agua.",
+      "bajo el agua."
+     ]
+    ],
+    [
+     [
+      "Y el número tres",
+      "Y el número tres"
+     ],
+     [
+      "es una foca…",
+      "es una foca…"
+     ],
+     [
+      "que parece",
+      "que parece"
+     ],
+     [
+      "un *elefante.",
+      "un elefante."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "elefante",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el elefante !marino.",
+      "el elefante marino."
+     ]
+    ],
+    [
+     [
+      "Es la *foca",
+      "Es la foca"
+     ],
+     [
+      "más grande",
+      "más grande"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Se llama así",
+      "Se llama así"
+     ],
+     [
+      "por la *nariz",
+      "por la nariz"
+     ],
+     [
+      "de los machos,",
+      "de los machos,"
+     ],
+     [
+      "que parece",
+      "que parece"
+     ],
+     [
+      "una trompa.",
+      "una trompa."
+     ]
+    ],
+    [
+     [
+      "Puede bucear",
+      "Puede bucear"
+     ],
+     [
+      "casi *2 horas",
+      "casi dos horas"
+     ],
+     [
+      "sin respirar.",
+      "sin respirar."
+     ]
+    ],
+    [
+     [
+      "Y bajar hasta",
+      "Y bajar hasta"
+     ],
+     [
+      "*2.388 metros.",
+      "dos mil trescientos ochenta y ocho metros."
+     ]
+    ],
+    [
+     [
+      "Eso es más",
+      "Eso es más"
+     ],
+     [
+      "que *6 edificios",
+      "que seis edificios"
+     ],
+     [
+      "Empire State",
+      "Empire State"
+     ],
+     [
+      "uno encima",
+      "uno encima"
+     ],
+     [
+      "del otro.",
+      "del otro."
+     ]
+    ],
+    [
+     [
+      "Lo más loco:",
+      "Lo más loco:"
+     ],
+     [
+      "entre buceo",
+      "entre buceo"
+     ],
+     [
+      "y buceo",
+      "y buceo"
+     ],
+     [
+      "solo sube",
+      "solo sube"
+     ],
+     [
+      "*unos minutos.",
+      "unos minutos."
+     ]
+    ],
+    [
+     [
+      "Respira,",
+      "Respira,"
+     ],
+     [
+      "y vuelve",
+      "y vuelve"
+     ],
+     [
+      "a bajar.",
+      "a bajar."
+     ]
+    ],
+    [
+     [
+      "Y ahora,",
+      "Y ahora,"
+     ],
+     [
+      "el número dos",
+      "el número dos"
+     ],
+     [
+      "rompe",
+      "rompe"
+     ],
+     [
+      "*todos",
+      "todos"
+     ],
+     [
+      "los récords.",
+      "los récords."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "zifio",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !zifio de Cuvier,",
+      "el zifio de Cuvier,"
+     ],
+     [
+      "una ballena",
+      "una ballena"
+     ],
+     [
+      "con *pico…",
+      "con pico…"
+     ],
+     [
+      "que casi nadie",
+      "que casi nadie"
+     ],
+     [
+      "conoce.",
+      "conoce."
+     ]
+    ],
+    [
+     [
+      "Tiene el récord",
+      "Tiene el récord"
+     ],
+     [
+      "del buceo",
+      "del buceo"
+     ],
+     [
+      "*más profundo",
+      "más profundo"
+     ],
+     [
+      "de un mamífero:",
+      "de un mamífero:"
+     ]
+    ],
+    [
+     [
+      "*2.992 metros,",
+      "dos mil novecientos noventa y dos metros,"
+     ],
+     [
+      "casi *3 kilómetros",
+      "casi tres kilómetros"
+     ],
+     [
+      "bajo el mar.",
+      "bajo el mar."
+     ]
+    ],
+    [
+     [
+      "Casi todos",
+      "Casi todos"
+     ],
+     [
+      "sus buceos",
+      "sus buceos"
+     ],
+     [
+      "duran",
+      "duran"
+     ],
+     [
+      "*una hora.",
+      "una hora."
+     ]
+    ],
+    [
+     [
+      "Pero en *2020,",
+      "Pero en dos mil veinte,"
+     ],
+     [
+      "unos científicos",
+      "unos científicos"
+     ],
+     [
+      "midieron",
+      "midieron"
+     ],
+     [
+      "un buceo",
+      "un buceo"
+     ],
+     [
+      "de *3 horas",
+      "de tres horas"
+     ],
+     [
+      "y *42 minutos.",
+      "y cuarenta y dos minutos."
+     ]
+    ],
+    [
+     [
+      "Tres horas",
+      "Tres horas"
+     ],
+     [
+      "y cuarenta",
+      "y cuarenta"
+     ],
+     [
+      "y dos minutos",
+      "y dos minutos"
+     ],
+     [
+      "*sin respirar.",
+      "sin respirar."
+     ]
+    ],
+    [
+     [
+      "Eso es más",
+      "Eso es más"
+     ],
+     [
+      "que *2 partidos",
+      "que dos partidos"
+     ],
+     [
+      "de fútbol",
+      "de fútbol"
+     ],
+     [
+      "seguidos.",
+      "seguidos."
+     ]
+    ],
+    [
+     [
+      "Pero el número uno",
+      "Pero el número uno"
+     ],
+     [
+      "no aguanta horas…",
+      "no aguanta horas…"
+     ],
+     [
+      "aguanta *meses.",
+      "aguanta meses."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tortuga",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "la tortuga *pintada,",
+      "la tortuga pintada,"
+     ],
+     [
+      "de los lagos",
+      "de los lagos"
+     ],
+     [
+      "de *Norteamérica.",
+      "de Norteamérica."
+     ]
+    ],
+    [
+     [
+      "En invierno,",
+      "En invierno,"
+     ],
+     [
+      "el lago",
+      "el lago"
+     ],
+     [
+      "se *congela…",
+      "se congela…"
+     ],
+     [
+      "y ella se queda",
+      "y ella se queda"
+     ],
+     [
+      "bajo el hielo.",
+      "bajo el hielo."
+     ]
+    ],
+    [
+     [
+      "En laboratorio,",
+      "En laboratorio,"
+     ],
+     [
+      "han sobrevivido",
+      "han sobrevivido"
+     ],
+     [
+      "más de !100 días",
+      "más de cien días"
+     ],
+     [
+      "en agua",
+      "en agua"
+     ],
+     [
+      "a *3 grados,",
+      "a tres grados,"
+     ],
+     [
+      "sin nada",
+      "sin nada"
+     ],
+     [
+      "de oxígeno.",
+      "de oxígeno."
+     ]
+    ],
+    [
+     [
+      "En la naturaleza,",
+      "En la naturaleza,"
+     ],
+     [
+      "pasa así",
+      "pasa así"
+     ],
+     [
+      "*3 o 4 meses.",
+      "tres o cuatro meses."
+     ]
+    ],
+    [
+     [
+      "¿Cómo lo hace?",
+      "¿Cómo lo hace?"
+     ],
+     [
+      "Su cuerpo",
+      "Su cuerpo"
+     ],
+     [
+      "se pone",
+      "se pone"
+     ],
+     [
+      "casi en *pausa.",
+      "casi en pausa."
+     ]
+    ],
+    [
+     [
+      "Gasta hasta",
+      "Gasta hasta"
+     ],
+     [
+      "un *99 %",
+      "un noventa y nueve por ciento"
+     ],
+     [
+      "menos",
+      "menos"
+     ],
+     [
+      "de energía.",
+      "de energía."
+     ]
+    ],
+    [
+     [
+      "Y absorbe",
+      "Y absorbe"
+     ],
+     [
+      "un poco de oxígeno",
+      "un poco de oxígeno"
+     ],
+     [
+      "por la piel,",
+      "por la piel,"
+     ],
+     [
+      "la boca…",
+      "la boca…"
+     ],
+     [
+      "y la *cloaca.",
+      "y la cloaca."
+     ]
+    ],
+    [
+     [
+      "Sí…",
+      "Sí…"
+     ],
+     [
+      "respira un poco",
+      "respira un poco"
+     ],
+     [
+      "*por el trasero.",
+      "por el trasero."
+     ]
+    ],
+    [
+     [
+      "Y su caparazón",
+      "Y su caparazón"
+     ],
+     [
+      "funciona como",
+      "funciona como"
+     ],
+     [
+      "un *antiácido",
+      "un antiácido"
+     ],
+     [
+      "dentro de su cuerpo.",
+      "dentro de su cuerpo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió",
+      "¿Cuál te sorprendió"
+     ],
+     [
+      "más?",
+      "más?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más",
+      "para más"
+     ],
+     [
+      "*datos.",
+      "datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
