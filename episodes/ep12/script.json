@@ -1,0 +1,893 @@
+{
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal tiene",
+      "Este animal tiene"
+     ],
+     [
+      "en el *cuello",
+      "en el cuello"
+     ],
+     [
+      "los mismos *huesos",
+      "los mismos huesos"
+     ],
+     [
+      "que *tú…",
+      "que tú..."
+     ]
+    ],
+    [
+     [
+      "pero su cuello",
+      "pero su cuello"
+     ],
+     [
+      "mide más que",
+      "mide más que"
+     ],
+     [
+      "una !persona.",
+      "una persona."
+     ]
+    ],
+    [
+     [
+      "*5 datos",
+      "Son cinco datos"
+     ],
+     [
+      "de la *jirafa,",
+      "de la jirafa,"
+     ],
+     [
+      "y el último",
+      "y el último"
+     ],
+     [
+      "parece *imposible.",
+      "parece imposible."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ]
+    ],
+    [
+     [
+      "es el animal",
+      "es el animal"
+     ],
+     [
+      "más !alto",
+      "más alto"
+     ],
+     [
+      "del *planeta.",
+      "del planeta."
+     ]
+    ],
+    [
+     [
+      "Un macho adulto",
+      "Un macho adulto"
+     ],
+     [
+      "mide hasta",
+      "mide hasta"
+     ],
+     [
+      "*5,5 *metros.",
+      "cinco metros y medio."
+     ]
+    ],
+    [
+     [
+      "El *récord",
+      "El récord"
+     ],
+     [
+      "es de *George,",
+      "es de George,"
+     ],
+     [
+      "una jirafa",
+      "una jirafa"
+     ],
+     [
+      "de *5,8 *metros.",
+      "de cinco metros ochenta."
+     ]
+    ],
+    [
+     [
+      "Más alta que",
+      "Más alta que"
+     ],
+     [
+      "*3 *personas",
+      "tres personas"
+     ],
+     [
+      "una encima",
+      "una encima"
+     ],
+     [
+      "de otra.",
+      "de otra."
+     ]
+    ],
+    [
+     [
+      "Solo sus *patas",
+      "Solo sus patas"
+     ],
+     [
+      "miden casi",
+      "miden casi"
+     ],
+     [
+      "*2 *metros.",
+      "dos metros."
+     ]
+    ],
+    [
+     [
+      "Y sus *pezuñas",
+      "Y sus pezuñas"
+     ],
+     [
+      "miden unos",
+      "miden unos"
+     ],
+     [
+      "*30 *cm,",
+      "treinta centímetros,"
+     ],
+     [
+      "como un *plato *grande.",
+      "como un plato grande."
+     ]
+    ],
+    [
+     [
+      "Y con ellas",
+      "Y con ellas"
+     ],
+     [
+      "corre a unos",
+      "corre a unos"
+     ],
+     [
+      "*55 *km/h.",
+      "cincuenta y cinco kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Pero lo más *raro",
+      "Pero lo más raro"
+     ],
+     [
+      "no son",
+      "no son"
+     ],
+     [
+      "las *patas…",
+      "las patas..."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ],
+     [
+      "el *cuello.",
+      "el cuello."
+     ]
+    ],
+    [
+     [
+      "Puede medir",
+      "Puede medir"
+     ],
+     [
+      "hasta *2,4 *metros.",
+      "hasta dos metros cuarenta."
+     ]
+    ],
+    [
+     [
+      "Y aun así,",
+      "Y aun así,"
+     ],
+     [
+      "tiene solo",
+      "tiene solo"
+     ],
+     [
+      "!7 *vértebras.",
+      "siete vértebras."
+     ]
+    ],
+    [
+     [
+      "*Exactamente",
+      "Exactamente"
+     ],
+     [
+      "las mismas",
+      "las mismas"
+     ],
+     [
+      "que *tú.",
+      "que tú."
+     ]
+    ],
+    [
+     [
+      "La diferencia",
+      "La diferencia"
+     ],
+     [
+      "es el *tamaño:",
+      "es el tamaño:"
+     ]
+    ],
+    [
+     [
+      "cada vértebra",
+      "cada vértebra"
+     ],
+     [
+      "mide unos",
+      "mide unos"
+     ],
+     [
+      "*25 *cm.",
+      "veinticinco centímetros."
+     ]
+    ],
+    [
+     [
+      "*Imagínate",
+      "Imagínate"
+     ],
+     [
+      "cada hueso",
+      "cada hueso"
+     ],
+     [
+      "de tu cuello",
+      "de tu cuello"
+     ],
+     [
+      "del largo de",
+      "del largo de"
+     ],
+     [
+      "una *regla.",
+      "una regla."
+     ]
+    ],
+    [
+     [
+      "Así llega",
+      "Así llega"
+     ],
+     [
+      "a hojas",
+      "a hojas"
+     ],
+     [
+      "que otros animales",
+      "que otros animales"
+     ],
+     [
+      "no *alcanzan.",
+      "no alcanzan."
+     ]
+    ],
+    [
+     [
+      "Pero para *beber",
+      "Pero para beber"
+     ],
+     [
+      "tiene que *abrir",
+      "tiene que abrir"
+     ],
+     [
+      "las patas",
+      "las patas"
+     ],
+     [
+      "y agacharse *mucho.",
+      "y agacharse mucho."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que lo *mejor",
+      "que lo mejor"
+     ],
+     [
+      "todavía no *llega.",
+      "todavía no llega."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ],
+     [
+      "su *lengua",
+      "su lengua"
+     ],
+     [
+      "mide hasta",
+      "mide hasta"
+     ],
+     [
+      "!50 *cm.",
+      "cincuenta centímetros."
+     ]
+    ],
+    [
+     [
+      "Más larga",
+      "Más larga"
+     ],
+     [
+      "que tu *antebrazo.",
+      "que tu antebrazo."
+     ]
+    ],
+    [
+     [
+      "Y es *azul *oscuro,",
+      "Y es azul oscuro,"
+     ],
+     [
+      "casi *negra.",
+      "casi negra."
+     ]
+    ],
+    [
+     [
+      "Los científicos *creen",
+      "Los científicos creen"
+     ],
+     [
+      "que es un",
+      "que es un"
+     ],
+     [
+      "*protector *solar,",
+      "protector solar,"
+     ],
+     [
+      "porque pasa *horas",
+      "porque pasa horas"
+     ],
+     [
+      "fuera de la boca.",
+      "fuera de la boca."
+     ]
+    ],
+    [
+     [
+      "La usa",
+      "La usa"
+     ],
+     [
+      "como una *mano:",
+      "como una mano:"
+     ],
+     [
+      "se *enrolla",
+      "se enrolla"
+     ],
+     [
+      "en las ramas,",
+      "en las ramas,"
+     ],
+     [
+      "esquiva las *espinas",
+      "esquiva las espinas"
+     ],
+     [
+      "y arranca",
+      "y arranca"
+     ],
+     [
+      "solo las *hojas.",
+      "solo las hojas."
+     ]
+    ],
+    [
+     [
+      "Y para que",
+      "Y para que"
+     ],
+     [
+      "las espinas",
+      "las espinas"
+     ],
+     [
+      "no la *lastimen,",
+      "no la lastimen,"
+     ],
+     [
+      "tiene una capa",
+      "tiene una capa"
+     ],
+     [
+      "*gruesa y *resistente.",
+      "gruesa y resistente."
+     ]
+    ],
+    [
+     [
+      "Puede estar",
+      "Puede estar"
+     ],
+     [
+      "trabajando hasta",
+      "trabajando hasta"
+     ],
+     [
+      "*16 *horas",
+      "dieciséis horas"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Pero su vida",
+      "Pero su vida"
+     ],
+     [
+      "empieza de la forma",
+      "empieza de la forma"
+     ],
+     [
+      "más *brusca…",
+      "más brusca..."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ],
+     [
+      "la jirafa",
+      "la jirafa"
+     ],
+     [
+      "nace con",
+      "nace con"
+     ],
+     [
+      "una *caída.",
+      "una caída."
+     ]
+    ],
+    [
+     [
+      "Antes pasa",
+      "Antes pasa"
+     ],
+     [
+      "unos *15 *meses",
+      "unos quince meses"
+     ],
+     [
+      "en la panza",
+      "en la panza"
+     ],
+     [
+      "de su madre.",
+      "de su madre."
+     ]
+    ],
+    [
+     [
+      "La madre",
+      "La madre"
+     ],
+     [
+      "da a luz",
+      "da a luz"
+     ],
+     [
+      "de *pie,",
+      "de pie,"
+     ],
+     [
+      "así que la cría",
+      "así que la cría"
+     ],
+     [
+      "cae unos",
+      "cae unos"
+     ],
+     [
+      "*2 *metros",
+      "dos metros"
+     ],
+     [
+      "hasta el suelo.",
+      "hasta el suelo."
+     ]
+    ],
+    [
+     [
+      "¡Desde la altura",
+      "¡Desde la altura"
+     ],
+     [
+      "de una *puerta!",
+      "de una puerta!"
+     ]
+    ],
+    [
+     [
+      "Y aun así,",
+      "Y aun así,"
+     ],
+     [
+      "ese bebé",
+      "ese bebé"
+     ],
+     [
+      "ya mide",
+      "ya mide"
+     ],
+     [
+      "*1,80 *metros.",
+      "un metro ochenta."
+     ]
+    ],
+    [
+     [
+      "Tan alto como",
+      "Tan alto como"
+     ],
+     [
+      "un hombre *adulto.",
+      "un hombre adulto."
+     ]
+    ],
+    [
+     [
+      "En menos de",
+      "En menos de"
+     ],
+     [
+      "una *hora",
+      "una hora"
+     ],
+     [
+      "ya está de *pie,",
+      "ya está de pie,"
+     ],
+     [
+      "y muchas veces",
+      "y muchas veces"
+     ],
+     [
+      "*corriendo.",
+      "corriendo."
+     ]
+    ],
+    [
+     [
+      "En la sabana",
+      "En la sabana"
+     ],
+     [
+      "no hay tiempo",
+      "no hay tiempo"
+     ],
+     [
+      "que perder:",
+      "que perder:"
+     ]
+    ],
+    [
+     [
+      "hay *leones",
+      "hay leones"
+     ],
+     [
+      "cerca.",
+      "cerca."
+     ]
+    ],
+    [
+     [
+      "Y el último dato",
+      "Y el último dato"
+     ],
+     [
+      "es el más *loco",
+      "es el más loco"
+     ],
+     [
+      "de todos.",
+      "de todos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ],
+     [
+      "su *corazón.",
+      "su corazón."
+     ]
+    ],
+    [
+     [
+      "Pesa unos",
+      "Pesa unos"
+     ],
+     [
+      "*11 *kilos",
+      "once kilos"
+     ],
+     [
+      "y mide",
+      "y mide"
+     ],
+     [
+      "*60 *cm.",
+      "sesenta centímetros."
+     ]
+    ],
+    [
+     [
+      "Y bombea",
+      "Y bombea"
+     ],
+     [
+      "unos *60 *litros",
+      "unos sesenta litros"
+     ],
+     [
+      "de sangre",
+      "de sangre"
+     ],
+     [
+      "por *minuto.",
+      "por minuto."
+     ]
+    ],
+    [
+     [
+      "Tiene que bombear",
+      "Tiene que bombear"
+     ],
+     [
+      "sangre *2 *metros",
+      "sangre dos metros"
+     ],
+     [
+      "hacia *arriba,",
+      "hacia arriba,"
+     ],
+     [
+      "hasta el *cerebro.",
+      "hasta el cerebro."
+     ]
+    ],
+    [
+     [
+      "Por eso",
+      "Por eso"
+     ],
+     [
+      "su presión es",
+      "su presión es"
+     ],
+     [
+      "casi el !doble",
+      "casi el doble"
+     ],
+     [
+      "que la *tuya.",
+      "que la tuya."
+     ]
+    ],
+    [
+     [
+      "Pero ahora *imagínate",
+      "Pero ahora imagínate"
+     ],
+     [
+      "que baja la cabeza",
+      "que baja la cabeza"
+     ],
+     [
+      "para *beber.",
+      "para beber."
+     ]
+    ],
+    [
+     [
+      "Toda esa sangre",
+      "Toda esa sangre"
+     ],
+     [
+      "caería de *golpe",
+      "caería de golpe"
+     ],
+     [
+      "al *cerebro.",
+      "al cerebro."
+     ]
+    ],
+    [
+     [
+      "Para evitarlo,",
+      "Para evitarlo,"
+     ],
+     [
+      "tiene *válvulas",
+      "tiene válvulas"
+     ],
+     [
+      "en el cuello",
+      "en el cuello"
+     ],
+     [
+      "y una *red de vasos",
+      "y una red de vasos"
+     ],
+     [
+      "que frena",
+      "que frena"
+     ],
+     [
+      "la *presión.",
+      "la presión."
+     ]
+    ],
+    [
+     [
+      "Y cuando *sube",
+      "Y cuando sube"
+     ],
+     [
+      "la cabeza,",
+      "la cabeza,"
+     ],
+     [
+      "la presión *baja",
+      "la presión baja"
+     ],
+     [
+      "de golpe…",
+      "de golpe..."
+     ],
+     [
+      "y aun así",
+      "y aun así"
+     ],
+     [
+      "no se *marea.",
+      "no se marea."
+     ]
+    ],
+    [
+     [
+      "Y en las patas,",
+      "Y en las patas,"
+     ],
+     [
+      "su piel es",
+      "su piel es"
+     ],
+     [
+      "tan *apretada",
+      "tan apretada"
+     ],
+     [
+      "que funciona como",
+      "que funciona como"
+     ],
+     [
+      "*medias de",
+      "medias de"
+     ],
+     [
+      "*compresión.",
+      "compresión."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál dato",
+      "¿Cuál dato"
+     ],
+     [
+      "te sorprendió",
+      "te sorprendió"
+     ],
+     [
+      "!más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo en",
+      "Te leo en"
+     ],
+     [
+      "los *comentarios.",
+      "los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

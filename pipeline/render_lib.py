@@ -2572,3 +2572,302 @@ def brain_big(ctx, x, y, s, a=1.0, col=(240, 170, 180)):
     for (x0, y0, x1, y1) in ((-70, -20, -20, -40), (-50, 20, 10, 0), (10, -50, 40, -10), (30, 20, 80, 10), (-80, 40, -30, 50), (50, -40, 90, -20)):
         ctx.move_to(x0, y0); ctx.curve_to((x0 + x1) / 2, y0 - 20, (x0 + x1) / 2, y1 + 20, x1, y1); ctx.stroke()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep12: giraffe (full drawing: walk, drink pose, tongue, x-ray), savanna, icons
+GIR = dict(top=(204, 144, 70), body=(234, 186, 108), belly=(248, 230, 190), leg=(240, 206, 146), spot=(156, 88, 44),
+           face=(242, 210, 156), muzzle=(150, 104, 62), mane=(128, 78, 42), hoof=(66, 48, 38), tongue=(58, 50, 98),
+           oss=(84, 58, 40), ear_in=(214, 160, 120))
+_gr = random.Random(77)
+GIR_BODY_SPOTS = [(_gr.uniform(-190, 180), _gr.uniform(-515, -350), _gr.uniform(15, 21), _gr.uniform(-0.6, 0.6)) for _ in range(40)]
+
+def _gir_patch(ctx, x, y, r, rot):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    for i in range(6):
+        aa = i / 6 * 2 * math.pi; rr = r * (0.82 + 0.22 * ((i * 37) % 5) / 4)
+        px, py = rr * math.cos(aa) * 1.15, rr * math.sin(aa) * 0.92
+        ctx.line_to(px, py) if i else ctx.move_to(px, py)
+    ctx.close_path(); ctx.restore()
+
+def _gir_leg(ctx, hx, hy, th1, th2, L1, L2, w, pal, a):
+    x1, y1 = hx + L1 * math.sin(th1), hy + L1 * math.cos(th1)
+    x2, y2 = x1 + L2 * math.sin(th2), y1 + L2 * math.cos(th2)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(*rgb(pal["leg"], a)); ctx.set_line_width(w)
+    ctx.move_to(hx, hy - 30); ctx.line_to(x1, y1); ctx.stroke()
+    ctx.set_line_width(w * 0.62); ctx.move_to(x1, y1); ctx.line_to(x2, y2); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(pal["leg"], 0.86), a)); ctx.arc(x1, y1, w * 0.42, 0, 2 * math.pi); ctx.fill()  # knee
+    ctx.set_source_rgba(*rgb(pal["hoof"], a)); rrect(ctx, x2 - w * 0.42, y2 - 10, w * 0.95, 16, 6); ctx.fill()
+    return x2, y2
+
+def giraffe_points(s=1.0, drink=0.0, neck=1.0, calf=False):
+    """Local (unscaled, facing right, hooves at 0) positions: neck base, head, heart, chest. Multiply by s and add (x, y)."""
+    nb = (150, -500 + 45 * drink)
+    ln = (300 if calf else 360) * neck * (1 + 0.12 * drink)
+    ang = lerp(-1.15, 1.15, drink)
+    hd = (nb[0] + ln * math.cos(ang), nb[1] + ln * math.sin(ang))
+    return dict(nb=nb, head=hd, ang=ang, heart=(115, -420), len=ln)
+
+def giraffe(ctx, x, y, s, T, p=0.0, walk=0.0, a=1.0, flip=False, pal=GIR, drink=0.0, splay=None, neck=1.0, tongue=0.0, curl=0.0,
+            xray=0.0, beat=0.0, calf=False, vert_glow=-1, chew=0.0, eyes=1.0):
+    """Giraffe, side view facing right, hooves at (x, y). ~880*s tall standing (head top), ~600*s wide.
+    p = walk phase (advance with T), walk 0..1 (1 = trot). drink 0..1 swings the neck down to the ground (front legs splay apart).
+    tongue 0..1 sticks the long dark tongue out; curl 0..1 curls its tip up (grabbing a branch).
+    xray 0..1 draws the 7 neck vertebrae, the heart and the artery to the brain; beat = heart pulse 0..1; vert_glow = index of a highlighted vertebra.
+    calf=True: bigger head, shorter neck (draw it at a smaller s). Use giraffe_points() to find the head / heart in screen space."""
+    if a <= 0: return
+    if splay is None: splay = drink
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    bob = -8 * walk * abs(math.sin(2 * math.pi * p)) - 2 * math.sin(T * 1.6)
+    ctx.translate(0, bob)
+    P = giraffe_points(1.0, drink, neck, calf)
+    L1, L2, lw = (172, 186, 34) if not calf else (178, 190, 30)
+    shY, hipY = -372 + 40 * drink, -360
+    def g(off, front):
+        ph = 2 * math.pi * (p + off); A = 0.36 * walk
+        th1 = A * math.sin(ph) + (0.02 if front else 0.06)
+        th2 = th1 - (0.6 * max(0.0, math.cos(ph)) * walk if front else -0.04 + 0.4 * max(0.0, math.cos(ph)) * walk)
+        return th1, th2
+    dp = dict(pal); dp["leg"] = mul(pal["leg"], 0.74); dp["hoof"] = mul(pal["hoof"], 0.8)
+    # far legs
+    t1, t2 = g(0.5, True); sp = -0.2 * splay
+    k = (L1 + L2) / ((L1 + L2) * math.cos(sp) + 1e-6) if splay > 0 else 1.0
+    _gir_leg(ctx, 100, shY, t1 + sp, t2 + sp, L1 * k * (1 - 0.11 * drink), L2 * k * (1 - 0.11 * drink), lw, dp, a)
+    t1, t2 = g(0.0, False); _gir_leg(ctx, -132, hipY, t1, t2, L1, L2, lw, dp, a)
+    # tail
+    sw = 10 * math.sin(T * 2.1)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*rgb(pal["top"], a)); ctx.set_line_width(9)
+    ctx.move_to(-188, -455); ctx.curve_to(-212, -420, -214 + sw, -360, -206 + sw, -300); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["mane"], a)); ctx.set_line_width(18); ctx.move_to(-206 + sw, -316); ctx.line_to(-205 + sw, -282); ctx.stroke()
+    # neck (drawn before the body so its base hides inside the chest)
+    nb, hd, ang = P["nb"], P["head"], P["ang"]
+    dx, dy = math.cos(ang), math.sin(ang); nx, ny = -dy, dx
+    b0 = (nb[0] - 30, nb[1] + 30)
+    wb, wh = (46, 20) if not calf else (40, 22)
+    def neck_path():
+        ctx.move_to(b0[0] + nx * wb, b0[1] + ny * wb)
+        ctx.curve_to(lerp(b0[0], hd[0], 0.5) + nx * (wb + wh) * 0.42, lerp(b0[1], hd[1], 0.5) + ny * (wb + wh) * 0.42,
+                     hd[0] + nx * wh * 1.4, hd[1] + ny * wh * 1.4, hd[0] + nx * wh, hd[1] + ny * wh)
+        ctx.line_to(hd[0] - nx * wh, hd[1] - ny * wh)
+        ctx.curve_to(hd[0] - nx * wh * 1.2, hd[1] - ny * wh * 1.2, lerp(b0[0], hd[0], 0.5) - nx * (wb + wh) * 0.5, lerp(b0[1], hd[1], 0.5) - ny * (wb + wh) * 0.5,
+                     b0[0] - nx * wb, b0[1] - ny * wb)
+        ctx.close_path()
+    neck_path()
+    gn = cairo.LinearGradient(b0[0] - nx * wb, b0[1] - ny * wb, b0[0] + nx * wb, b0[1] + ny * wb)
+    gn.add_color_stop_rgba(0, *rgb(pal["top"], a)); gn.add_color_stop_rgba(1, *rgb(pal["belly"], a))
+    ctx.set_source(gn); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.new_path(); ctx.set_source_rgba(*rgb(pal["spot"], a))
+    nseg = 9
+    for i in range(nseg + 1):
+        f = i / nseg; cx_, cy_ = lerp(b0[0], hd[0], f), lerp(b0[1], hd[1], f)
+        ww = lerp(wb, wh, f)
+        for side in (-0.45, 0.45):
+            o = side * ww + (8 if i % 2 else -8)
+            _gir_patch(ctx, cx_ + nx * o, cy_ + ny * o, lerp(17, 9, f), ang + i); ctx.fill()
+    ctx.restore()
+    # mane along the back of the neck
+    ctx.set_source_rgba(*rgb(pal["mane"], a)); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    m0 = (b0[0] - nx * (wb + 2), b0[1] - ny * (wb + 2)); m1 = (hd[0] - nx * (wh + 3), hd[1] - ny * (wh + 3))
+    ctx.move_to(lerp(m0[0], m1[0], 0.12), lerp(m0[1], m1[1], 0.12))
+    ctx.curve_to(lerp(b0[0], hd[0], 0.5) - nx * (wb + wh) * 0.52, lerp(b0[1], hd[1], 0.5) - ny * (wb + wh) * 0.52, m1[0] - nx * 4, m1[1] - ny * 4, m1[0], m1[1])
+    ctx.stroke()
+    # body (shoulders higher than rump)
+    ctx.save(); ctx.translate(0, 0)
+    def body():
+        ctx.move_to(-190, -432)
+        ctx.curve_to(-176, -480, -80, -500, 20, -512 + 20 * drink)
+        ctx.curve_to(100, -528 + 40 * drink, 176, -530 + 40 * drink, 190, -474 + 36 * drink)
+        ctx.curve_to(204, -420 + 30 * drink, 172, -362 + 30 * drink, 120, -356 + 24 * drink)
+        ctx.curve_to(40, -348, -60, -350, -134, -356)
+        ctx.curve_to(-186, -364, -202, -398, -190, -432); ctx.close_path()
+    body()
+    gr = cairo.LinearGradient(0, -530, 0, -350)
+    gr.add_color_stop_rgba(0, *rgb(pal["top"], a)); gr.add_color_stop_rgba(0.5, *rgb(pal["body"], a)); gr.add_color_stop_rgba(1, *rgb(pal["belly"], a))
+    ctx.set_source(gr); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.new_path(); ctx.set_source_rgba(*rgb(pal["spot"], a))
+    for sx, sy, r, rot in GIR_BODY_SPOTS:
+        _gir_patch(ctx, sx, sy + (sx > 40) * 26 * drink, r, rot); ctx.fill()
+    hl = cairo.LinearGradient(0, -530, 0, -470); hl.add_color_stop_rgba(0, 1, 1, 1, 0.16 * a); hl.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(hl); ctx.paint()
+    ctx.restore(); ctx.restore()
+    # head
+    hrot = ang + lerp(1.2, 0.3, drink) + (0.12 if calf else 0.0)
+    ctx.save(); ctx.translate(*hd); ctx.rotate(hrot)
+    hs = 1.3 if calf else 1.0; ctx.scale(hs, hs); ctx.translate(-10, 0)
+    tw_ = 0.18 * math.sin(T * 1.3) * (1 if math.sin(T * 0.7) > 0.5 else 0.2)
+    for kk, (ex, sc_) in enumerate(((-20, 0.75), (-8, 0.9))):
+        ctx.save(); ctx.translate(ex, -20); ctx.rotate(-2.5 + tw_ + 0.2 * kk)
+        ctx.set_source_rgba(*rgb(pal["body"] if kk else pal["top"], a)); ctx.save(); ctx.scale(1.0, 0.4); ctx.arc(26 * sc_, 0, 28 * sc_, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        if kk: ctx.set_source_rgba(*rgb(pal["ear_in"], a)); ctx.save(); ctx.scale(1.0, 0.22); ctx.arc(28, 0, 18, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.restore()
+    if not calf or True:
+        for ox, lean, hgt in ((-2, -0.32, 44), (12, -0.18, 46)):
+            hh = hgt * (0.55 if calf else 1.0)
+            ctx.save(); ctx.translate(ox, -26); ctx.rotate(lean)
+            ctx.set_source_rgba(*rgb(pal["top"], a)); rrect(ctx, -6, -hh, 12, hh + 6, 6); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["oss"], a)); ctx.arc(0, -hh, 8.5, 0, 2 * math.pi); ctx.fill()
+            ctx.restore()
+    hg = cairo.LinearGradient(0, -34, 0, 44)
+    hg.add_color_stop_rgba(0, *rgb(pal["body"], a)); hg.add_color_stop_rgba(1, *rgb(pal["face"], a))
+    ctx.set_source(hg)
+    jaw = 4 * chew * math.sin(T * 12)
+    ctx.move_to(-30, -8); ctx.curve_to(-30, -42, 22, -42, 44, -24)
+    ctx.curve_to(72, -8, 98, 8, 104, 24); ctx.curve_to(106, 42 + jaw, 84, 48 + jaw, 64, 44 + jaw)
+    ctx.curve_to(30, 42, -20, 40, -30, 18); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["spot"], 0.7 * a)); _gir_patch(ctx, 6, -18, 9, 0.3); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["muzzle"], a))
+    ctx.move_to(80, 0); ctx.curve_to(96, 8, 108, 22, 105, 34); ctx.curve_to(100, 44 + jaw, 86, 47 + jaw, 74, 45 + jaw); ctx.curve_to(72, 28, 74, 12, 80, 0); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.6 * a); ctx.arc(96, 18, 3.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.07, 0.05, 0.05, a); ctx.save(); ctx.translate(16, -10); ctx.scale(1.2, max(0.1, eyes)); ctx.arc(0, 0, 8, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    if eyes > 0.5: ctx.set_source_rgba(1, 1, 1, 0.85 * a); ctx.arc(19, -12, 2.6, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["mane"], a)); ctx.set_line_width(2.5)
+    ctx.move_to(8, -20); ctx.curve_to(14, -24, 22, -23, 26, -19); ctx.stroke()  # lash
+    if tongue > 0:
+        mx, my = 96, 40 + jaw
+        L = 190 * tongue
+        tx, ty = mx + L * 0.85, my + L * 0.45
+        c1x, c1y = mx + L * 0.4, my + L * 0.38
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        def tpath():
+            ctx.move_to(mx, my); ctx.curve_to(c1x, c1y, tx - 20, ty, tx, ty)
+            if curl > 0: ctx.curve_to(tx + 40 * curl, ty - 10 * curl, tx + 36 * curl, ty - 60 * curl, tx + 6 * curl, ty - 56 * curl)
+        tpath(); ctx.set_source_rgba(*rgb(pal["tongue"], a)); ctx.set_line_width(17); ctx.stroke()
+        ctx.move_to(mx, my); ctx.curve_to(mx + 10, my + 6, mx + 24, my + 12, mx + 34, my + 16)
+        ctx.set_source_rgba(*rgb((214, 120, 140), a)); ctx.set_line_width(15); ctx.stroke()  # pink base
+        tpath(); ctx.set_source_rgba(*rgb(mix(pal["tongue"], (190, 170, 230), 0.4), 0.55 * a)); ctx.set_line_width(4); ctx.stroke()
+    ctx.restore()
+    # near legs
+    t1, t2 = g(0.0, True); sp = 0.42 * splay
+    _gir_leg(ctx, 128, shY, t1 + sp, t2 + sp, L1 * k * (1 - 0.11 * drink), L2 * k * (1 - 0.11 * drink), lw, pal, a)
+    t1, t2 = g(0.5, False); _gir_leg(ctx, -112, hipY, t1, t2, L1, L2, lw, pal, a)
+    # x-ray overlay
+    if xray > 0:
+        xa = xray * a
+        ctx.save()
+        neck_path(); ctx.set_source_rgba(0.05, 0.08, 0.16, 0.55 * xa); ctx.fill()
+        body(); ctx.set_source_rgba(0.05, 0.08, 0.16, 0.45 * xa); ctx.fill()
+        # artery heart -> brain
+        hx_, hy_ = P["heart"]
+        ctx.set_source_rgba(1, 0.32, 0.3, 0.85 * xa); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(hx_, hy_ - 10); ctx.curve_to(hx_ + 20, hy_ - 60, b0[0] + nx * 22, b0[1] + ny * 22, nb[0] + nx * 20, nb[1] + ny * 20)
+        ctx.line_to(hd[0] + nx * 10, hd[1] + ny * 10); ctx.stroke()
+        # vertebrae
+        for i in range(7):
+            f0, f1 = 0.04 + i / 7 * 0.94, 0.04 + (i + 0.82) / 7 * 0.94
+            p0 = (lerp(b0[0], hd[0], f0) - nx * 12, lerp(b0[1], hd[1], f0) - ny * 12); p1 = (lerp(b0[0], hd[0], f1) - nx * 12, lerp(b0[1], hd[1], f1) - ny * 12)
+            col = (255, 230, 150) if i == vert_glow else (236, 232, 220)
+            if i == vert_glow: glow(ctx, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 90, (255, 210, 110), 0.6 * xa)
+            ctx.set_source_rgba(*rgb(col, 0.95 * xa)); ctx.set_line_width(lerp(24, 14, i / 6)); ctx.move_to(*p0); ctx.line_to(*p1); ctx.stroke()
+            ctx.arc(p1[0], p1[1], lerp(13, 8, i / 6), 0, 2 * math.pi); ctx.fill()
+        # brain
+        ctx.save(); ctx.translate(*hd); ctx.rotate(hrot)
+        ctx.set_source_rgba(1, 0.7, 0.75, 0.9 * xa); _ellipse(ctx, 0, -8, 22, 15); ctx.fill(); ctx.restore()
+        pul = 1 + 0.14 * beat
+        glow(ctx, hx_, hy_, 120, (255, 70, 70), 0.6 * xa * (0.6 + 0.4 * beat))
+        heart(ctx, hx_, hy_ + 8, 0.95 * pul, (230, 50, 60), xa)
+        ctx.restore()
+    ctx.restore()
+
+def savanna(ctx, T, a=1.0, y=1250, seed=3, trees=True, col=(150, 120, 60)):
+    """Savanna backdrop: far hills, acacia silhouettes, grass line. Draw after the BG, before the animals."""
+    if a <= 0: return
+    r = random.Random(seed)
+    ctx.set_source_rgba(*rgb(mul(col, 0.45), 0.55 * a))
+    ctx.move_to(0, y - 120)
+    for i in range(9): ctx.line_to(i * W / 8, y - 120 - r.uniform(10, 70))
+    ctx.line_to(W, y); ctx.line_to(0, y); ctx.close_path(); ctx.fill()
+    if trees:
+        for i in range(3):
+            acacia(ctx, r.uniform(60, W - 60), y - r.uniform(70, 110), r.uniform(0.6, 1.0), 0.75 * a, mul(col, 0.3))
+    g = cairo.LinearGradient(0, y, 0, H)
+    g.add_color_stop_rgba(0, *rgb(mul(col, 0.75), a)); g.add_color_stop_rgba(0.4, *rgb(mul(col, 0.4), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.2), a))
+    ctx.set_source(g); ctx.rectangle(0, y, W, H - y); ctx.fill()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(4)
+    for i in range(70):
+        gx = r.uniform(-10, W + 10); hh = r.uniform(14, 34); sw = 6 * math.sin(T * 1.5 + i)
+        ctx.set_source_rgba(*rgb(mix(col, (220, 190, 110), r.random()), 0.8 * a))
+        ctx.move_to(gx, y + 6); ctx.curve_to(gx, y - hh * 0.5, gx + sw, y - hh, gx + sw * 1.4, y - hh); ctx.stroke()
+
+def door_icon(ctx, x, y, h, a=1.0, col=(150, 100, 64)):
+    """Door, bottom-center at (x, y), height h px."""
+    if a <= 0: return
+    w = h * 0.45
+    ctx.set_source_rgba(*rgb(mul(col, 0.6), a)); rrect(ctx, x - w / 2 - 12, y - h - 12, w + 24, h + 12, 6); ctx.fill()
+    g = cairo.LinearGradient(x - w / 2, 0, x + w / 2, 0); g.add_color_stop_rgba(0, *rgb(col, a)); g.add_color_stop_rgba(1, *rgb(mul(col, 1.2), a))
+    ctx.set_source(g); rrect(ctx, x - w / 2, y - h, w, h, 4); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.18 * a)
+    for (yy, hh) in ((0.08, 0.36), (0.52, 0.4)): rrect(ctx, x - w / 2 + w * 0.14, y - h + h * yy, w * 0.72, h * hh, 4); ctx.fill()
+    ctx.set_source_rgba(1, 0.85, 0.4, a); ctx.arc(x + w * 0.36, y - h * 0.48, max(4, h * 0.022), 0, 2 * math.pi); ctx.fill()
+
+def plate_icon(ctx, x, y, r, a=1.0):
+    if a <= 0: return
+    ctx.set_source_rgba(0.95, 0.95, 0.97, a); _ellipse(ctx, x, y, r, r * 0.32); ctx.fill()
+    ctx.set_source_rgba(0.82, 0.84, 0.88, a); _ellipse(ctx, x, y, r * 0.68, r * 0.2); ctx.fill()
+
+def forearm_icon(ctx, x, y, length, a=1.0, col=(232, 186, 150)):
+    """Human forearm + hand lying horizontally, elbow at (x, y), length px to the wrist."""
+    if a <= 0: return
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(x, y); ctx.line_to(x + length, y); ctx.set_line_width(length * 0.2); ctx.stroke()
+    ctx.save(); ctx.translate(x + length + length * 0.12, y); _ellipse(ctx, 0, 0, length * 0.15, length * 0.11); ctx.fill()
+    ctx.set_line_width(length * 0.045)
+    for i in range(4):
+        yy = (i - 1.5) * length * 0.05; ctx.move_to(length * 0.08, yy); ctx.line_to(length * 0.24, yy); ctx.stroke()
+    ctx.restore()
+
+def sock_icon(ctx, x, y, s, a=1.0, col=(120, 170, 230), T=0.0):
+    """Compression stocking (knee-high), heel at (x, y)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-40, -320); ctx.line_to(40, -320); ctx.line_to(38, -60); ctx.curve_to(40, -30, 90, -30, 130, -20)
+    ctx.curve_to(160, -12, 160, 20, 130, 22); ctx.line_to(-20, 22); ctx.curve_to(-46, 22, -44, -10, -40, -40); ctx.close_path()
+    ctx.set_source_rgba(*rgb(col, a)); ctx.fill_preserve()
+    ctx.save(); ctx.clip(); ctx.new_path()
+    ctx.set_source_rgba(1, 1, 1, 0.25 * a)
+    for i in range(9): ctx.rectangle(-60, -310 + i * 34, 240, 10); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(*rgb(mul(col, 0.7), a)); ctx.rectangle(-40, -320, 80, 26); ctx.fill()
+    ctx.restore()
+
+def lion_eyes(ctx, x, y, T, a, col=(255, 210, 90)):
+    """A predator's glowing eyes in the dark grass."""
+    if a <= 0: return
+    blink = 1.0 if (T * 0.9) % 3.0 > 0.15 else 0.15
+    for dx in (-30, 30):
+        glow(ctx, x + dx, y, 44, col, 0.5 * a)
+        ctx.save(); ctx.translate(x + dx, y); ctx.scale(1.0, 0.6 * blink); ctx.arc(0, 0, 15, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, a); ctx.save(); ctx.translate(x + dx, y); ctx.scale(0.28, 0.55 * blink); ctx.arc(0, 0, 15, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+
+def heart_organ(ctx, x, y, s, T, a=1.0, beat=0.0, col=(214, 58, 66)):
+    """Anatomical-style heart with aorta, centred at (x, y), ~300*s tall. beat 0..1 = pulse."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); k = s * (1 + 0.06 * beat); ctx.scale(k, k)
+    glow(ctx, 0, 0, 220, (255, 80, 80), (0.35 + 0.3 * beat) * a)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(*rgb(mul(col, 0.8), a)); ctx.set_line_width(40)
+    ctx.move_to(-10, -70); ctx.curve_to(-10, -150, 70, -160, 80, -100); ctx.stroke()      # aorta arch
+    ctx.set_source_rgba(*rgb((90, 110, 190), a)); ctx.set_line_width(32)
+    ctx.move_to(-50, -60); ctx.line_to(-60, -150); ctx.stroke()                            # vein
+    ctx.move_to(0, 130); ctx.curve_to(-110, 60, -120, -40, -70, -80); ctx.curve_to(-30, -110, 30, -110, 60, -70)
+    ctx.curve_to(110, -20, 90, 70, 0, 130); ctx.close_path()
+    g = cairo.LinearGradient(-100, -100, 100, 120); g.add_color_stop_rgba(0, *rgb(mul(col, 1.25), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.75), a))
+    ctx.set_source(g); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.6), a)); ctx.set_line_width(5)
+    ctx.move_to(10, -80); ctx.curve_to(-10, -10, 20, 50, 0, 120); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.3 * a); _ellipse(ctx, -50, -40, 18, 30, -0.4); ctx.fill()
+    ctx.restore()
+
+def ruler(ctx, x, y, cm, px_cm, a, col=(246, 214, 120), step=10):
+    """Horizontal ruler from (x, y), cm long, px_cm pixels per centimetre."""
+    if a <= 0: return
+    w = cm * px_cm
+    ctx.set_source_rgba(*rgb(col, a)); rrect(ctx, x, y, w, 70, 8); ctx.fill()
+    ctx.set_source_rgba(0.2, 0.15, 0.05, a); ctx.set_line_width(2.5)
+    for i in range(int(cm) + 1):
+        L = 32 if i % 10 == 0 else (22 if i % 5 == 0 else 12)
+        if px_cm < 4 and i % 5: continue
+        ctx.move_to(x + i * px_cm, y); ctx.line_to(x + i * px_cm, y + L); ctx.stroke()
+    font(ctx, 24, True)
+    for i in range(step, int(cm) + 1, step):
+        s_ = str(i); xx = x + i * px_cm - tw(ctx, s_) / 2
+        ctx.move_to(min(xx, x + w - tw(ctx, s_) - 8), y + 60); ctx.show_text(s_)
