@@ -3453,3 +3453,338 @@ def sound_waves(ctx, x, y, s, T, col=(255, 230, 120), a=1.0, n=3):
         ph = ((T * 1.2 + k / n) % 1.0)
         ctx.set_source_rgba(*rgb(col, a * (1 - ph))); ctx.set_line_width(7 * s)
         ctx.arc(x, y, (40 + 160 * ph) * s, -0.6, 0.6); ctx.stroke()
+
+# ---------------------------------------------------------------- ep16 animals: barn owl, mouse, wax moth, platypus, elephant, star-nosed mole (+ bucket, seeds)
+from math import sin, cos, pi
+OWL = dict(back=(214, 164, 92), back_d=(150, 104, 56), face=(250, 244, 236), rim=(196, 136, 74), chest=(252, 240, 222),
+           speck=(110, 96, 90), eye=(22, 16, 14), beak=(230, 206, 190))
+
+def barn_owl(ctx, x, y, s, T, a=1.0, fly=0.0, tilt=0.0, blink=True, ears=0.0, pal=OWL):
+    """Barn owl, front view. Origin = body centre, about 480*s tall. fly 0..1 spreads and flaps the wings.
+    tilt = head tilt (radians). ears 0..1 shows the two ear openings (one higher than the other) as glowing marks."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3)); ctx.push_group()
+    br = 1 + 0.015 * sin(T * 2.2)
+    # wings
+    for sd in (-1, 1):
+        ctx.save(); ctx.scale(sd, 1)
+        if fly > 0:
+            ph = sin(T * 6) * fly
+            ctx.translate(70, -40); ctx.rotate(-0.5 * fly + 0.55 * ph)
+            ctx.move_to(0, 0); ctx.curve_to(120, -90, 300, -80, 380 * fly + 60, -10)
+            ctx.curve_to(300, 40, 260, 60, 220, 70); ctx.line_to(200, 50); ctx.line_to(170, 85); ctx.line_to(140, 62); ctx.line_to(105, 95)
+            ctx.curve_to(60, 80, 20, 60, 0, 40); ctx.close_path()
+        else:
+            ctx.move_to(60, -110); ctx.curve_to(150, -80, 160, 80, 110, 200); ctx.curve_to(90, 230, 60, 230, 50, 190); ctx.close_path()
+        g = cairo.LinearGradient(0, -120, 0, 200); g.add_color_stop_rgba(0, *rgb(pal["back"])); g.add_color_stop_rgba(1, *rgb(pal["back_d"]))
+        ctx.set_source(g); ctx.fill()
+        ctx.restore()
+    # body
+    ctx.save(); ctx.scale(br, br)
+    g = cairo.LinearGradient(0, -150, 0, 220); g.add_color_stop_rgba(0, *rgb(pal["back"])); g.add_color_stop_rgba(1, *rgb(pal["back_d"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 40, 130, 190); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["chest"])); _ellipse(ctx, 0, 70, 92, 150); ctx.fill()
+    r = random.Random(3)
+    for _ in range(26):
+        ctx.set_source_rgba(*rgb(pal["speck"], 0.8)); ctx.arc(r.uniform(-70, 70), r.uniform(-20, 190), r.uniform(2.5, 4.5), 0, 2 * pi); ctx.fill()
+    ctx.restore()
+    # feet
+    ctx.set_source_rgba(*rgb((120, 110, 100))); ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for fx in (-40, 40):
+        for k in (-1, 0, 1): ctx.move_to(fx, 220); ctx.line_to(fx + k * 18, 244); ctx.stroke()
+    # head
+    ctx.save(); ctx.translate(0, -160); ctx.rotate(tilt)
+    g = cairo.LinearGradient(0, -130, 0, 100); g.add_color_stop_rgba(0, *rgb(pal["back"])); g.add_color_stop_rgba(1, *rgb(pal["back_d"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 140, 125); ctx.fill()
+    def disc(sc):
+        ctx.move_to(0, -70 * sc); ctx.curve_to(40 * sc, -125 * sc, 128 * sc, -100 * sc, 122 * sc, -10 * sc)
+        ctx.curve_to(116 * sc, 70 * sc, 40 * sc, 110 * sc, 0, 118 * sc)
+        ctx.curve_to(-40 * sc, 110 * sc, -116 * sc, 70 * sc, -122 * sc, -10 * sc)
+        ctx.curve_to(-128 * sc, -100 * sc, -40 * sc, -125 * sc, 0, -70 * sc); ctx.close_path()
+    ctx.set_source_rgba(*rgb(pal["rim"])); disc(1.0); ctx.fill()
+    g = cairo.RadialGradient(0, 10, 10, 0, 10, 120); g.add_color_stop_rgba(0, *rgb(pal["face"])); g.add_color_stop_rgba(1, *rgb(mul(pal["face"], 0.9)))
+    ctx.set_source(g); disc(0.9); ctx.fill()
+    blink_k = 1.0
+    if blink:
+        ph = (T % 3.7)
+        if ph < 0.14: blink_k = 0.15
+    for ex in (-46, 46):
+        ctx.set_source_rgba(*rgb(pal["eye"])); _ellipse(ctx, ex, -2, 20, 22 * blink_k); ctx.fill()
+        if blink_k > 0.5:
+            ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(ex + 6, -9, 6, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["beak"])); ctx.move_to(-12, 26); ctx.line_to(12, 26); ctx.line_to(0, 62); ctx.close_path(); ctx.fill()
+    if ears > 0:
+        for ex, ey in ((-112, -40), (112, 20)):
+            glow(ctx, ex, ey, 70, (120, 220, 255), 0.8 * ears)
+            ctx.set_source_rgba(0.5, 0.9, 1, ears); ctx.arc(ex, ey, 13, 0, 2 * pi); ctx.fill()
+    ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def mouse(ctx, x, y, s, T, a=1.0, run=0.0, flip=False, col=(150, 140, 136)):
+    """Small mouse, side view facing right, feet at y. ~200*s long. run 0..1 = scurry."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    bob = -6 * abs(sin(T * 14)) * run
+    ctx.translate(0, bob)
+    ctx.set_source_rgba(*rgb(mul(col, 0.85))); ctx.set_line_width(6); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-70, -30); ctx.curve_to(-130, -20, -150, -70 + 10 * sin(T * 3), -200, -50); ctx.stroke()
+    for k, lx in enumerate((-40, 40)):
+        sw = 14 * sin(T * 14 + k * pi) * run
+        ctx.set_source_rgba(*rgb(mul(col, 0.7))); _ellipse(ctx, lx + sw, -6, 16, 8); ctx.fill()
+    g = cairo.LinearGradient(0, -80, 0, 0); g.add_color_stop_rgba(0, *rgb(mul(col, 1.15))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.85)))
+    ctx.set_source(g); _ellipse(ctx, 0, -36, 80, 40); ctx.fill()
+    ctx.move_to(50, -60); ctx.curve_to(90, -60, 110, -40, 118, -24); ctx.curve_to(100, -14, 70, -12, 50, -16); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 1.1))); ctx.arc(52, -70, 24, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(0.95, 0.7, 0.72, 1); ctx.arc(52, -70, 14, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.04, 0.04, 1); ctx.arc(86, -44, 6, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(88, -46, 2, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(0.95, 0.6, 0.65, 1); ctx.arc(118, -26, 6, 0, 2 * pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+MOTH = dict(wing=(168, 150, 128), wing_d=(118, 102, 84), edge=(86, 72, 58), body=(140, 120, 96), mark=(92, 78, 62))
+
+def wax_moth(ctx, x, y, s, T, a=1.0, fly=1.0, ang=0.0, pal=MOTH, ears=0.0):
+    """Greater wax moth, top view, head up. Origin = thorax. ~320*s wingspan when flying. fly 0 = wings folded (resting)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(max(s, 1e-3), max(s, 1e-3)); ctx.push_group()
+    fl = abs(sin(T * 16)) * fly
+    for sd in (-1, 1):
+        ctx.save(); ctx.scale(sd * (1 - 0.55 * fl) if fly > 0 else sd, 1)
+        spread = 0.25 + 0.9 * min(fly, 1)
+        ctx.rotate(-0.2 + spread * 0.6)
+        ctx.move_to(4, -10); ctx.curve_to(60, -40, 150, -30, 160, 10); ctx.curve_to(150, 60, 70, 90, 6, 40); ctx.close_path()
+        g = cairo.LinearGradient(0, -20, 160, 40); g.add_color_stop_rgba(0, *rgb(pal["wing"])); g.add_color_stop_rgba(1, *rgb(pal["wing_d"]))
+        ctx.set_source(g); ctx.fill_preserve(); ctx.set_source_rgba(*rgb(pal["edge"])); ctx.set_line_width(3); ctx.stroke()
+        ctx.set_source_rgba(*rgb(pal["mark"], 0.7))
+        for mx, my in ((60, 0), (95, 12), (125, 18), (80, 40)): _ellipse(ctx, mx, my, 9, 5); ctx.fill()
+        ctx.restore()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 0, 30, 16, 52); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["body"], 0.75)), ); ctx.set_line_width(2)
+    for k in range(5): ctx.move_to(-13, 20 + k * 12); ctx.line_to(13, 20 + k * 12); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(pal["body"], 1.1))); ctx.arc(0, -16, 16, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.08, 0.06, 1)
+    for ex in (-9, 9): ctx.arc(ex, -24, 5, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["edge"])); ctx.set_line_width(3)
+    for sd in (-1, 1):
+        ctx.move_to(sd * 6, -30); ctx.curve_to(sd * 20, -70, sd * 40, -90, sd * 56, -96 + 4 * sin(T * 3)); ctx.stroke()
+    if ears > 0:
+        for ex in (-14, 14):
+            glow(ctx, ex, 8, 40, (120, 220, 255), 0.9 * ears)
+            ctx.set_source_rgba(0.6, 0.95, 1, ears); ctx.arc(ex, 8, 6, 0, 2 * pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+PLATY = dict(body=(132, 92, 60), body_d=(86, 58, 38), belly=(170, 132, 96), bill=(64, 64, 70), bill_hi=(110, 112, 120), foot=(70, 64, 66))
+
+def platypus(ctx, x, y, s, T, a=1.0, swim=1.0, flip=False, eyes_closed=0.0, elec=0.0, pal=PLATY):
+    """Platypus side view facing right. Origin = body centre, ~460*s long (bill tip at +230*s).
+    swim paddles the front feet; eyes_closed 0..1; elec 0..1 lights the electroreceptor stripes on the bill."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 4 * swim
+    ctx.translate(0, 5 * sin(ph * 0.5))
+    # tail
+    ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.save(); ctx.translate(-150, 6); ctx.rotate(0.08 * sin(ph * 0.5))
+    _ellipse(ctx, -50, 0, 80, 30); ctx.fill(); ctx.restore()
+    # far feet
+    for fx, k in ((70, 0), (-80, 1)):
+        sw = 22 * sin(ph + k * pi + 0.8)
+        ctx.set_source_rgba(*rgb(mul(pal["foot"], 0.8))); _ellipse(ctx, fx - 10 + sw, 46, 30, 12); ctx.fill()
+    g = cairo.LinearGradient(0, -60, 0, 60); g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.1))); g.add_color_stop_rgba(1, *rgb(pal["body_d"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 150, 58); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"], 0.7)); _ellipse(ctx, 10, 30, 120, 22); ctx.fill()
+    # head
+    ctx.set_source(g); _ellipse(ctx, 135, -6, 55, 44); ctx.fill()
+    # bill
+    ctx.move_to(165, -30); ctx.curve_to(220, -40, 270, -30, 280, -8); ctx.curve_to(282, 10, 250, 20, 170, 16); ctx.close_path()
+    gb = cairo.LinearGradient(0, -40, 0, 20); gb.add_color_stop_rgba(0, *rgb(pal["bill_hi"])); gb.add_color_stop_rgba(1, *rgb(pal["bill"]))
+    ctx.set_source(gb); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.1, 0.12, 1); _ellipse(ctx, 255, -20, 5, 3); ctx.fill()
+    if elec > 0:
+        for row in range(3):
+            for k in range(9):
+                px = 185 + k * 10 + row * 3; py = -22 + row * 11
+                fl = 0.6 + 0.4 * sin(T * 9 + k + row * 2)
+                ctx.set_source_rgba(0.55, 0.9, 1, elec * fl); ctx.arc(px, py, 3, 0, 2 * pi); ctx.fill()
+        glow(ctx, 225, -10, 90, (120, 220, 255), 0.5 * elec)
+    # eye
+    if eyes_closed < 0.5:
+        ctx.set_source_rgba(0.05, 0.04, 0.04, 1); ctx.arc(150, -18, 7, 0, 2 * pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(152, -20, 2.2, 0, 2 * pi); ctx.fill()
+    else:
+        ctx.set_source_rgba(0.05, 0.04, 0.04, 1); ctx.set_line_width(3); ctx.new_path(); ctx.arc(150, -20, 7, 0.3, pi - 0.3); ctx.stroke()
+    # near feet (webbed)
+    for fx, k in ((80, 0), (-70, 1)):
+        sw = 26 * sin(ph + k * pi)
+        ctx.save(); ctx.translate(fx + sw, 50); ctx.rotate(0.3 * sin(ph + k * pi))
+        ctx.set_source_rgba(*rgb(pal["foot"])); ctx.move_to(-10, -10); ctx.line_to(36, 4); ctx.line_to(30, 16); ctx.line_to(18, 10); ctx.line_to(10, 20); ctx.line_to(-6, 12); ctx.close_path(); ctx.fill()
+        ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+ELE = dict(body=(150, 150, 156), body_d=(104, 104, 112), ear=(136, 134, 142), ear_in=(176, 150, 156), tusk=(246, 238, 220))
+
+def elephant(ctx, x, y, s, T, a=1.0, walk=0.0, trunk=0.0, sniff=0.0, flip=False, pal=ELE):
+    """African elephant side view facing right, feet at y. ~640*s long, ~560*s tall.
+    trunk 0 = hanging, 1 = raised up high; sniff 0..1 makes the trunk tip twitch and draws scent wisps."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 3.2 * walk
+    bob = -6 * abs(sin(ph)) * walk
+    def legd(lx, k, near):
+        sw = 26 * sin(ph + k) * walk
+        c = pal["body"] if near else mul(pal["body_d"], 0.9)
+        ctx.set_source_rgba(*rgb(c)); rrect(ctx, lx - 38 + sw * 0.3, -230 + bob, 76, 230 - (8 * max(0, sin(ph + k)) * walk), 30); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(c, 0.8))); _ellipse(ctx, lx + sw * 0.3, -6, 40, 9); ctx.fill()
+    legd(-170, pi, False); legd(150, 0, False)
+    ctx.translate(0, bob)
+    # tail
+    ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-250, -380); ctx.curve_to(-280, -320, -275 + 8 * sin(T * 2), -270, -272 + 10 * sin(T * 2), -240); ctx.stroke()
+    g = cairo.LinearGradient(0, -520, 0, -180); g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.08))); g.add_color_stop_rgba(1, *rgb(pal["body_d"]))
+    ctx.set_source(g)
+    ctx.move_to(-260, -300); ctx.curve_to(-280, -470, -120, -530, 20, -510); ctx.curve_to(160, -500, 230, -460, 240, -330)
+    ctx.curve_to(240, -230, 150, -190, 0, -190); ctx.curve_to(-150, -190, -250, -200, -260, -300); ctx.close_path(); ctx.fill()
+    ctx.translate(0, -bob)
+    legd(-130, 0, True); legd(190, pi, True)
+    ctx.translate(0, bob)
+    # head
+    hx, hy = 250, -420
+    ctx.set_source(g); _ellipse(ctx, hx, hy, 100, 110); ctx.fill()
+    # trunk
+    tl = trunk; tw_ = 0.25 * sin(T * 11) * sniff
+    p0 = (hx + 70, hy + 40)
+    p1 = (hx + 130, lerp(hy + 140, hy - 10, tl))
+    p2 = (hx + lerp(120, 190, tl), lerp(hy + 260, hy - 160, tl))
+    p3 = (hx + lerp(100, 160, tl) + 30 * tw_ * 4, lerp(hy + 380, hy - 260, tl))
+    ctx.set_source_rgba(*rgb(pal["body"])); ctx.set_line_width(52); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(*p0); ctx.curve_to(*p1, *p2, *p3); ctx.stroke()
+    ctx.set_line_width(30); ctx.move_to(*p3); ctx.line_to(p3[0] + (10 if tl > 0.5 else 4), p3[1] + (-14 if tl > 0.5 else 12)); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(pal["body_d"], 0.9), 0.6)); ctx.set_line_width(3)
+    for k in range(1, 9):
+        q = k / 9; u = 1 - q
+        bx = u**3*p0[0] + 3*u*u*q*p1[0] + 3*u*q*q*p2[0] + q**3*p3[0]; by = u**3*p0[1] + 3*u*u*q*p1[1] + 3*u*q*q*p2[1] + q**3*p3[1]
+        ctx.new_path(); ctx.arc(bx, by, 18, 0.2, 1.4); ctx.stroke()
+    if sniff > 0:
+        for k in range(3):
+            q = (T * 0.8 + k / 3) % 1.0
+            ctx.set_source_rgba(0.75, 1, 0.8, 0.7 * sniff * (1 - q)); ctx.set_line_width(5)
+            sx, sy = p3[0] + 60 + 120 * q, p3[1] - 10 + 10 * k
+            ctx.move_to(sx, sy)
+            for i in range(1, 8): ctx.line_to(sx + i * 12, sy + 8 * sin(i * 1.4 + T * 4))
+            ctx.stroke()
+    # tusk
+    ctx.set_source_rgba(*rgb(pal["tusk"])); ctx.move_to(hx + 60, hy + 70); ctx.curve_to(hx + 100, hy + 150, hx + 150, hy + 160, hx + 180, hy + 130)
+    ctx.curve_to(hx + 140, hy + 135, hx + 100, hy + 110, hx + 85, hy + 60); ctx.close_path(); ctx.fill()
+    # ear
+    ex, ey = hx - 70, hy - 10
+    fl = 0.08 * sin(T * 1.6)
+    ctx.save(); ctx.translate(ex, ey); ctx.rotate(fl)
+    ctx.move_to(0, -110); ctx.curve_to(-170, -150, -200, 40, -120, 140); ctx.curve_to(-80, 190, -20, 140, 10, 90); ctx.close_path()
+    ctx.set_source_rgba(*rgb(pal["ear"])); ctx.fill_preserve(); ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.set_line_width(5); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["ear_in"], 0.35)); _ellipse(ctx, -70, 10, 60, 90); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(0.06, 0.05, 0.05, 1); ctx.arc(hx + 40, hy - 30, 9, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(hx + 43, hy - 33, 3, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.set_line_width(4); ctx.new_path(); ctx.arc(hx + 40, hy - 30, 16, pi + 0.4, 2 * pi - 0.4); ctx.stroke()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+MOLE = dict(fur=(54, 46, 46), fur_d=(30, 26, 28), star=(246, 140, 156), star_d=(214, 96, 120), claw=(232, 214, 200), hand=(226, 170, 160))
+
+def star_nose(ctx, x, y, r, T, a=1.0, pal=MOLE, sensors=0.0, wiggle=1.0):
+    """The 22-ray star seen from the front: 11 rays per side around two nostrils. r = outer radius.
+    sensors 0..1 sprinkles tiny glowing dots (Eimer's organs)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.push_group()
+    for side in (-1, 1):
+        for k in range(11):
+            ang = (-pi / 2 + (k + 0.5) / 11 * pi) if side > 0 else (pi / 2 + (k + 0.5) / 11 * pi)
+            ln = r * (0.88 if k not in (5,) else 0.78) * (1 + 0.04 * sin(T * 12 * wiggle + k * 1.7 + side))
+            ctx.save(); ctx.rotate(ang)
+            ctx.move_to(r * 0.22, -r * 0.07); ctx.curve_to(ln * 0.6, -r * 0.13, ln, -r * 0.09, ln, 0); ctx.curve_to(ln, r * 0.09, ln * 0.6, r * 0.13, r * 0.22, r * 0.07); ctx.close_path()
+            g = cairo.LinearGradient(r * 0.2, 0, ln, 0); g.add_color_stop_rgba(0, *rgb(pal["star_d"])); g.add_color_stop_rgba(1, *rgb(pal["star"]))
+            ctx.set_source(g); ctx.fill()
+            if sensors > 0:
+                for d in range(6):
+                    q = 0.35 + d * 0.11
+                    ctx.set_source_rgba(1, 0.97, 0.8, sensors * (0.6 + 0.4 * sin(T * 6 + d + k))); ctx.arc(ln * q, 0, r * 0.016, 0, 2 * pi); ctx.fill()
+            ctx.restore()
+    ctx.set_source_rgba(*rgb(pal["star_d"])); ctx.arc(0, 0, r * 0.26, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(0.3, 0.1, 0.14, 1)
+    for nx in (-1, 1): _ellipse(ctx, nx * r * 0.09, 0, r * 0.05, r * 0.08); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def star_mole(ctx, x, y, s, T, a=1.0, dig=0.0, flip=False, pal=MOLE, sensors=0.0, eat=0.0):
+    """Star-nosed mole side view facing right, belly at y. ~420*s long. The star sits at the snout tip (+205*s, -60*s).
+    dig 0..1 = big shovel hands paddle; eat 0..1 = snout dips down to the ground."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 6 * dig
+    # tail
+    ctx.set_source_rgba(*rgb(pal["fur_d"])); ctx.set_line_width(16); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-150, -50); ctx.curve_to(-190, -50, -215, -40 + 6 * sin(T * 2), -240, -60); ctx.stroke()
+    # back hand
+    ctx.set_source_rgba(*rgb(mul(pal["hand"], 0.8))); _ellipse(ctx, 70 + 20 * sin(ph + pi), -6, 34, 16); ctx.fill()
+    g = cairo.LinearGradient(0, -150, 0, 0); g.add_color_stop_rgba(0, *rgb(mul(pal["fur"], 1.2))); g.add_color_stop_rgba(1, *rgb(pal["fur_d"]))
+    ctx.set_source(g); _ellipse(ctx, -20, -62, 150, 64); ctx.fill()
+    # fur sheen
+    ctx.set_source_rgba(1, 1, 1, 0.1); _ellipse(ctx, -30, -95, 110, 18); ctx.fill()
+    # head / snout
+    dip = 40 * eat
+    ctx.save(); ctx.translate(110, -66); ctx.rotate(0.35 * eat)
+    ctx.set_source(g); ctx.move_to(-20, -50); ctx.curve_to(40, -54, 80, -20, 92, 4); ctx.curve_to(70, 30, 20, 40, -20, 40); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.08, 0.06, 0.06, 1); ctx.arc(30, -18, 3.5, 0, 2 * pi); ctx.fill()
+    ctx.restore()
+    # star (side view: fan of pink rays)
+    sx, sy = 205, -60 + dip * 0.9
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(0.42, 1)
+    star_nose(ctx, 0, 0, 60, T, pal=pal, sensors=sensors)
+    ctx.restore()
+    # front hand (big shovel with claws)
+    hx = 70 + 24 * sin(ph); hy = -14
+    ctx.set_source_rgba(*rgb(pal["hand"])); _ellipse(ctx, hx, hy, 40, 20); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["claw"])); ctx.set_line_width(6)
+    for k in range(5): ctx.move_to(hx + 26, hy - 14 + k * 7); ctx.line_to(hx + 50, hy - 12 + k * 8); ctx.stroke()
+    ctx.set_source_rgba(*rgb(mul(pal["hand"], 0.85))); _ellipse(ctx, -110, -6, 30, 12); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def bucket(ctx, x, y, s, a=1.0, col=(120, 170, 220), holes=True, seeds=0, xray=0.0, seed=1):
+    """Closed bucket with a perforated lid, bottom centre at (x, y), ~200*s tall. xray 0..1 shows the seeds inside."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3)); ctx.push_group()
+    ctx.move_to(-90, -190); ctx.line_to(90, -190); ctx.line_to(70, 0); ctx.line_to(-70, 0); ctx.close_path()
+    g = cairo.LinearGradient(-90, 0, 90, 0); g.add_color_stop_rgba(0, *rgb(mul(col, 0.7))); g.add_color_stop_rgba(0.4, *rgb(mul(col, 1.15))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.6)))
+    ctx.set_source(g); ctx.fill()
+    if xray > 0 and seeds:
+        r = random.Random(seed)
+        ctx.save(); ctx.move_to(-80, -170); ctx.line_to(80, -170); ctx.line_to(66, -6); ctx.line_to(-66, -6); ctx.close_path(); ctx.clip()
+        ctx.set_source_rgba(0.05, 0.08, 0.12, 0.7 * xray); ctx.paint()
+        for i in range(seeds):
+            yy = -12 - (i // 9) * 11 - r.uniform(0, 4); xx = r.uniform(-60, 60)
+            ctx.set_source_rgba(0.95, 0.88, 0.6, xray); ctx.save(); ctx.translate(xx, yy); ctx.rotate(r.uniform(0, 3)); _ellipse(ctx, 0, 0, 7, 4); ctx.fill(); ctx.restore()
+        ctx.restore()
+    ctx.set_source_rgba(*rgb(mul(col, 0.5))); rrect(ctx, -100, -206, 200, 22, 8); ctx.fill()
+    if holes:
+        ctx.set_source_rgba(0.05, 0.05, 0.07, 1)
+        for k in range(7): ctx.arc(-72 + k * 24, -195, 4, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.5))); ctx.set_line_width(6); ctx.new_path(); ctx.arc(0, -150, 80, pi + 0.3, 2 * pi - 0.3); ctx.stroke()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def dog_head(ctx, x, y, s, a=1.0, col=(200, 150, 90)):
+    """Simple dog head icon, side view facing right."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3)); ctx.set_source_rgba(*rgb(col, a))
+    ctx.arc(0, 0, 60, 0, 2 * pi); ctx.fill()
+    _ellipse(ctx, 60, 20, 55, 32); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.65), a)); ctx.move_to(-30, -40); ctx.curve_to(-70, -30, -70, 40, -40, 60); ctx.curve_to(-20, 30, -10, -10, -30, -40); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.08, 0.08, a); ctx.arc(112, 10, 12, 0, 2 * pi); ctx.fill(); ctx.arc(20, -14, 7, 0, 2 * pi); ctx.fill()
+    ctx.restore()
+
+def dna_icon(ctx, x, y, h, T, a=1.0, col=(120, 220, 160)):
+    """Vertical double helix, centre (x, y), height h, slowly turning."""
+    if a <= 0: return
+    n = 26
+    for i in range(n):
+        q = i / (n - 1); yy = y - h / 2 + h * q; ph = q * 4 * pi + T * 1.5
+        x1 = x + 60 * sin(ph); x2 = x - 60 * sin(ph)
+        ctx.set_source_rgba(*rgb(col, 0.5 * a)); ctx.set_line_width(4); ctx.move_to(x1, yy); ctx.line_to(x2, yy); ctx.stroke()
+        for xx, d in ((x1, cos(ph)), (x2, -cos(ph))):
+            ctx.set_source_rgba(*rgb(mul(col, 0.8 + 0.3 * d), a)); ctx.arc(xx, yy, 8 + 2 * d, 0, 2 * pi); ctx.fill()

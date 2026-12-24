@@ -1,0 +1,790 @@
+{
+ "style": "neon",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un animal",
+      "Hay un animal"
+     ],
+     [
+      "que *come",
+      "que come"
+     ],
+     [
+      "en un abrir",
+      "en un abrir"
+     ],
+     [
+      "y cerrar de !ojos…",
+      "y cerrar de ojos..."
+     ]
+    ],
+    [
+     [
+      "y lo hace",
+      "y lo hace"
+     ],
+     [
+      "con la *nariz.",
+      "con la nariz."
+     ]
+    ],
+    [
+     [
+      "Hoy:",
+      "Hoy:"
+     ],
+     [
+      "los *5 sentidos",
+      "los cinco sentidos"
+     ],
+     [
+      "más *increíbles",
+      "más increíbles"
+     ],
+     [
+      "del reino animal.",
+      "del reino animal."
+     ]
+    ],
+    [
+     [
+      "Y el número *uno",
+      "Y el número uno"
+     ],
+     [
+      "es tan *raro",
+      "es tan raro"
+     ],
+     [
+      "que parece",
+      "que parece"
+     ],
+     [
+      "de otro planeta.",
+      "de otro planeta."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "lechuza",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "la !lechuza común.",
+      "la lechuza común."
+     ]
+    ],
+    [
+     [
+      "Puede cazar",
+      "Puede cazar"
+     ],
+     [
+      "un *ratón",
+      "un ratón"
+     ],
+     [
+      "en oscuridad *total,",
+      "en oscuridad total,"
+     ],
+     [
+      "solo con el *oído.",
+      "solo con el oído."
+     ]
+    ],
+    [
+     [
+      "Científicos lo *probaron",
+      "Científicos lo probaron"
+     ],
+     [
+      "en cuartos",
+      "en cuartos"
+     ],
+     [
+      "sin nada de *luz…",
+      "sin nada de luz…"
+     ]
+    ],
+    [
+     [
+      "y la lechuza",
+      "y la lechuza"
+     ],
+     [
+      "lo atrapaba",
+      "lo atrapaba"
+     ],
+     [
+      "igual.",
+      "igual."
+     ]
+    ],
+    [
+     [
+      "¿El *truco?",
+      "¿El truco?"
+     ],
+     [
+      "Sus orejas",
+      "Sus orejas"
+     ],
+     [
+      "no están",
+      "no están"
+     ],
+     [
+      "a la misma *altura.",
+      "a la misma altura."
+     ]
+    ],
+    [
+     [
+      "Una está",
+      "Una está"
+     ],
+     [
+      "más *arriba",
+      "más arriba"
+     ],
+     [
+      "que la otra.",
+      "que la otra."
+     ]
+    ],
+    [
+     [
+      "Así sabe",
+      "Así sabe"
+     ],
+     [
+      "si el sonido",
+      "si el sonido"
+     ],
+     [
+      "viene de *arriba",
+      "viene de arriba"
+     ],
+     [
+      "o de *abajo.",
+      "o de abajo."
+     ]
+    ],
+    [
+     [
+      "Y apunta",
+      "Y apunta"
+     ],
+     [
+      "con un error",
+      "con un error"
+     ],
+     [
+      "de solo *1,5 *grados.",
+      "de solo uno coma cinco grados."
+     ]
+    ],
+    [
+     [
+      "Pero hay un animal",
+      "Pero hay un animal"
+     ],
+     [
+      "que oye *cosas",
+      "que oye cosas"
+     ],
+     [
+      "que ninguna lechuza",
+      "que ninguna lechuza"
+     ],
+     [
+      "puede oír.",
+      "puede oír."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "polilla",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "la !polilla de la cera.",
+      "la polilla de la cera."
+     ]
+    ],
+    [
+     [
+      "Tiene el *récord",
+      "Tiene el récord"
+     ],
+     [
+      "del oído",
+      "del oído"
+     ],
+     [
+      "más *agudo",
+      "más agudo"
+     ],
+     [
+      "jamás medido.",
+      "jamás medido."
+     ]
+    ],
+    [
+     [
+      "Oye sonidos",
+      "Oye sonidos"
+     ],
+     [
+      "de hasta",
+      "de hasta"
+     ],
+     [
+      "*300 *kilohercios.",
+      "trescientos kilohercios."
+     ]
+    ],
+    [
+     [
+      "Tú oyes",
+      "Tú oyes"
+     ],
+     [
+      "hasta unos *20.",
+      "hasta unos veinte."
+     ]
+    ],
+    [
+     [
+      "Ella oye",
+      "Ella oye"
+     ],
+     [
+      "*15 veces",
+      "quince veces"
+     ],
+     [
+      "más agudo",
+      "más agudo"
+     ],
+     [
+      "que tú.",
+      "que tú."
+     ]
+    ],
+    [
+     [
+      "¿Y para qué",
+      "¿Y para qué"
+     ],
+     [
+      "tanto oído?",
+      "tanto oído?"
+     ]
+    ],
+    [
+     [
+      "Probablemente,",
+      "Probablemente,"
+     ],
+     [
+      "para oír",
+      "para oír"
+     ],
+     [
+      "a los *murciélagos",
+      "a los murciélagos"
+     ],
+     [
+      "que la *cazan.",
+      "que la cazan."
+     ]
+    ],
+    [
+     [
+      "Y si esto",
+      "Y si esto"
+     ],
+     [
+      "te sorprendió…",
+      "te sorprendió…"
+     ],
+     [
+      "el número *tres",
+      "el número tres"
+     ],
+     [
+      "tiene un sentido",
+      "tiene un sentido"
+     ],
+     [
+      "que tú ni siquiera *tienes.",
+      "que tú ni siquiera tienes."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ornitorrinco",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el !ornitorrinco.",
+      "el ornitorrinco."
+     ]
+    ],
+    [
+     [
+      "Cuando se *sumerge,",
+      "Cuando se sumerge,"
+     ],
+     [
+      "cierra los *ojos,",
+      "cierra los ojos,"
+     ],
+     [
+      "las *orejas",
+      "las orejas"
+     ],
+     [
+      "y la *nariz.",
+      "y la nariz."
+     ]
+    ],
+    [
+     [
+      "Bucea",
+      "Bucea"
+     ],
+     [
+      "a *ciegas…",
+      "a ciegas…"
+     ],
+     [
+      "y aun así",
+      "y aun así"
+     ],
+     [
+      "*caza.",
+      "caza."
+     ]
+    ],
+    [
+     [
+      "¿Cómo?",
+      "¿Cómo?"
+     ],
+     [
+      "Con *electricidad.",
+      "Con electricidad."
+     ]
+    ],
+    [
+     [
+      "Su pico tiene",
+      "Su pico tiene"
+     ],
+     [
+      "unos *40.000",
+      "unos cuarenta mil"
+     ],
+     [
+      "*electrorreceptores.",
+      "electrorreceptores."
+     ]
+    ],
+    [
+     [
+      "Siente",
+      "Siente"
+     ],
+     [
+      "las señales *eléctricas",
+      "las señales eléctricas"
+     ],
+     [
+      "de los *músculos",
+      "de los músculos"
+     ],
+     [
+      "de sus presas.",
+      "de sus presas."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "encontrar",
+      "encontrar"
+     ],
+     [
+      "un camarón",
+      "un camarón"
+     ],
+     [
+      "en el *barro",
+      "en el barro"
+     ],
+     [
+      "solo por su *pulso eléctrico.",
+      "solo por su pulso eléctrico."
+     ]
+    ],
+    [
+     [
+      "Pero el número *dos",
+      "Pero el número dos"
+     ],
+     [
+      "tiene la nariz",
+      "tiene la nariz"
+     ],
+     [
+      "más *poderosa",
+      "más poderosa"
+     ],
+     [
+      "jamás estudiada.",
+      "jamás estudiada."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "elefante",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !elefante.",
+      "el elefante."
+     ]
+    ],
+    [
+     [
+      "El elefante africano",
+      "El elefante africano"
+     ],
+     [
+      "tiene unos",
+      "tiene unos"
+     ],
+     [
+      "*2.000 *genes",
+      "dos mil genes"
+     ],
+     [
+      "del *olfato:",
+      "del olfato:"
+     ],
+     [
+      "el *récord",
+      "el récord"
+     ],
+     [
+      "conocido.",
+      "conocido."
+     ]
+    ],
+    [
+     [
+      "Más del *doble",
+      "Más del doble"
+     ],
+     [
+      "que un *perro…",
+      "que un perro…"
+     ],
+     [
+      "y *5 veces",
+      "y cinco veces"
+     ],
+     [
+      "más que *tú.",
+      "más que tú."
+     ]
+    ],
+    [
+     [
+      "En un experimento,",
+      "En un experimento,"
+     ],
+     [
+      "elefantes asiáticos",
+      "elefantes asiáticos"
+     ],
+     [
+      "olieron",
+      "olieron"
+     ],
+     [
+      "dos *cubetas *cerradas",
+      "dos cubetas cerradas"
+     ],
+     [
+      "con semillas,",
+      "con semillas,"
+     ],
+     [
+      "sin ver adentro.",
+      "sin ver adentro."
+     ]
+    ],
+    [
+     [
+      "Y aun así",
+      "Y aun así"
+     ],
+     [
+      "eligieron",
+      "eligieron"
+     ],
+     [
+      "la que tenía",
+      "la que tenía"
+     ],
+     [
+      "*más comida.",
+      "más comida."
+     ]
+    ],
+    [
+     [
+      "Algunos distinguieron",
+      "Algunos distinguieron"
+     ],
+     [
+      "*180 semillas",
+      "ciento ochenta semillas"
+     ],
+     [
+      "de *150.",
+      "de ciento cincuenta."
+     ]
+    ],
+    [
+     [
+      "Solo",
+      "Solo"
+     ],
+     [
+      "con el *olfato.",
+      "con el olfato."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "porque el número *uno",
+      "porque el número uno"
+     ],
+     [
+      "es todavía",
+      "es todavía"
+     ],
+     [
+      "más *extraño.",
+      "más extraño."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "topo",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el !topo de nariz estrellada.",
+      "el topo de nariz estrellada."
+     ]
+    ],
+    [
+     [
+      "Es del tamaño",
+      "Es del tamaño"
+     ],
+     [
+      "de un *hámster",
+      "de un hámster"
+     ],
+     [
+      "y vive",
+      "y vive"
+     ],
+     [
+      "en *pantanos",
+      "en pantanos"
+     ],
+     [
+      "de Norteamérica.",
+      "de Norteamérica."
+     ]
+    ],
+    [
+     [
+      "Su nariz",
+      "Su nariz"
+     ],
+     [
+      "tiene *22",
+      "tiene veintidós"
+     ],
+     [
+      "*tentáculos *rosados",
+      "tentáculos rosados"
+     ],
+     [
+      "en forma de *estrella.",
+      "en forma de estrella."
+     ]
+    ],
+    [
+     [
+      "En esa estrellita",
+      "En esa estrellita"
+     ],
+     [
+      "de *1 *cm",
+      "de un centímetro"
+     ],
+     [
+      "hay unos *25.000",
+      "hay unos veinticinco mil"
+     ],
+     [
+      "*sensores.",
+      "sensores."
+     ]
+    ],
+    [
+     [
+      "Con ese *tacto",
+      "Con ese tacto"
+     ],
+     [
+      "encuentra",
+      "encuentra"
+     ],
+     [
+      "su *comida…",
+      "su comida…"
+     ]
+    ],
+    [
+     [
+      "y se la *come",
+      "y se la come"
+     ],
+     [
+      "en solo",
+      "en solo"
+     ],
+     [
+      "*120 *milisegundos.",
+      "ciento veinte milisegundos."
+     ]
+    ],
+    [
+     [
+      "Es el *mamífero",
+      "Es el mamífero"
+     ],
+     [
+      "que come",
+      "que come"
+     ],
+     [
+      "más *rápido",
+      "más rápido"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál de estos",
+      "¿Cuál de estos"
+     ],
+     [
+      "*sentidos",
+      "sentidos"
+     ],
+     [
+      "te gustaría",
+      "te gustaría"
+     ],
+     [
+      "*tener?",
+      "tener?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
