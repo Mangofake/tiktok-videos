@@ -8,6 +8,18 @@ The channel owner reads English; write your messages to them in English. Everyth
 1. Attach this repo with push access (add_repo Mangofake/tiktok-videos, access "push"), clone it, `git checkout videos`.
 2. `pip install --break-system-packages -q cairocffi` if `python3 -c "import cairocffi"` fails. Fonts used: Poppins.
 
+## 0.5 Pick the visual style (cycle)
+Set `"style"` at the top level of script.json and in the topics.md line. Use the next style after the last logged episode's style:
+**neon → ilustrado → neon → ilustrado…** (ep01–ep13 were all neon, so ep14 is ilustrado) (a "3d" style is planned but NOT enabled; never use it).
+- **neon**: the original look. Dark glowing backgrounds (`BG`), particles, `label`/`tag` pills, gauges. Lowercase word-by-word captions.
+- **ilustrado**: storybook illustration. Backdrops: `jungle(ctx, T, "sunset"|"day"|"night"|"dusk")`, `studio(ctx, color)` for
+  explainer moments, `underwater(ctx, T)`. Halftone texture is built in. Use `pill()` labels (dark box, yellow border),
+  props and small story elements (people, tools, maps, eggs, nests…), and give animals texture (`scales()` inside a clip for
+  feathers/scales) and big expressive eyes. Change the backdrop or the "camera" (zoom/pan) every 3–5 s. UPPERCASE captions
+  with the highlight color are drawn automatically. Good with **story** episodes too: "Historia real: cómo salvaron al…",
+  "El animal que volvió de la extinción…" (a real conservation/science story told in 5 beats).
+In both styles keep the retention playbook, the progress bar and the Animalario outro.
+
 ## 1. Pick the topic
 - Read `topics.md`. Never repeat an animal + angle already listed.
 - Formats (all 2:30+). **Alternate**: if the last episode in topics.md was a multi-animal list, make a single-animal one, and vice versa.
@@ -19,6 +31,7 @@ The channel owner reads English; write your messages to them in English. Everyth
       For these, the hook is the animal itself: "Este animal existe de verdad… y casi nadie lo conoce."
   - **Top 5** of a theme (los más rápidos, venenosos, fuertes, raros, longevos…).
   - **5 mitos vs. realidad** · **Comparación por rondas** (real measured data only, never invented fights).
+  - **Historia real** (best in ilustrado): a true animal story in 5 beats (rescue, discovery, record, comeback).
 - Single-animal episodes: draw that one animal carefully (several poses or states if useful: walking, swimming, eating,
   close-up of the body part the fact is about) and vary the scene around it every 2–4 s (zoom, background change,
   comparison graphics, icons, maps, scale vs. a human or a familiar object).

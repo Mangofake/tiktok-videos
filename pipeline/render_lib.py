@@ -319,7 +319,12 @@ def label(ctx, t, t0, text, y=1340, col=(240, 200, 120), t1=None):
 
 def footer(ctx, a=1.0):
     font(ctx, 34, True); s = CHANNEL
-    ctx.set_source_rgba(1, 1, 1, 0.38 * a); ctx.move_to(W / 2 - tw(ctx, s) / 2, 1470); ctx.show_text(s)
+    if STYLE == "ilustrado":
+        ctx.set_source_rgba(0, 0, 0, 0.45 * a); ctx.move_to(W / 2 - tw(ctx, s) / 2 + 3, 1473); ctx.show_text(s)
+        ctx.set_source_rgba(1, 1, 1, 0.8 * a)
+    else:
+        ctx.set_source_rgba(1, 1, 1, 0.38 * a)
+    ctx.move_to(W / 2 - tw(ctx, s) / 2, 1470); ctx.show_text(s)
 
 def gauge(ctx, cx, cy, R, val, vmax, col, a, unit="km/h", over=0.0):
     if a <= 0: return
@@ -3107,3 +3112,205 @@ def ice_sheet(ctx, y, T, a=1.0, h=70):
         x0 = r.uniform(0, W); ctx.move_to(x0, y - h); ctx.line_to(x0 + r.uniform(-30, 30), y - h * 0.5); ctx.line_to(x0 + r.uniform(-40, 40), y); ctx.stroke()
     for i in range(10):
         sx = r.uniform(0, W); glow(ctx, sx, y - h + r.uniform(5, h - 5), 14, (255, 255, 255), a * (0.4 + 0.4 * math.sin(T * 3 + i)))
+
+# ================================================================ STYLES
+# Episodes cycle between visual styles (script.json "style"):
+#   "neon"      - dark glowing backgrounds, floating particles, lowercase word-by-word captions (original look)
+#   "ilustrado" - storybook illustration: layered scenery (jungle, sunset, hills, sky), halftone dot texture,
+#                 UPPERCASE captions with one colored highlight word, chunky pill tags. Story-driven.
+STYLE = "neon"
+
+_HT = {}
+def halftone(ctx, a=0.22, cell=12, col=(0, 0, 0), y0=0, y1=None, grow_down=True):
+    """Comic halftone dots (dots grow toward one edge). Cached per settings; cheap to paint every frame."""
+    y1 = y1 or H; key = (cell, col, y0, y1, grow_down)
+    if key not in _HT:
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+        c.set_source_rgba(*rgb(col))
+        for yy in range(y0, y1, cell):
+            f = (yy - y0) / max(1, y1 - y0); f = f if grow_down else 1 - f
+            r = cell * 0.5 * (0.15 + 0.85 * f)
+            off = (cell / 2) if ((yy // cell) % 2) else 0
+            for xx in range(0, W + cell, cell):
+                c.arc(xx + off, yy, r, 0, 2 * math.pi); c.fill()
+        _HT[key] = s
+    ctx.save(); ctx.set_source_surface(_HT[key], 0, 0); ctx.paint_with_alpha(a); ctx.restore()
+
+def sky(ctx, top, bottom, mid=None):
+    g = cairo.LinearGradient(0, 0, 0, H)
+    g.add_color_stop_rgba(0, *rgb(top))
+    if mid: g.add_color_stop_rgba(0.55, *rgb(mid))
+    g.add_color_stop_rgba(1, *rgb(bottom)); ctx.set_source(g); ctx.paint()
+
+def sun(ctx, x, y, r, col=(250, 210, 90), a=1.0):
+    glow(ctx, x, y, r * 2.4, col, 0.45 * a)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+    ctx.save(); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.clip()
+    ctx.set_source_rgba(*rgb(mul(col, 0.85), 0.6 * a))
+    for yy in range(int(y - r), int(y + r), 10):
+        rr = 4.2 * (yy - (y - r)) / (2 * r)
+        for xx in range(int(x - r), int(x + r), 10): ctx.arc(xx + (5 if (yy // 10) % 2 else 0), yy, rr, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def hills(ctx, y, col, amp=60, seed=1, a=1.0, T=0.0):
+    r = random.Random(seed); ph = [r.uniform(0, 6.28) for _ in range(3)]
+    ctx.move_to(0, H)
+    for x in range(0, W + 20, 20):
+        yy = y + amp * (0.6 * math.sin(x / 260 + ph[0]) + 0.3 * math.sin(x / 120 + ph[1]) + 0.1 * math.sin(x / 50 + ph[2]))
+        ctx.line_to(x, yy)
+    ctx.line_to(W, H); ctx.close_path(); ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+
+def leaf(ctx, x, y, L, ang, col, w=0.32, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang)
+    ctx.move_to(0, 0); ctx.curve_to(L * 0.3, -L * w, L * 0.75, -L * w * 0.8, L, 0)
+    ctx.curve_to(L * 0.75, L * w * 0.8, L * 0.3, L * w, 0, 0); ctx.close_path()
+    ctx.set_source_rgba(*rgb(col, a)); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.7), a)); ctx.set_line_width(max(1.5, L * 0.02)); ctx.move_to(0, 0); ctx.line_to(L * 0.95, 0); ctx.stroke()
+    ctx.restore()
+
+def fern(ctx, x, y, L, ang, col, T=0.0, a=1.0, n=14):
+    """Fern frond from (x, y), length L, pointing at angle ang; sways with T."""
+    sway = 0.06 * math.sin(T * 1.3 + x * 0.01)
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang + sway)
+    ctx.set_source_rgba(*rgb(mul(col, 0.75), a)); ctx.set_line_width(L * 0.025); ctx.move_to(0, 0)
+    ctx.curve_to(L * 0.4, -L * 0.05, L * 0.7, -L * 0.12, L, -L * 0.25); ctx.stroke()
+    for i in range(1, n):
+        u = i / n; px = L * u; py = -L * 0.25 * u ** 2
+        ll = L * 0.28 * (1 - u * 0.75)
+        leaf(ctx, px, py, ll, -1.2 - 0.2 * u, col, w=0.22, a=a); leaf(ctx, px, py, ll, 1.0 + 0.2 * u, mul(col, 0.9), w=0.22, a=a)
+    ctx.restore()
+
+def palm_fan(ctx, x, y, L, col, T=0.0, a=1.0):
+    for k in range(7): fern(ctx, x, y, L, -math.pi / 2 + (k - 3) * 0.42, col, T, a, n=10)
+
+def tree_trunks(ctx, col, n=9, seed=3, a=1.0, y_top=0, y_bot=1500):
+    r = random.Random(seed)
+    for i in range(n):
+        x = r.uniform(-40, W + 40); w = r.uniform(18, 46)
+        ctx.set_source_rgba(*rgb(col, a)); ctx.rectangle(x, y_top, w, y_bot - y_top); ctx.fill()
+
+def canopy(ctx, col, y=0, seed=5, a=1.0, T=0.0, n=26):
+    r = random.Random(seed)
+    for i in range(n):
+        x = r.uniform(-60, W + 60); yy = y + r.uniform(-40, 160); L = r.uniform(140, 260)
+        fern(ctx, x, yy, L, r.uniform(0.2, 1.4) if x < W / 2 else math.pi - r.uniform(0.2, 1.4), col, T, a, n=12)
+
+def bush(ctx, x, y, r, col, seed=0, a=1.0):
+    rr = random.Random(seed)
+    for k in range(7):
+        ang = math.pi + k / 6 * math.pi; d = r * 0.6
+        ctx.set_source_rgba(*rgb(mul(col, rr.uniform(0.85, 1.1)), a)); ctx.arc(x + d * math.cos(ang), y + d * 0.6 * math.sin(ang), r * rr.uniform(0.45, 0.6), 0, 2 * math.pi); ctx.fill()
+
+def trunks_layer(ctx, col, n, seed, a, wmin, wmax, y_top=-50, y_bot=1500):
+    r = random.Random(seed)
+    for i in range(n):
+        x = r.uniform(-40, W + 40); w = r.uniform(wmin, wmax); bend = r.uniform(-30, 30)
+        g = cairo.LinearGradient(x, 0, x + w, 0)
+        g.add_color_stop_rgba(0, *rgb(mul(col, 1.25), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.8), a))
+        ctx.set_source(g)
+        ctx.move_to(x, y_bot); ctx.curve_to(x + bend, (y_top + y_bot) / 2, x - bend, y_top + 100, x + w * 0.15, y_top)
+        ctx.line_to(x + w * 0.85, y_top); ctx.curve_to(x + w - bend, y_top + 100, x + w + bend, (y_top + y_bot) / 2, x + w, y_bot)
+        ctx.close_path(); ctx.fill()
+
+THEMES = {
+    "sunset": dict(sky=((16, 44, 46), (230, 150, 60), (28, 60, 34)), sun=(W / 2, 780, 200, (252, 212, 92)),
+                   far=(40, 70, 50), near=(12, 32, 24), leaf=(30, 105, 50), leaf2=(18, 70, 36), ground=(26, 80, 38)),
+    "night":  dict(sky=((6, 12, 30), (22, 52, 70), (10, 30, 26)), sun=(W * 0.72, 470, 90, (236, 236, 214)),
+                   far=(20, 40, 50), near=(6, 16, 18), leaf=(20, 70, 50), leaf2=(10, 44, 34), ground=(14, 44, 32)),
+    "day":    dict(sky=((70, 160, 215), (170, 220, 225), (60, 120, 60)), sun=(W * 0.78, 400, 115, (255, 238, 150)),
+                   far=(90, 140, 110), near=(30, 70, 40), leaf=(56, 150, 60), leaf2=(34, 104, 44), ground=(60, 140, 60)),
+    "dusk":   dict(sky=((40, 20, 60), (230, 110, 90), (40, 30, 50)), sun=(W / 2, 820, 180, (255, 190, 110)),
+                   far=(70, 50, 80), near=(24, 14, 34), leaf=(60, 90, 60), leaf2=(36, 56, 40), ground=(40, 60, 44)),
+}
+
+def jungle(ctx, T, time_of_day="sunset", clear_center=True):
+    """Storybook jungle: sky, dotted sun, 2 layers of trunks, hanging fronds, bushes, framing ferns, halftone.
+    Leaves the middle (y 450-1250) open for the animal when clear_center."""
+    th = THEMES.get(time_of_day, THEMES["sunset"])
+    sky(ctx, th["sky"][0], th["sky"][2], mid=th["sky"][1])
+    sx, sy, sr, sc = th["sun"]; sun(ctx, sx, sy, sr, col=sc)
+    trunks_layer(ctx, th["far"], 7, 11, 0.55, 14, 30)
+    halftone(ctx, a=0.10, cell=14)
+    trunks_layer(ctx, th["near"], 5, 12, 0.95, 26, 60)
+    for k in range(9):
+        bush(ctx, -60 + k * 150, 1330 + 25 * math.sin(k * 1.7), 150, th["leaf2"], seed=k)
+    hills(ctx, 1400, th["ground"], amp=30, seed=4)
+    canopy(ctx, th["leaf2"], y=-60, seed=7, T=T, n=18)
+    canopy(ctx, th["leaf"], y=-120, seed=8, T=T, n=10)
+    for k, (x, ang) in enumerate(((-40, -0.55), (120, -1.1), (960, -2.05), (1120, -2.6), (300, -1.35), (760, -1.8))):
+        fern(ctx, x, 1700, 520 if k < 4 else 380, ang, th["leaf"] if k % 2 else th["leaf2"], T, n=16)
+    for k, x in enumerate((-80, 1160)):
+        fern(ctx, x, 700 + 200 * k, 420, -0.25 if k == 0 else math.pi + 0.25, th["leaf2"], T, n=14)
+    halftone(ctx, a=0.16, cell=12)
+    v = cairo.RadialGradient(W / 2, H * 0.42, 420, W / 2, H * 0.42, 1250)
+    v.add_color_stop_rgba(0, 0, 0, 0, 0); v.add_color_stop_rgba(1, 0, 0, 0, 0.55); ctx.set_source(v); ctx.paint()
+
+def pill(ctx, x, y, text, bg=(20, 60, 30), border=(250, 210, 60), fg=(250, 220, 70), a=1.0, size=34):
+    """Chunky storybook label (like 'HUEVO FALSO')."""
+    if a <= 0: return
+    font(ctx, size, True); w = tw(ctx, text) + size * 1.1; h = size * 1.5
+    ctx.set_source_rgba(*rgb(bg, a)); rrect(ctx, x - w / 2, y - h / 2, w, h, 8); ctx.fill()
+    ctx.set_source_rgba(*rgb(border, a)); ctx.set_line_width(4); rrect(ctx, x - w / 2, y - h / 2, w, h, 8); ctx.stroke()
+    ctx.set_source_rgba(*rgb(fg, a)); ctx.move_to(x - tw(ctx, text) / 2, y + size * 0.36); ctx.show_text(text)
+
+def scales(ctx, x0, y0, x1, y1, r, col, a=1.0):
+    """Feather/scale pattern (rows of arcs) inside the current clip."""
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(max(2, r * 0.22))
+    row = 0; y = y0
+    while y < y1:
+        off = r if row % 2 else 0
+        for x in range(int(x0 - r), int(x1 + r), int(2 * r)):
+            ctx.arc(x + off, y, r, 0.15 * math.pi, 0.85 * math.pi); ctx.stroke()
+        y += r * 1.1; row += 1
+
+def caption_ilustrado(ctx, t, chunks, hl=(255, 70, 70)):
+    """UPPERCASE bold captions, 1-4 words, white with dark drop shadow; *bold/!box words in the highlight color.
+    Words pop in one by one (scale 0.8 -> 1)."""
+    for (t0, t1, words) in chunks:
+        if not (t0 - 0.01 <= t < t1): continue
+        out = clamp((t1 - t) / 0.1)
+        font(ctx, 64, True)
+        texts = [w[0].upper() for w in words]; sizes = [tw(ctx, s) for s in texts]; space = tw(ctx, " ") + 6
+        lines, cur, cw = [], [], 0
+        for i, s in enumerate(sizes):
+            if cur and cw + space + s > 900: lines.append(cur); cur, cw = [], 0
+            cur.append(i); cw += (space if cw else 0) + s
+        lines.append(cur)
+        for li, line in enumerate(lines):
+            total = sum(sizes[i] for i in line) + space * (len(line) - 1); x = (W - total) / 2; y = 330 + li * 78
+            for i in line:
+                ta = t0 + i * 0.11; a = ease((t - ta) / 0.12) * out
+                if a > 0:
+                    sc = 0.8 + 0.2 * eback((t - ta) / 0.25)
+                    ctx.save(); ctx.translate(x + sizes[i] / 2, y - 22); ctx.scale(sc, sc)
+                    ctx.set_source_rgba(0, 0, 0, 0.55 * a); ctx.move_to(-sizes[i] / 2 + 4, 22 + 5); ctx.show_text(texts[i])
+                    col = hl if words[i][1] else (255, 255, 255)
+                    ctx.set_source_rgba(*rgb(col, a)); ctx.move_to(-sizes[i] / 2, 22); ctx.show_text(texts[i])
+                    ctx.restore()
+                x += sizes[i] + space
+
+def studio(ctx, col=(30, 60, 200), floor=(236, 226, 190)):
+    """Plain storybook backdrop (like a stage): radial color + halftone, curved floor. For explainer moments
+    (comparisons, props, scales, diagrams)."""
+    g = cairo.RadialGradient(W / 2, 700, 100, W / 2, 700, 1300)
+    g.add_color_stop_rgba(0, *rgb(mul(col, 1.35))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.45))); ctx.set_source(g); ctx.paint()
+    halftone(ctx, a=0.22, cell=10, col=(0, 0, 0), grow_down=False)
+    fg = cairo.LinearGradient(0, 1250, 0, H); fg.add_color_stop_rgba(0, *rgb(floor)); fg.add_color_stop_rgba(1, *rgb(mul(floor, 0.7)))
+    ctx.set_source(fg); ctx.move_to(0, 1290); ctx.curve_to(300, 1240, 780, 1240, W, 1290); ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); ctx.fill()
+    halftone(ctx, a=0.12, cell=10, col=(80, 60, 30), y0=1240, y1=H)
+
+def underwater(ctx, T, col=(20, 90, 140)):
+    """Storybook sea: light rays, kelp, rocks, bubbles, halftone."""
+    sky(ctx, mul(col, 1.4), mul(col, 0.35), mid=col)
+    for i in range(6):
+        x = 100 + i * 180 + 30 * math.sin(T * 0.4 + i)
+        g = cairo.LinearGradient(0, 0, 0, 1400); g.add_color_stop_rgba(0, 1, 1, 1, 0.14); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.set_source(g); ctx.move_to(x - 25, 0); ctx.line_to(x + 25, 0); ctx.line_to(x + 140, 1400); ctx.line_to(x - 50, 1400); ctx.close_path(); ctx.fill()
+    for k, x in enumerate((40, 150, 930, 1040)):
+        ctx.set_source_rgba(*rgb((40, 120, 70))); ctx.set_line_width(26); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(x, H)
+        for j in range(1, 9): ctx.line_to(x + 40 * math.sin(T * 1.1 + j * 0.7 + k), H - j * 120)
+        ctx.stroke()
+        for j in range(2, 9): leaf(ctx, x + 40 * math.sin(T * 1.1 + j * 0.7 + k), H - j * 120, 90, -0.6 if j % 2 else -2.5, (50, 140, 80))
+    for k in range(7): bush(ctx, -40 + k * 190, 1480, 130, (60, 70, 90), seed=20 + k)
+    halftone(ctx, a=0.16, cell=12)

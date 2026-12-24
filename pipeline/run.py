@@ -16,11 +16,15 @@ mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 built = {n: (bg, fn) for n, bg, fn in mod.build(EV)}
 SC = [(s["name"], s["start"], s["dur"], *built[s["name"]]) for s in TL["scenes"]]
 
+S_JSON = json.load(open(os.path.join(ep, "script.json")))
+L.STYLE = S_JSON.get("style", "neon")
+
 def draw_frame(ctx, idx, T):
     name, T0, dur, bg, fn = SC[idx]
     t = T - T0
     ctx.save(); fn(ctx, t, T, dict(bg=bg)); ctx.restore()
-    L.caption(ctx, T, CAPS)
+    if L.STYLE == "ilustrado": L.caption_ilustrado(ctx, T, CAPS)
+    else: L.caption(ctx, T, CAPS)
     L.footer(ctx)
     L.fade(ctx, t, dur, fin=0.22 if idx else 0.0, fout=0.22 if idx < len(SC) - 1 else 0.7)
 
