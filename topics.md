@@ -18,6 +18,8 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 - ep14 · 2026-12-23 · Historia real · style ilustrado · El tití león dorado: de ~200 en los 70 (tala y venta como mascotas) a 3.700 en 2014 (reserva Poço das Antas, 146 de zoológicos, corredores), fiebre amarilla 2017-18 → ~2.500, vacuna humana probada en monos 2021 → ~4.800 en 2023 · 2:22 · made as a style test, NOT posted (ready in episodes/ep14/final.mp4 if the owner wants it)
 - ep15 · 2026-12-23 · 5 datos (single animal, little-known) · style 3d · El quokka: la sonrisa es la forma de su cara/jadea para enfriarse, marsupial del tamaño de un gato (<5 kg, trepa árboles), ~10.000 en Rottnest («nido de ratas», explorador holandés 1696), grasa en la cola y agua de las plantas, casi nocturno, quokka selfies/comida humana los enferma, garras y mordidas, prohibido tocar o alimentar, zorros y gatos, especie vulnerable · 1:59 · scheduled 2026-12-24 10:00
 
+- ep16 · 2026-12-24 · Top 5 · style neon · Los súper sentidos (lechuza común: caza a oscuras solo con el oído, orejas a distinta altura, ±1,5°; polilla de la cera: oye hasta 300 kHz, récord, 15× el humano ~20 kHz, probablemente por los murciélagos; ornitorrinco: cierra ojos/orejas/nariz al bucear, ~40.000 electrorreceptores en el pico; elefante africano ~2.000 genes del olfato, récord, >2× perro, 5× humano, elefantes asiáticos eligen la cubeta con más semillas por olor, 180 vs 150; topo de nariz estrellada: tamaño hámster, pantanos de Norteamérica, 22 tentáculos, ~25.000 órganos de Eimer en ~1 cm, come en 120 ms, el mamífero que come más rápido) · 2:31 · scheduled 16:00
+
 ## Pre-scheduled slots (a run for one of these slots makes nothing; see GUIDE section 0, item 3)
 - 2026-12-24 10:00 · ep15 (el quokka, 3d)
 
