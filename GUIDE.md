@@ -7,18 +7,27 @@ The channel owner reads English; write your messages to them in English. Everyth
 ## 0. Set up (fresh session)
 1. Attach this repo with push access (add_repo Mangofake/tiktok-videos, access "push"), clone it, `git checkout videos`.
 2. `pip install --break-system-packages -q cairocffi` if `python3 -c "import cairocffi"` fails. Fonts used: Poppins.
+3. **Is this slot already taken?** Read the "Pre-scheduled slots" section of `topics.md`. If this run's slot (today's date +
+   10:00 or 16:00) is listed there, do NOT make an episode: send the owner one short line ("Today's HH:MM slot already has
+   epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
 ## 0.5 Pick the visual style (cycle)
-Set `"style"` at the top level of script.json and in the topics.md line. Use the next style after the last logged episode's style:
-**neon → ilustrado → neon → ilustrado…** (ep01–ep13 were all neon, so ep14 is ilustrado) (a "3d" style is planned but NOT enabled; never use it).
+Set `"style"` at the top level of script.json and in the topics.md line. Use the next style after the style of the LAST
+line in topics.md: **neon → ilustrado → 3d → neon → ilustrado → 3d…** (ep13 neon, ep14 ilustrado, ep15 3d, so ep16 is neon).
 - **neon**: the original look. Dark glowing backgrounds (`BG`), particles, `label`/`tag` pills, gauges. Lowercase word-by-word captions.
 - **ilustrado**: storybook illustration. Backdrops: `jungle(ctx, T, "sunset"|"day"|"night"|"dusk")`, `studio(ctx, color)` for
   explainer moments, `underwater(ctx, T)`. Halftone texture is built in. Use `pill()` labels (dark box, yellow border),
   props and small story elements (people, tools, maps, eggs, nests…), and give animals texture (`scales()` inside a clip for
   feathers/scales) and big expressive eyes. Change the backdrop or the "camera" (zoom/pan) every 3–5 s. UPPERCASE captions
   with the highlight color are drawn automatically. Good with **story** episodes too: "Historia real: cómo salvaron al…",
-  "El animal que volvió de la extinción…" (a real conservation/science story told in 5 beats).
-In both styles keep the retention playbook, the progress bar and the Animalario outro.
+  "El animal que volvió de la extinción…" (a real conservation/science story told in 5 beats). See `episodes/ep14`.
+- **3d**: real 3D cartoon rendered in C++ on the CPU (Pixar-like soft look, depth of field, shadows): the animal is a 3D
+  character that breathes, blinks, turns its head, smiles, hops, waves, gets scared/angry/sick, in 3D worlds (beach,
+  bushland, night, sunset) plus miniature "diorama" scenes for data (islands, maps). Text layer = one word at a time in
+  the center + pills with ✓/⚠/ℹ icons + big gold numbers. Best for **single-animal** episodes (one character carries the
+  whole video). Workflow in section 5b. See `episodes/ep15` (el quokka).
+In all styles keep the retention playbook and the outro line "Sígueme para más datos". neon/ilustrado also use the progress
+bar and the Animalario outro scene.
 
 ## 1. Pick the topic
 - Read `topics.md`. Never repeat an animal + angle already listed.
@@ -90,7 +99,32 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
   label at y=1340; footer at 1470; keep the bottom 400 px empty (TikTok UI covers it).
 - Outro scene: `lambda ctx, t, T, st: scene_outro(ctx, t, T, st["bg"])`.
 
-## 6. Check, render
+## 5b. 3d style: `episodes/epNN/c3d/scenes.hpp` + `episodes/epNN/overlay.json` (instead of scenes.py)
+- Engine and library: `pipeline/c3d/` (engine from the 3d-animator skill, MIT; keep the LICENSE files). `world.hpp` holds the
+  moods (`MOOD = DAY|GOLD_HR|HOT|DUSK|NIGHT|SUNSET`), sky + shading, the **quokka rig** (`QP` params: pos, face, scale, yaw,
+  tilt, nod, smile, open, brow, lid, hop, squash, armUp, claw, sick, glow, joey…), props (hand, phoneBack, cat, tree, ship,
+  explorer, fox, bush, succulent, grass), worlds (`beach`, `bushland`, `studio`, `island` diorama, `australia` map) and the
+  camera helpers (`Cam`, `shoot`, `kick`). y is up, z points to the camera, units ≈ the quokka is 1.3 tall.
+- **New animal**: copy `quokka()` into a new function in `world.hpp` (e.g. `shoebill(d, QP)`) and reshape it: body/head
+  ellipsoids (`globe`, `ell`), limbs and tails as `path`/`loft` tubes, fur tufts as short `path`s, big glossy eyes (`EYE` +
+  `BRIGHT` highlights), brows/mouth driven by the same QP params so every expression works. Keep it in world.hpp for reuse.
+- `scenes.hpp` defines `void qScene(Stage& d)`: find the scene from `GT` (copy the top of `episodes/ep15/c3d/scenes.hpp`),
+  then one `if` branch per shot using the caption-chunk times `e[i]`. A new shot every 2–5 s; vary distance (close-up face,
+  medium, wide, diorama), mood and camera move (slow push-in/orbit; `kick` on punch words). Light from the camera side
+  (`d.sun` direction with positive z) unless you want a silhouette.
+- `overlay.json`: pills `[scene, from_chunk, to_chunk|null, "TEXT", "ok"|"warn"|"info"]` and big numbers
+  `[scene, from_chunk, to_chunk|null, "TEXT"]` (format in `pipeline/c3d/overlay.py`). One pill per fact; the last one
+  `["outro", 0, null, "SÍGUEME PARA MÁS DATOS", "ok"]`.
+- Stills: `bash pipeline/c3d/render3d.sh episodes/epNN still <one time per shot>` → `episodes/epNN/c3d/still_<T>.png`
+  (≈2 s each). LOOK at every shot: character visible and lit, camera not inside a bush/prop, props readable, no text
+  overlapping. Fix and repeat (it recompiles each time).
+- Render: `bash pipeline/c3d/render3d.sh episodes/epNN` (≈30–45 min for 2:00–2:30). Start it with Bash `run_in_background`
+  and keep checking with `sleep 540` calls until it prints DONE. Never end your turn while it runs (it would be killed).
+  Then make a contact sheet of the result (ffmpeg `fps=1/3,scale=150:-2,tile=10x5`) and look at it before publishing.
+- Publish/schedule as usual (sections 7–8); `git add` the episode's script.json, timeline.json, overlay.json, c3d/scenes.hpp
+  and final.mp4, plus any world.hpp changes. Never add `c3d/render`, stills or tmp files.
+
+## 6. Check, render (neon / ilustrado)
 1. `python3 pipeline/run.py episodes/epNN stills <3-4 busiest global times>` and LOOK at the PNGs (Read tool):
    nothing overlapping, animals recognizable, text readable. Fix and repeat.
 2. `python3 pipeline/run.py episodes/epNN render` → `final.mp4` (≈5–7 min for 2:30). Check the duration is ≥ 150 s. Look at 2–3 frames from it with ffmpeg.

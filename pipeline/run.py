@@ -23,7 +23,7 @@ def draw_frame(ctx, idx, T):
     name, T0, dur, bg, fn = SC[idx]
     t = T - T0
     ctx.save(); fn(ctx, t, T, dict(bg=bg)); ctx.restore()
-    if L.STYLE == "ilustrado": L.caption_ilustrado(ctx, T, CAPS)
+    if L.STYLE in ("ilustrado", "3d"): L.caption_ilustrado(ctx, T, CAPS)
     else: L.caption(ctx, T, CAPS)
     L.footer(ctx)
     L.fade(ctx, t, dur, fin=0.22 if idx else 0.0, fout=0.22 if idx < len(SC) - 1 else 0.7)

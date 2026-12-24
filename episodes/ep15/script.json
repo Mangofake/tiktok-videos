@@ -1,0 +1,462 @@
+{
+ "style": "3d",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este es el animal",
+      "Este es el animal"
+     ],
+     [
+      "más !feliz del mundo.",
+      "más feliz del mundo."
+     ]
+    ],
+    [
+     [
+      "Siempre está *sonriendo.",
+      "Siempre está sonriendo."
+     ]
+    ],
+    [
+     [
+      "Pero si lo *tocas…",
+      "Pero si lo tocas..."
+     ],
+     [
+      "te pueden !multar.",
+      "te pueden multar."
+     ]
+    ],
+    [
+     [
+      "Hoy te cuento la *verdad",
+      "Hoy te cuento la verdad"
+     ],
+     [
+      "detrás de la sonrisa",
+      "detrás de la sonrisa"
+     ],
+     [
+      "del !quokka.",
+      "del quokka."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "quien",
+   "sentences": [
+    [
+     [
+      "Es un *marsupial",
+      "Es un marsupial"
+     ],
+     [
+      "del tamaño de un !gato.",
+      "del tamaño de un gato."
+     ]
+    ],
+    [
+     [
+      "Es pariente de los *canguros,",
+      "Es pariente de los canguros,"
+     ],
+     [
+      "y carga a su bebé",
+      "y carga a su bebé"
+     ],
+     [
+      "en una !bolsa.",
+      "en una bolsa."
+     ]
+    ],
+    [
+     [
+      "Pesa menos de !5 kilos,",
+      "Pesa menos de cinco kilos,"
+     ],
+     [
+      "y aunque parece *torpe…",
+      "y aunque parece torpe..."
+     ],
+     [
+      "puede !trepar árboles",
+      "puede trepar árboles"
+     ],
+     [
+      "para buscar *hojas.",
+      "para buscar hojas."
+     ]
+    ],
+    [
+     [
+      "Vive casi solo en",
+      "Vive casi solo en"
+     ],
+     [
+      "*Australia *Occidental,",
+      "Australia Occidental,"
+     ],
+     [
+      "y la mayoría en una isla",
+      "y la mayoría en una isla"
+     ],
+     [
+      "llamada !Rottnest…",
+      "llamada Rottnest..."
+     ],
+     [
+      "con unos *10.000 quokkas.",
+      "con unos diez mil quokkas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "nombre",
+   "sentences": [
+    [
+     [
+      "Y ese nombre",
+      "Y ese nombre"
+     ],
+     [
+      "tiene su *historia.",
+      "tiene su historia."
+     ]
+    ],
+    [
+     [
+      "En !1696",
+      "En mil seiscientos noventa y seis"
+     ],
+     [
+      "llegó un explorador *holandés,",
+      "llegó un explorador holandés,"
+     ],
+     [
+      "vio a estos animalitos",
+      "vio a estos animalitos"
+     ],
+     [
+      "por todas partes…",
+      "por todas partes..."
+     ],
+     [
+      "y pensó que eran",
+      "y pensó que eran"
+     ],
+     [
+      "!ratas *gigantes.",
+      "ratas gigantes."
+     ]
+    ],
+    [
+     [
+      "Así que la llamó *Rottnest:",
+      "Así que la llamó Rottnest:"
+     ],
+     [
+      "!«nido *de *ratas».",
+      "nido de ratas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "sonrisa",
+   "sentences": [
+    [
+     [
+      "Pero… ¿por qué *sonríe?",
+      "Pero... ¿por qué sonríe?"
+     ]
+    ],
+    [
+     [
+      "La verdad:",
+      "La verdad:"
+     ],
+     [
+      "!no *está *feliz.",
+      "no está feliz."
+     ]
+    ],
+    [
+     [
+      "Esa sonrisa es solo",
+      "Esa sonrisa es solo"
+     ],
+     [
+      "la *forma de su cara.",
+      "la forma de su cara."
+     ]
+    ],
+    [
+     [
+      "Y cuando hace *calor,",
+      "Y cuando hace calor,"
+     ],
+     [
+      "abre la boca y !jadea",
+      "abre la boca y jadea"
+     ],
+     [
+      "para enfriarse…",
+      "para enfriarse..."
+     ],
+     [
+      "y parece que se *ríe.",
+      "y parece que se ríe."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cola",
+   "sentences": [
+    [
+     [
+      "Además tiene",
+      "Además tiene"
+     ],
+     [
+      "un truco *increíble.",
+      "un truco increíble."
+     ]
+    ],
+    [
+     [
+      "Guarda !grasa en su *cola,",
+      "Guarda grasa en su cola,"
+     ],
+     [
+      "como una *reserva de energía.",
+      "como una reserva de energía."
+     ]
+    ],
+    [
+     [
+      "Y saca casi toda",
+      "Y saca casi toda"
+     ],
+     [
+      "su *agua",
+      "su agua"
+     ],
+     [
+      "de las !plantas que come.",
+      "de las plantas que come."
+     ]
+    ],
+    [
+     [
+      "Por eso puede pasar",
+      "Por eso puede pasar"
+     ],
+     [
+      "mucho tiempo",
+      "mucho tiempo"
+     ],
+     [
+      "!sin *beber.",
+      "sin beber."
+     ]
+    ],
+    [
+     [
+      "Y es casi *nocturno:",
+      "Y es casi nocturno:"
+     ],
+     [
+      "de día descansa en la *sombra,",
+      "de día descansa en la sombra,"
+     ],
+     [
+      "y de noche sale a !comer.",
+      "y de noche sale a comer."
+     ]
+    ],
+    [
+     [
+      "Pero lo que pasa",
+      "Pero lo que pasa"
+     ],
+     [
+      "con los *turistas…",
+      "con los turistas..."
+     ],
+     [
+      "es !peor de lo que crees.",
+      "es peor de lo que crees."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "peligro",
+   "sentences": [
+    [
+     [
+      "Todo empieza",
+      "Todo empieza"
+     ],
+     [
+      "con esa !cara.",
+      "con esa cara."
+     ]
+    ],
+    [
+     [
+      "Como se ven tan *tiernos,",
+      "Como se ven tan tiernos,"
+     ],
+     [
+      "miles de turistas",
+      "miles de turistas"
+     ],
+     [
+      "se toman !selfies con ellos…",
+      "se toman selfies con ellos..."
+     ],
+     [
+      "y les dan *comida.",
+      "y les dan comida."
+     ]
+    ],
+    [
+     [
+      "Se volvió *moda en internet:",
+      "Se volvió moda en internet:"
+     ],
+     [
+      "la famosa !«quokka *selfie».",
+      "la famosa quokka selfie."
+     ]
+    ],
+    [
+     [
+      "Y la comida humana",
+      "Y la comida humana"
+     ],
+     [
+      "los !enferma.",
+      "los enferma."
+     ]
+    ],
+    [
+     [
+      "Además, tienen *garras filosas…",
+      "Además, tienen garras filosas..."
+     ],
+     [
+      "y !muerden.",
+      "y muerden."
+     ]
+    ],
+    [
+     [
+      "Cada año, *decenas de personas",
+      "Cada año, decenas de personas"
+     ],
+     [
+      "terminan curándose",
+      "terminan curándose"
+     ],
+     [
+      "una !mordida de quokka.",
+      "una mordida de quokka."
+     ]
+    ],
+    [
+     [
+      "Por eso tocarlos o alimentarlos",
+      "Por eso tocarlos o alimentarlos"
+     ],
+     [
+      "está !prohibido.",
+      "está prohibido."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "zorros",
+   "sentences": [
+    [
+     [
+      "Y fuera de la isla,",
+      "Y fuera de la isla,"
+     ],
+     [
+      "*zorros y *gatos",
+      "zorros y gatos"
+     ],
+     [
+      "traídos por humanos",
+      "traídos por humanos"
+     ],
+     [
+      "los !cazan.",
+      "los cazan."
+     ]
+    ],
+    [
+     [
+      "Hoy el quokka",
+      "Hoy el quokka"
+     ],
+     [
+      "está en la lista de",
+      "está en la lista de"
+     ],
+     [
+      "especies !vulnerables.",
+      "especies vulnerables."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "final",
+   "sentences": [
+    [
+     [
+      "Así que si algún día",
+      "Así que si algún día"
+     ],
+     [
+      "ves uno:",
+      "ves uno:"
+     ],
+     [
+      "*sonríe,",
+      "sonríe,"
+     ],
+     [
+      "tómale una foto *de *lejos…",
+      "tómale una foto de lejos..."
+     ],
+     [
+      "y !déjalo *en *paz.",
+      "y déjalo en paz."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "Sígueme para más *datos.",
+      "Sígueme para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

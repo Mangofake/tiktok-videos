@@ -4,3 +4,8 @@ episodes/*/_*
 episodes/*/still_*.png
 episodes/*/voice.wav
 episodes/*/narration.*
+episodes/*/c3d/render
+episodes/*/c3d/still_*.png
+episodes/*/c3d/*.tmp.mp4
+episodes/*/_*
+episodes/*/still_*.png
