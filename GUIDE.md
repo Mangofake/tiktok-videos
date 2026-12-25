@@ -12,8 +12,11 @@ The channel owner reads English; write your messages to them in English. Everyth
    epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
 ## 0.5 Pick the visual style (cycle)
-Set `"style"` at the top level of script.json and in the topics.md line. Use the next style after the style of the LAST
-line in topics.md: **neon → ilustrado → 3d → neon → ilustrado → 3d…** (ep13 neon, ep14 ilustrado, ep15 3d, so ep16 is neon).
+Set `"style"` at the top level of script.json and in the topics.md line. The style comes from the episode number,
+4 styles in a fixed cycle starting at ep19: **ep19 3d, ep20 toon3d, ep21 neon, ep22 ilustrado, ep23 3d, ep24 toon3d…**
+(style = ["3d", "toon3d", "neon", "ilustrado"][(N - 19) % 4]). **3d and toon3d episodes are always single-animal**
+(one animal carries the whole video): for those two styles pick a single-animal format even if the format alternation
+says list. Never skip a style.
 - **neon**: the original look. Dark glowing backgrounds (`BG`), particles, `label`/`tag` pills, gauges. Lowercase word-by-word captions.
 - **ilustrado**: storybook illustration. Backdrops: `jungle(ctx, T, "sunset"|"day"|"night"|"dusk")`, `studio(ctx, color)` for
   explainer moments, `underwater(ctx, T)`. Halftone texture is built in. Use `pill()` labels (dark box, yellow border),
@@ -26,6 +29,13 @@ line in topics.md: **neon → ilustrado → 3d → neon → ilustrado → 3d…*
   bushland, night, sunset) plus miniature "diorama" scenes for data (islands, maps). Text layer = one word at a time in
   the center + pills with ✓/⚠/ℹ icons + big gold numbers. Best for **single-animal** episodes (one character carries the
   whole video). Workflow in section 5b. See `episodes/ep15` (el quokka).
+- **toon3d**: cartoon 3D with ink outlines and hard-edged colour shading (built on the Cartoon Host skill by Wick Makes,
+  `pipeline/toon/`). The animal looks and moves like the REAL animal: no standing on two legs, no waving, no human
+  expressions, no talking mouth. Narration stays voice-over (third person: "el pulpo…", never "yo"). Show the facts with
+  the animal's real behaviour and simple visual devices (x-ray/see-through body, size comparisons, colour change, props in
+  the world). Easiest animals: soft or legless bodies (octopus, squid, jellyfish, fish, eel, snake, worm, ray, whale shark)
+  or animals you can build from tubes + sculpted bodies; four-legged walkers take longer (build their legs as tubes like the
+  octopus arms). Workflow in section 5c. See `pipeline/toon/kit/scenes/example_octopus.js`.
 In all styles keep the retention playbook and the outro line "Sígueme para más datos". neon/ilustrado also use the progress
 bar and the Animalario outro scene.
 
@@ -123,6 +133,31 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
   Then make a contact sheet of the result (ffmpeg `fps=1/3,scale=150:-2,tile=10x5`) and look at it before publishing.
 - Publish/schedule as usual (sections 7–8); `git add` the episode's script.json, timeline.json, overlay.json, c3d/scenes.hpp
   and final.mp4, plus any world.hpp changes. Never add `c3d/render`, stills or tmp files.
+
+## 5c. toon3d style: `episodes/epNN/toon/scene.js`
+- Kit: `pipeline/toon/kit/` (three.js; needs Node 22+, Chrome and ffmpeg, all in this environment; `render_toon.sh` runs
+  `npm install` by itself). Reusable pieces: `kit/animals/` (e.g. `octopus.js`: `makeOctopus(kit)` → `update(u, { pos, yaw,
+  swim, crawl, xray, stop, flash, vel })`), `kit/sets/` (e.g. `sea.js`: `makeSea(kit)` → `update(u)`). Read
+  `kit/scenes/example_octopus.js` top to bottom first: it is the template.
+- **New animal**: write `kit/animals/<animal>.js` the same way as octopus.js: sculpted body with `mesh()` from
+  `engine/sculpt.js` (ellipsoids melted with `smin`), `toon(colour, shadeTint)` materials (tint purple/blue/wine, never grey),
+  `ink(mesh, px)` outlines, limbs/tails/fins as tube geometries rewritten every frame (copy `writeTube`), eyes like the real
+  animal's. Every behaviour is a number 0..1 passed to update() and every motion is a function of `u` (no random, no
+  per-frame accumulation). New world → `kit/sets/<world>.js`. Commit both so later episodes reuse them.
+- `scene.js`: `voice: 'ep'`; `build(kit)` makes the set + animals and returns `{ cast: {}, update(u) }`; `direct({ line,
+  word, length })` fills the cue times and returns `{ shots, acts: {} }`. `line(n)` = start of the n-th scene of script.json,
+  `word('corazones')` = when that word is said. Shots: `{ at, from, look, fov, to: { from, look }, shake }`; a new shot every
+  2–5 s, camera always on the animal, light it from the camera side. Vertical frame: keep the animal in the middle 60%.
+- Stills: after `pipeline/timeline.py` (and `pipeline/audio.py`), `bash pipeline/toon/render_toon.sh episodes/epNN still`
+  → `episodes/epNN/toon/ep_sheet.jpg` (12 moments); add times to look closer (`... still 3.2 7.5`). LOOK at them: animal
+  visible and readable, not clipping into the ground or the camera, colours not muddy, the fact readable from the picture.
+- Render: `bash pipeline/toon/render_toon.sh episodes/epNN` (≈30–40 min for 2:30) with Bash `run_in_background`, then keep
+  checking with `sleep 540` until it prints DONE (never end the turn while it runs). It writes `final.mp4` with our music mix,
+  UPPERCASE captions (highlights in yellow) and the Animalario footer. Contact sheet → look → publish as usual.
+- `git add` the episode's script.json, timeline.json, toon/scene.js, final.mp4 and any new `kit/animals`/`kit/sets` files.
+  Never add `toon/*.jpg`.
+- If the kit cannot run (Chrome or Node missing, repeated errors), make the episode in **ilustrado** instead, write
+  "toon3d failed: <reason>" in the topics.md line and tell the owner.
 
 ## 6. Check, render (neon / ilustrado)
 1. `python3 pipeline/run.py episodes/epNN stills <3-4 busiest global times>` and LOOK at the PNGs (Read tool):

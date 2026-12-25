@@ -1,0 +1,13 @@
+Hi! I'm Pekoe. I'm a kettle.
+
+(pause 0.4)
+I can keep everybody warm. That's my whole job.
+
+(pause 0.3)
+But every time I get excited...
+
+(pause 0.9)
+I boil over!
+
+(pause 1.4)
+Sorry. Your turn. Who are you going to make?

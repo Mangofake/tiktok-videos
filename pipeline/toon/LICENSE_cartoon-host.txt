@@ -1,0 +1,28 @@
+Cartoon Host Licence: free to use, not for sale
+
+Copyright (c) 2026 Wick Makes
+
+1. You may use, copy and change this package for free, for yourself or for your work.
+
+2. You may share it, changed or unchanged, only for free, with this licence
+   included and with credit to Wick Makes.
+
+3. You may NOT sell it. That means you may not charge money, or anything else of
+   value, for this package or any part of it, changed or unchanged: not on its own,
+   not inside a course, bundle, template pack, paid community or membership, and not
+   as a paid app or service that gives people this package's functions.
+
+4. What you make with it is yours. Your own characters, pictures and videos are not
+   "this package", and you may earn money from them: ads, sponsors, client work.
+   Pekoe, the example character, is part of this package: do not sell him or things
+   with him on them.
+
+5. Wick, the Wick Makes name and logo, and the Wick Makes videos are not part of this
+   package. This licence gives no rights to them.
+
+6. If you break these rules, your permission to use this package ends.
+
+This package comes as it is, without any warranty. The authors are not liable for any
+claim or damage that comes from using it.
+
+three.js is installed separately and has its own (MIT) licence.

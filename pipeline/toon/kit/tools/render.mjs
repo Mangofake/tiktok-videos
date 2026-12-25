@@ -1,0 +1,20 @@
+// node tools/render.mjs <scene> [--size 1920x1080] [--fps 24]   -> out/<scene>.mp4 with the voice, and out/<scene>.srt captions
+import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { KIT, serve, openFilm, readArgs, readSize, fail, has } from './lib.mjs';
+const a = readArgs({ size: '', fps: '' }), scene = a._[0], fps = +(a.fps ?? 24), size = readSize(a.size, '1920x1080'); if (!scene) fail('Which scene? For example: npm run render -- hello'); if (!(fps > 0 && fps <= 60)) fail('--fps is a number up to 60'); if (!has('ffmpeg')) fail('ffmpeg is missing. Run: npm run check');
+const out = path.join(KIT, 'out'), file = path.join(out, scene + '.mp4'), part = path.join(out, scene + '.part.mp4'); fs.mkdirSync(out, { recursive: true });
+let take; const server = await serve({ onPost: (url, data) => take(+url.slice(1), data) }), film = await openFilm(server, scene, size).catch(e => { server.close(); fail(e.message); });
+try {
+  const length = await film.run('__film.length'), voice = await film.run('({ audio: __film.voice.audio, lines: __film.voice.lines })'), total = Math.round(length * fps), t0 = Date.now(), sound = voice.audio && path.join(KIT, 'voice', voice.audio);
+  if (sound && !fs.existsSync(sound)) throw new Error('The voice file is missing: ' + sound);
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', ...(sound ? ['-i', sound, '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000'] : []), '-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-movflags', '+faststart', '-t', String(total / fps), part], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const done = new Promise((ok, no) => ff.on('close', c => c ? no(new Error('ffmpeg stopped with an error')) : ok())); done.catch(() => {}); ff.stdin.on('error', () => {});
+  const early = new Map(); let next = 0;
+  take = async (n, data) => { early.set(n, data); while (early.has(next)) { const d = early.get(next); early.delete(next++); if (!ff.stdin.write(d)) await Promise.race([new Promise(r => ff.stdin.once('drain', r)), done]); if (next % (fps * 2) === 0) console.log(`${next}/${total} frames, ${(next / ((Date.now() - t0) / 1000)).toFixed(1)} per second`); } };
+  // the page draws a frame and sends it as a JPEG while it draws the next one
+  await film.run(`(async () => { const O = [0, 1].map(() => new OffscreenCanvas(${size.width}, ${size.height})), X = O.map(o => o.getContext('2d', { alpha: false })), wait = [0, 0]; for (let n = 0; n < ${total}; n++) { const i = n % 2; await wait[i]; __film.frame(n / ${fps}); X[i].drawImage(__film.canvas, 0, 0); wait[i] = O[i].convertToBlob({ type: 'image/jpeg', quality: 0.95 }).then(b => fetch('/' + n, { method: 'POST', body: b })).then(r => { if (!r.ok) throw new Error('frame ' + n); }); wait[i].catch(() => {}); } await Promise.all(wait); })()`);
+  if (next !== total) throw new Error(`Only ${next} of ${total} frames arrived`); ff.stdin.end(); await done; fs.renameSync(part, file);
+  const stamp = t => new Date(Math.round(t * 1000)).toISOString().slice(11, 23).replace('.', ','), rows = []; // captions: up to 8 words, breaking at punctuation
+  for (const l of voice.lines) { let g = []; for (const w of l.words) { g.push(w); if (g.length >= 8 || (/[.?!,]$/.test(w[0]) && g.length >= 3)) { rows.push(g); g = []; } } if (g.length) rows.push(g); }
+  if (rows.length) fs.writeFileSync(path.join(out, scene + '.srt'), rows.map((g, i) => `${i + 1}\n${stamp(g[0][1])} --> ${stamp(g.at(-1)[2])}\n${g.map(w => w[0]).join(' ')}\n`).join('\n'));
+  console.log(`Done: ${path.relative(process.cwd(), file)}, ${(total / fps).toFixed(1)} s, ${total} frames in ${Math.round((Date.now() - t0) / 1000)} s`);
+} catch (e) { console.error(e.message); process.exitCode = 1; } finally { await film.close(); server.close(); }

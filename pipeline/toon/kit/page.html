@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Preview</title>
+<style>body{margin:0;background:#1b1420;overflow:hidden;color:#fff;font:14px system-ui,sans-serif}canvas{display:block}#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:#1b1420e6}#bar[hidden]{display:none}#bar input{flex:1}#bar button{font:inherit;padding:6px 14px}#error{white-space:pre-wrap;padding:24px;font-size:16px}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head>
+<body><div id="bar" hidden><button id="play">Play</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time"><span id="time"></span></div>
+<script type="module">
+// ?scene=hello [&play] [&w=1920&h=1080]. The tools drive window.__film; people use the bar.
+const q = new URLSearchParams(location.search), name = q.get('scene') ?? 'hello';
+try {
+  if (!/^[\w-]+$/.test(name)) throw new Error('Bad scene name');
+  if (!(await fetch(`./scenes/${name}.js`)).ok) throw new Error(`There is no scene scenes/${name}.js`);
+  const { stage } = await import('./engine/stage.js'), module = await import(`./scenes/${name}.js`), size = { width: +(q.get('w') ?? innerWidth), height: +(q.get('h') ?? innerHeight) }, film = await stage(module.default, size); film.labels = module.LABELS; film.frame(0); window.__film = film;
+  if (q.has('play')) {
+    const $ = id => document.getElementById(id), audio = film.voice.audio ? new Audio('voice/' + film.voice.audio) : null; let on = false, u = 0, t0 = 0; $('bar').hidden = false; $('seek').max = film.length;
+    const show = () => { film.frame(u); $('seek').value = u; $('time').textContent = `${u.toFixed(2)} / ${film.length.toFixed(2)} s`; }, stop = () => { on = false; audio?.pause(); $('play').textContent = 'Play'; };
+    $('play').onclick = () => { if (on) return stop(); if (u >= film.length - 0.05) u = 0; on = true; $('play').textContent = 'Pause'; t0 = performance.now() - u * 1000; if (audio && u < audio.duration) { audio.currentTime = u; audio.play(); } requestAnimationFrame(function tick(now) { if (!on) return; u = Math.min(film.length, (now - t0) / 1000); show(); u >= film.length ? stop() : requestAnimationFrame(tick); }); };
+    $('seek').oninput = e => { stop(); u = +e.target.value; show(); }; show();
+  }
+} catch (e) { window.__error = e.message + '\n' + (e.stack ?? ''); const d = document.createElement('div'); d.id = 'error'; d.textContent = window.__error; document.body.prepend(d); }
+</script></body></html>
