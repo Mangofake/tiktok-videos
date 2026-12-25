@@ -4030,3 +4030,343 @@ def penguin_huddle(ctx, cx, y, T, n_rows=4, per_row=7, s=0.28, a=1.0, warm=0.0, 
         for i in range(m):
             xx = cx + (i - (m - 1) / 2) * spread * sc / s * 0.55
             emperor_penguin(ctx, xx, yy, sc, T, a=a, flip=(i + r) % 3 == 0, phase=i * 1.3 + r, look=0.3 * math.sin(T + i))
+
+# ================================================================ ep18: migraciones (monarch, humpback, leatherback, godwit, arctic tern, world map)
+MONARCH = dict(orange=(240, 128, 30), vein=(24, 16, 14), spot=(255, 250, 240), body=(30, 22, 20))
+
+def monarch(ctx, x, y, s, T, a=1.0, flap=1.0, ang=0.0, pal=MONARCH, rest=0.0):
+    """Monarch butterfly seen from above-front. (x, y) = body centre; wingspan ~400*s.
+    flap 0..1 = flapping speed; rest 0..1 folds the wings up (perched, seen side-on)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.push_group()
+    k = 0.35 + 0.65 * abs(math.cos(T * 9 * flap)) if flap > 0 else 1.0
+    k = lerp(k, 0.18, rest)
+    for side in (-1, 1):
+        ctx.save(); ctx.scale(side * k, 1)
+        def fore():
+            ctx.move_to(4, -10); ctx.curve_to(60, -120, 170, -150, 200, -120); ctx.curve_to(200, -60, 150, -10, 6, 4); ctx.close_path()
+        def hind():
+            ctx.move_to(4, 4); ctx.curve_to(120, 0, 170, 50, 150, 110); ctx.curve_to(110, 150, 40, 120, 4, 30); ctx.close_path()
+        for shape in (hind, fore):
+            g = cairo.RadialGradient(60, -20, 10, 60, -20, 200); g.add_color_stop_rgba(0, *rgb(mul(pal["orange"], 1.1))); g.add_color_stop_rgba(1, *rgb(mul(pal["orange"], 0.8)))
+            shape(); ctx.set_source(g); ctx.fill()
+            shape(); ctx.set_source_rgba(*rgb(pal["vein"])); ctx.set_line_width(14); ctx.stroke()
+        ctx.set_source_rgba(*rgb(pal["vein"])); ctx.set_line_width(6)
+        for (ax, ay) in ((150, -120), (175, -95), (120, -40), (80, -20)): ctx.move_to(10, -4); ctx.curve_to(ax * 0.4, ay * 0.5, ax * 0.7, ay * 0.8, ax, ay); ctx.stroke()
+        for (ax, ay) in ((130, 90), (95, 115), (60, 110), (140, 50)): ctx.move_to(8, 10); ctx.line_to(ax, ay); ctx.stroke()
+        # black tip with white dots
+        ctx.save(); fore(); ctx.clip(); ctx.set_source_rgba(*rgb(pal["vein"])); ctx.arc(200, -130, 70, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+        ctx.set_source_rgba(*rgb(pal["spot"]))
+        for (dx, dy, r) in ((176, -120, 7), (160, -136, 5), (190, -104, 5), (150, -110, 4), (196, -84, 4)): ctx.arc(dx, dy, r, 0, 2 * math.pi); ctx.fill()
+        for i in range(6):
+            q = i / 5; ctx.arc(lerp(140, 40, q), lerp(112, 128, q) - 10 * math.sin(q * 3), 4, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+    # body, head, antennae
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 0, 20, 12, 70); ctx.fill(); ctx.arc(0, -56, 14, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["spot"], 0.8))
+    for i in range(4): ctx.arc(-5 + 10 * (i % 2), -40 + i * 10, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); ctx.set_line_width(4)
+    for sd in (-1, 1):
+        ctx.move_to(sd * 4, -66); ctx.curve_to(sd * 20, -110, sd * 30, -130, sd * 40, -140); ctx.stroke()
+        ctx.arc(sd * 40, -140, 6, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def humpback(ctx, x, y, s, T, a=1.0, flip=False, col=(52, 60, 76), belly=(214, 220, 228)):
+    """Humpback whale swimming, facing right. (x, y) = body centre; ~900*s long.
+    Stocky dark body, pale throat grooves, very long white-edged pectoral fins, knobbly head."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 12 * math.sin(T * 0.9)); ctx.scale(-s if flip else s, s); ctx.rotate(0.03 * math.sin(T * 0.9)); ctx.push_group()
+    f = math.sin(T * 1.5)
+    ctx.set_source_rgba(*rgb(mul(col, 0.85)))
+    ctx.move_to(-200, -50); ctx.curve_to(-300, -40, -360, -10 + 18 * f, -400, 0 + 30 * f); ctx.line_to(-400, 20 + 30 * f); ctx.curve_to(-350, 40, -290, 50, -200, 55); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(-410, 10 + 30 * f); ctx.rotate(0.25 * f)
+    for sd in (-1, 1):
+        ctx.move_to(0, 0); ctx.curve_to(-20, sd * 50, -70, sd * 110, -40, sd * 140); ctx.curve_to(-20, sd * 100, 10, sd * 40, 16, 0); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # far pectoral fin
+    ctx.save(); ctx.translate(170, 60); ctx.rotate(0.9 + 0.15 * math.sin(T * 1.2 + 1))
+    ctx.set_source_rgba(*rgb(mul(col, 0.7))); _ellipse(ctx, 0, 140, 26, 150); ctx.fill(); ctx.restore()
+    def body():
+        ctx.move_to(-210, -55); ctx.curve_to(-80, -130, 200, -140, 340, -90)
+        ctx.curve_to(430, -60, 470, -20, 470, 10); ctx.curve_to(460, 60, 380, 110, 240, 120)
+        ctx.curve_to(60, 130, -100, 100, -210, 55); ctx.close_path()
+    g = cairo.LinearGradient(0, -140, 0, 120); g.add_color_stop_rgba(0, *rgb(mul(col, 1.25))); g.add_color_stop_rgba(1, *rgb(mul(col, 0.75)))
+    body(); ctx.set_source(g); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    ctx.set_source_rgba(*rgb(belly, 0.9)); ctx.move_to(470, 20); ctx.curve_to(400, 80, 250, 120, 60, 130); ctx.line_to(60, 200); ctx.line_to(480, 200); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.8), 0.6)); ctx.set_line_width(3)
+    for k in range(5):
+        yy = 60 + k * 14
+        ctx.move_to(450 - k * 18, yy - 10); ctx.curve_to(380, yy + 10, 260, yy + 18, 120 + k * 20, yy + 20); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.25)
+    for (bx, by) in ((440, -30), (420, -46), (395, -60), (430, -10), (370, -74)): ctx.arc(bx, by, 7, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(0.03, 0.04, 0.06, 0.8); ctx.set_line_width(5); ctx.move_to(468, 14); ctx.curve_to(420, 30, 340, 40, 290, 30); ctx.stroke()
+    ctx.set_source_rgba(0.02, 0.02, 0.03, 1); ctx.arc(280, 14, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(283, 11, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.9))); ctx.move_to(-90, -96); ctx.curve_to(-110, -126, -130, -130, -146, -124); ctx.curve_to(-130, -104, -122, -92, -110, -86); ctx.close_path(); ctx.fill()
+    # near pectoral fin: long, white-edged
+    ctx.save(); ctx.translate(200, 70); ctx.rotate(0.5 + 0.2 * math.sin(T * 1.2))
+    ctx.set_source_rgba(*rgb(belly)); _ellipse(ctx, 0, 150, 30, 165); ctx.fill()
+    ctx.set_source_rgba(*rgb(col)); _ellipse(ctx, 8, 150, 22, 158); ctx.fill(); ctx.restore()
+    ctx.set_source_rgba(1, 1, 1, 0.14); _ellipse(ctx, 120, -110, 220, 14, -0.05); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def whale_fluke(ctx, x, y, s, a=1.0, col=(40, 44, 54), pattern=(235, 238, 242), seed=5):
+    """Humpback tail seen from behind (the 'fingerprint' photo-ID view). (x, y) = stock base; ~600*s wide."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.push_group()
+    def fl():
+        ctx.move_to(0, 0); ctx.curve_to(-60, -40, -200, -60, -300, -40); ctx.curve_to(-280, -10, -240, 10, -200, 6)
+        for i in range(6): ctx.line_to(-170 + i * 30, 14 + 8 * (i % 2))
+        ctx.curve_to(-20, 20, -8, 30, 0, 50); ctx.curve_to(8, 30, 20, 20, 30, 20)
+        for i in range(6): ctx.line_to(30 + i * 30, 14 + 8 * (i % 2))
+        ctx.line_to(200, 6); ctx.curve_to(240, 10, 280, -10, 300, -40); ctx.curve_to(200, -60, 60, -40, 0, 0); ctx.close_path()
+    fl(); ctx.set_source_rgba(*rgb(col)); ctx.fill()
+    ctx.save(); fl(); ctx.clip(); r = random.Random(seed)
+    ctx.set_source_rgba(*rgb(pattern))
+    for sd in (-1, 1):
+        _ellipse(ctx, sd * 140, -10, 100, 22, sd * 0.1); ctx.fill()
+        for _ in range(7): ctx.arc(sd * r.uniform(40, 260), r.uniform(-40, 14), r.uniform(5, 16), 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(*rgb(col)); ctx.move_to(-30, 50); ctx.curve_to(-30, 160, -40, 260, -60, 330); ctx.line_to(60, 330); ctx.curve_to(40, 260, 30, 160, 30, 50); ctx.close_path(); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+LEATHER = dict(shell=(44, 48, 56), ridge=(150, 160, 176), skin=(56, 62, 72), dot=(205, 214, 228))
+
+def leatherback(ctx, x, y, s, T, a=1.0, flip=False, pal=LEATHER):
+    """Leatherback sea turtle swimming, side view facing right. (x, y) = shell centre; ~620*s long.
+    Long teardrop leathery shell with ridges, white speckles, huge front flippers, pinkish head spot."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 8 * math.sin(T * 1.1)); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = math.sin(T * 1.8)
+    def flipper(px, py, ang, L, w, far):
+        ctx.save(); ctx.translate(px, py); ctx.rotate(ang)
+        ctx.set_source_rgba(*rgb(mul(pal["skin"], 0.7 if far else 1.0)))
+        ctx.move_to(0, -w / 2); ctx.curve_to(L * 0.4, -w, L * 0.9, -w * 0.3, L, 0); ctx.curve_to(L * 0.8, w * 0.3, L * 0.3, w * 0.7, 0, w / 2); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*rgb(pal["dot"], 0.5 if far else 0.8))
+        r = random.Random(int(L))
+        for _ in range(10): ctx.arc(r.uniform(10, L * 0.85), r.uniform(-w * 0.3, w * 0.3), r.uniform(2, 4), 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+    flipper(140, 10, 2.3 + 0.5 * ph, 300, 70, True)
+    flipper(-180, 20, 2.6 - 0.3 * ph, 120, 50, True)
+    # head
+    ctx.set_source_rgba(*rgb(pal["skin"])); ctx.move_to(200, -30); ctx.curve_to(260, -60, 330, -50, 340, -10); ctx.curve_to(340, 20, 300, 34, 230, 30); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.85, 0.55, 0.6, 0.9); _ellipse(ctx, 280, -44, 14, 7); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["dot"])); r = random.Random(3)
+    for _ in range(12): ctx.arc(r.uniform(220, 330), r.uniform(-36, 20), r.uniform(2, 4), 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.02, 0.02, 0.03, 1); ctx.arc(306, -20, 8, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(309, -23, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.02, 0.02, 0.03, 0.8); ctx.set_line_width(3); ctx.move_to(338, 4); ctx.curve_to(320, 14, 300, 14, 284, 10); ctx.stroke()
+    # shell: teardrop pointing back
+    def shell():
+        ctx.move_to(230, 0); ctx.curve_to(220, -100, 80, -130, -60, -100); ctx.curve_to(-200, -70, -300, -20, -340, 10)
+        ctx.curve_to(-280, 40, -100, 50, 40, 46); ctx.curve_to(160, 44, 230, 30, 230, 0); ctx.close_path()
+    g = cairo.LinearGradient(0, -130, 0, 50); g.add_color_stop_rgba(0, *rgb(mul(pal["shell"], 1.5))); g.add_color_stop_rgba(1, *rgb(mul(pal["shell"], 0.8)))
+    shell(); ctx.set_source(g); ctx.fill()
+    ctx.save(); shell(); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["ridge"], 0.55)); ctx.set_line_width(5)
+    for k, off in enumerate((-90, -55, -20, 15)):
+        ctx.move_to(220, off * 0.3 - 6); ctx.curve_to(100, off - 10, -100, off * 0.8 + 10, -330, 10); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["dot"], 0.55)); r = random.Random(8)
+    for _ in range(45): ctx.arc(r.uniform(-300, 220), r.uniform(-110, 40), r.uniform(1.5, 3.5), 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(1, 1, 1, 0.12); _ellipse(ctx, -10, -96, 170, 12, 0.08); ctx.fill()
+    flipper(-150, 30, 2.4 - 0.3 * ph, 130, 52, False)
+    flipper(150, 20, 2.0 + 0.6 * ph, 330, 80, False)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def jelly_small(ctx, x, y, s, T, a=1.0, col=(240, 170, 220)):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 6 * math.sin(T * 2 + x)); ctx.scale(s, s)
+    p = 1 + 0.08 * math.sin(T * 3 + x)
+    glow(ctx, 0, 0, 90, col, 0.3 * a)
+    ctx.set_source_rgba(*rgb(col, 0.75 * a)); ctx.move_to(-50 * p, 0); ctx.curve_to(-50 * p, -60, 50 * p, -60, 50 * p, 0); ctx.close_path(); ctx.fill()
+    ctx.set_line_width(4); ctx.set_source_rgba(*rgb(col, 0.6 * a))
+    for i in range(5):
+        xx = -36 + i * 18; ctx.move_to(xx, 0); ctx.curve_to(xx + 8 * math.sin(T * 3 + i), 40, xx - 8 * math.sin(T * 3 + i), 80, xx, 110); ctx.stroke()
+    ctx.restore()
+
+GODWIT = dict(back=(150, 118, 84), edge=(96, 72, 50), breast=(214, 176, 132), bill=(220, 140, 110), tip=(40, 30, 26), leg=(50, 46, 44))
+
+def godwit(ctx, x, y, s, T, a=1.0, flap=1.0, ang=0.0, fly=1.0, pal=GODWIT, flip=False, fat=0.0):
+    """Bar-tailed godwit, side view facing right. (x, y) = body centre; ~360*s long incl. bill.
+    fly 1 = in flight (long pointed wings), 0 = standing on long legs. fat 0..1 plumps the body."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(-s if flip else s, s); ctx.push_group()
+    fl = math.sin(T * 7 * flap) if fly > 0 else 0
+    def wing(far):
+        c = mul(pal["back"], 0.7 if far else 1.0)
+        tipy = (-150 if far else -170) * fl * fly + (40 if fly > 0 else 0) * (1 - abs(fl)) * 0
+        ctx.set_source_rgba(*rgb(c))
+        if fly > 0:
+            ctx.move_to(30, -12); ctx.curve_to(0, -20 + tipy * 0.4, -80, tipy * 0.8, -150, tipy + 10); ctx.curve_to(-90, tipy * 0.5 + 20, -40, 10, -20, 6); ctx.close_path(); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["edge"], 0.8)); ctx.move_to(-150, tipy + 10); ctx.line_to(-110, tipy * 0.75 + 14); ctx.line_to(-90, tipy * 0.6 + 20); ctx.close_path(); ctx.fill()
+        else:
+            ctx.move_to(40, -20); ctx.curve_to(0, -30, -80, -20, -120, 0); ctx.curve_to(-60, 10, 0, 10, 40, -2); ctx.close_path(); ctx.fill()
+    if fly > 0: wing(True)
+    if fly <= 0:
+        ctx.set_source_rgba(*rgb(pal["leg"])); ctx.set_line_width(5)
+        for dx in (-6, 10): ctx.move_to(dx, 30); ctx.line_to(dx + 4, 120); ctx.line_to(dx + 26, 124); ctx.stroke()
+    else:
+        ctx.set_source_rgba(*rgb(pal["leg"])); ctx.set_line_width(4); ctx.move_to(-60, 14); ctx.line_to(-130, 22); ctx.stroke()
+    bw = 1 + 0.25 * fat
+    ctx.set_source_rgba(*rgb(pal["edge"])); ctx.move_to(-70, -6); ctx.line_to(-120, -2); ctx.line_to(-116, 14); ctx.line_to(-70, 10); ctx.close_path(); ctx.fill()
+    g = cairo.LinearGradient(0, -40, 0, 40); g.add_color_stop_rgba(0, *rgb(pal["back"])); g.add_color_stop_rgba(0.5, *rgb(pal["breast"])); g.add_color_stop_rgba(1, *rgb(mul(pal["breast"], 1.1)))
+    ctx.set_source(g); _ellipse(ctx, 0, 4, 85 * bw, 34 * bw); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["edge"], 0.6)); ctx.set_line_width(3)
+    for i in range(6): ctx.move_to(-50 + i * 14, -20 * bw); ctx.line_to(-44 + i * 14, -12 * bw); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["breast"])); ctx.arc(76, -22, 24, 0, 2 * math.pi); ctx.fill()
+    ctx.move_to(50, -24); ctx.curve_to(60, -10, 70, 10, 60, 20); ctx.line_to(30, 10); ctx.close_path(); ctx.fill()
+    # long, slightly upturned bill
+    ctx.set_source_rgba(*rgb(pal["bill"])); ctx.move_to(94, -28); ctx.curve_to(150, -30, 200, -38, 236, -50); ctx.line_to(238, -46); ctx.curve_to(200, -30, 150, -18, 96, -16); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["tip"])); ctx.move_to(200, -40); ctx.curve_to(220, -44, 230, -48, 238, -50); ctx.line_to(238, -46); ctx.curve_to(226, -40, 214, -36, 200, -32); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.95, 0.92, 0.85, 1); ctx.set_line_width(3); ctx.move_to(64, -36); ctx.line_to(96, -32); ctx.stroke()
+    ctx.set_source_rgba(0.03, 0.03, 0.03, 1); ctx.arc(82, -28, 5.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(84, -30, 1.8, 0, 2 * math.pi); ctx.fill()
+    wing(False)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+TERN = dict(grey=(200, 208, 220), white=(250, 250, 252), cap=(20, 20, 24), bill=(222, 40, 40), tip=(150, 156, 170))
+
+def arctic_tern(ctx, x, y, s, T, a=1.0, flap=1.0, ang=0.0, pal=TERN, flip=False, fly=1.0):
+    """Arctic tern, side view facing right. (x, y) = body centre; ~400*s wingspan-ish.
+    White body, pale grey wings with dark tips, black cap, blood-red bill and legs, long forked tail streamers."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(-s if flip else s, s); ctx.push_group()
+    fl = math.sin(T * 6 * flap) if fly > 0 else 0
+    def wing(far):
+        ty = (-180 if far else -200) * fl
+        ctx.set_source_rgba(*rgb(mul(pal["grey"], 0.75 if far else 1.0)))
+        if fly > 0:
+            ctx.move_to(30, -10); ctx.curve_to(0, -10 + ty * 0.5, -40, ty * 0.9, -110, ty + 20 * abs(fl) + 8); ctx.curve_to(-60, ty * 0.5 + 20, -30, 8, -20, 6); ctx.close_path(); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["tip"], 1.0 if not far else 0.7)); ctx.set_line_width(5); ctx.move_to(-110, ty + 20 * abs(fl) + 8); ctx.line_to(-60, ty * 0.6 + 14); ctx.stroke()
+        else:
+            ctx.move_to(40, -14); ctx.curve_to(0, -24, -90, -16, -150, -6); ctx.curve_to(-80, 6, 0, 8, 40, 0); ctx.close_path(); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["tip"])); ctx.move_to(-150, -6); ctx.line_to(-100, -12); ctx.line_to(-100, 2); ctx.close_path(); ctx.fill()
+    if fly > 0: wing(True)
+    if fly <= 0:
+        ctx.set_source_rgba(*rgb(pal["bill"])); ctx.set_line_width(5)
+        for dx in (-4, 10): ctx.move_to(dx, 22); ctx.line_to(dx + 2, 46); ctx.line_to(dx + 16, 48); ctx.stroke()
+    # tail streamers
+    ctx.set_source_rgba(*rgb(pal["white"]))
+    for k, dy in enumerate((-4, 10)):
+        ctx.move_to(-50, -2); ctx.curve_to(-100, dy - 2, -150, dy + 4 * math.sin(T * 4 + k), -190, dy * 1.6 + 6 * math.sin(T * 4 + k)); ctx.line_to(-60, 10); ctx.close_path(); ctx.fill()
+    g = cairo.LinearGradient(0, -30, 0, 30); g.add_color_stop_rgba(0, *rgb(pal["grey"])); g.add_color_stop_rgba(0.5, *rgb(pal["white"])); g.add_color_stop_rgba(1, *rgb(pal["white"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 2, 72, 24); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["white"])); ctx.arc(64, -14, 20, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["cap"])); ctx.arc(64, -16, 21, math.pi * 1.0, math.pi * 2.05); ctx.close_path(); ctx.fill()
+    ctx.move_to(44, -16); ctx.curve_to(44, -6, 56, -4, 86, -12); ctx.line_to(84, -18); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["bill"])); ctx.move_to(82, -18); ctx.line_to(130, -10); ctx.line_to(82, -6); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(72, -18, 1.8, 0, 2 * math.pi); ctx.fill()
+    wing(False)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+# --- crude equirectangular world map (lon, lat) polygons, good enough for migration routes
+WORLD = [
+    [(-168, 66), (-156, 71), (-128, 70), (-95, 72), (-80, 73), (-62, 66), (-56, 52), (-66, 45), (-75, 38), (-81, 31), (-80, 25), (-84, 30), (-97, 27),
+     (-97, 21), (-87, 21), (-83, 15), (-78, 8), (-86, 12), (-92, 15), (-105, 20), (-112, 29), (-117, 33), (-124, 40), (-124, 48), (-133, 57), (-152, 59), (-166, 60)],
+    [(-78, 8), (-72, 12), (-61, 10), (-50, 2), (-35, -6), (-39, -15), (-48, -26), (-58, -36), (-66, -46), (-69, -55), (-74, -50), (-73, -37), (-71, -18), (-81, -6), (-78, 2)],
+    [(-52, 60), (-44, 60), (-20, 70), (-22, 82), (-60, 82), (-72, 78), (-56, 70)],
+    [(-10, 36), (-9, 43), (-2, 44), (-5, 48), (5, 53), (8, 57), (5, 62), (14, 68), (25, 71), (40, 67), (60, 70), (80, 73), (105, 77), (140, 72), (170, 70), (180, 66),
+     (170, 60), (160, 53), (142, 47), (130, 42), (122, 31), (120, 23), (108, 21), (105, 10), (100, 14), (98, 8), (93, 20), (88, 22), (80, 15), (77, 8), (72, 20),
+     (62, 25), (57, 26), (52, 18), (44, 12), (35, 28), (32, 31), (36, 36), (27, 37), (22, 40), (12, 44), (16, 38), (8, 44), (0, 39)],
+    [(-17, 15), (-17, 21), (-10, 30), (-6, 36), (10, 37), (20, 31), (32, 31), (35, 28), (43, 12), (51, 12), (40, -2), (40, -15), (35, -24), (32, -29), (20, -35), (17, -29),
+     (12, -18), (13, -6), (9, 4), (-8, 5), (-14, 10)],
+    [(44, -12), (50, -15), (49, -25), (44, -24)],
+    [(114, -22), (122, -18), (130, -12), (137, -12), (142, -11), (146, -19), (153, -26), (150, -37), (140, -38), (131, -31), (116, -35), (114, -26)],
+    [(145, -41), (148, -41), (148, -43), (146, -43.6)],
+    [(95, 5), (105, -6), (115, -8), (120, -9), (131, -3), (141, -3), (150, -10), (141, -9), (132, -1), (119, 0), (110, 2), (104, 1)],
+    [(130, 31), (135, 34), (141, 41), (141, 45), (139, 38)],
+    [(-180, -78), (-140, -75), (-100, -72), (-60, -64), (-58, -70), (-20, -72), (20, -69), (60, -67), (100, -65), (140, -66), (170, -70), (180, -78), (180, -90), (-180, -90)],
+    [(167, -44), (174, -41), (178, -38), (173, -35), (171, -45)],
+    [(-6, 50), (-3, 58), (2, 52)],
+]
+
+def world_map(ctx, x0, y0, w, h, a=1.0, lon0=0.0, land=(70, 90, 120), sea=(14, 26, 44), border=None, grid=True):
+    """Draw a rounded world-map card; returns proj(lon, lat) -> (x, y). lon0 shifts the centre longitude (e.g. 160 for a Pacific view)."""
+    def proj(lon, lat):
+        L = ((lon - lon0 + 180) % 360) - 180
+        return x0 + (L + 180) / 360 * w, y0 + (90 - lat) / 180 * h
+    if a <= 0: return proj
+    ctx.save(); rrect(ctx, x0, y0, w, h, 26); ctx.clip()
+    ctx.set_source_rgba(*rgb(sea, 0.95 * a)); ctx.paint()
+    if grid:
+        ctx.set_source_rgba(1, 1, 1, 0.06 * a); ctx.set_line_width(2)
+        for lat in range(-60, 61, 30): yy = proj(0, lat)[1]; ctx.move_to(x0, yy); ctx.line_to(x0 + w, yy); ctx.stroke()
+        for lon in range(-180, 181, 30): xx = x0 + (lon + 180) / 360 * w; ctx.move_to(xx, y0); ctx.line_to(xx, y0 + h); ctx.stroke()
+    ctx.set_source_rgba(*rgb(land, a))
+    for poly in WORLD:
+        pts = [(x0 + (lo - lon0 + 180) / 360 * w, y0 + (90 - la) / 180 * h) for lo, la in poly]
+        for shift in (-w, 0, w):
+            ctx.move_to(pts[0][0] + shift, pts[0][1])
+            for px, py in pts[1:]: ctx.line_to(px + shift, py)
+            ctx.close_path(); ctx.fill()
+    ctx.restore()
+    if border:
+        ctx.set_source_rgba(*rgb(border, a)); ctx.set_line_width(5); rrect(ctx, x0, y0, w, h, 26); ctx.stroke()
+    return proj
+
+def route(ctx, pts, k, col, a=1.0, width=8, dash=False):
+    """Draw a smooth route through screen points up to fraction k (0..1); returns the head point and direction angle."""
+    if a <= 0 or k <= 0: return pts[0], 0.0
+    # sample a Catmull-Rom spline
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    samp = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for j in range(20):
+            t = j / 20; t2, t3 = t * t, t * t * t
+            samp.append(tuple(0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3) for c in (0, 1)))
+    samp.append(pts[-1])
+    n = max(2, int(len(samp) * clamp(k)))
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for lw, al in ((width * 3, 0.18), (width, 1.0)):
+        ctx.set_source_rgba(*rgb(col, a * al)); ctx.set_line_width(lw)
+        if dash and lw == width: ctx.set_dash([18, 14])
+        ctx.move_to(*samp[0]); [ctx.line_to(*p) for p in samp[1:n]]; ctx.stroke(); ctx.set_dash([])
+    hx, hy = samp[n - 1]; px, py = samp[max(0, n - 2)]
+    return (hx, hy), math.atan2(hy - py, hx - px)
+
+def map_pin(ctx, x, y, col, a=1.0, label=None, below=False, T=0.0):
+    if a <= 0: return
+    glow(ctx, x, y, 50, col, 0.5 * a)
+    ctx.set_source_rgba(*rgb(col, a)); ctx.arc(x, y, 12, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(x, y, 5, 0, 2 * math.pi); ctx.fill()
+    if label:
+        font(ctx, 30, True); w = tw(ctx, label) + 28
+        yy = y + 26 if below else y - 66
+        xx = clamp(x - w / 2, 70, W - 70 - w)
+        ctx.set_source_rgba(0.05, 0.06, 0.1, 0.85 * a); rrect(ctx, xx, yy, w, 44, 22); ctx.fill()
+        ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(3); rrect(ctx, xx, yy, w, 44, 22); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(xx + 14, yy + 32); ctx.show_text(label)
+
+def moon_ball(ctx, x, y, r, a=1.0):
+    if a <= 0: return
+    glow(ctx, x, y, r * 2.4, (210, 220, 240), 0.35 * a)
+    g = cairo.RadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.add_color_stop_rgba(0, 0.95, 0.95, 0.97, a); g.add_color_stop_rgba(1, 0.6, 0.62, 0.68, a)
+    ctx.set_source(g); ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.5, 0.52, 0.58, 0.6 * a)
+    for (dx, dy, rr) in ((-0.3, -0.2, 0.18), (0.25, 0.3, 0.14), (0.35, -0.3, 0.1), (-0.1, 0.45, 0.08)): ctx.arc(x + dx * r, y + dy * r, rr * r, 0, 2 * math.pi); ctx.fill()
+
+def globe(ctx, x, y, R, T, a=1.0, spin=0.0):
+    """Small Earth with drifting continents (front view)."""
+    if a <= 0: return
+    glow(ctx, x, y, R * 1.4, (120, 180, 255), 0.35 * a)
+    g = cairo.RadialGradient(x - R * 0.3, y - R * 0.3, R * 0.1, x, y, R); g.add_color_stop_rgba(0, 0.25, 0.55, 0.9, a); g.add_color_stop_rgba(1, 0.05, 0.18, 0.45, a)
+    ctx.set_source(g); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.fill()
+    ctx.save(); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.clip()
+    ctx.set_source_rgba(0.35, 0.62, 0.32, a)
+    for poly in WORLD:
+        pts = []
+        vis = False
+        for lo, la in poly:
+            l = math.radians(lo + spin); p = math.radians(la)
+            z = math.cos(p) * math.cos(l)
+            if z > 0: vis = True
+            pts.append((x + R * math.cos(p) * math.sin(l), y - R * math.sin(p), z))
+        if not vis: continue
+        ctx.move_to(pts[0][0], pts[0][1]); [ctx.line_to(px, py) for px, py, _ in pts[1:]]; ctx.close_path(); ctx.fill()
+    ctx.restore()
+    s = cairo.RadialGradient(x + R * 0.4, y + R * 0.4, R * 0.2, x, y, R * 1.05); s.add_color_stop_rgba(0, 0, 0, 0, 0); s.add_color_stop_rgba(1, 0, 0, 0, 0.45 * a)
+    ctx.set_source(s); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.fill()

@@ -1,0 +1,872 @@
+{
+ "style": "neon",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un pájaro",
+      "Hay un pájaro"
+     ],
+     [
+      "de *100 *gramos",
+      "de cien gramos"
+     ],
+     [
+      "que viaja",
+      "que viaja"
+     ],
+     [
+      "más que *nadie.",
+      "más que nadie."
+     ]
+    ],
+    [
+     [
+      "Cada año",
+      "Cada año"
+     ],
+     [
+      "da *casi",
+      "da casi"
+     ],
+     [
+      "dos *vueltas",
+      "dos vueltas"
+     ],
+     [
+      "al !mundo.",
+      "al mundo."
+     ]
+    ],
+    [
+     [
+      "Hoy:",
+      "Hoy:"
+     ],
+     [
+      "las *5 *migraciones",
+      "las cinco migraciones"
+     ],
+     [
+      "más *épicas",
+      "más épicas"
+     ],
+     [
+      "del reino animal.",
+      "del reino animal."
+     ]
+    ],
+    [
+     [
+      "Y la número *uno",
+      "Y la número uno"
+     ],
+     [
+      "te va a",
+      "te va a"
+     ],
+     [
+      "*volar",
+      "volar"
+     ],
+     [
+      "la cabeza.",
+      "la cabeza."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "monarca",
+   "sentences": [
+    [
+     [
+      "Número *cinco:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "la !mariposa monarca.",
+      "la mariposa monarca."
+     ]
+    ],
+    [
+     [
+      "Pesa",
+      "Pesa"
+     ],
+     [
+      "medio *gramo,",
+      "medio gramo,"
+     ],
+     [
+      "menos que un *clip.",
+      "menos que un clip."
+     ]
+    ],
+    [
+     [
+      "Y aun así",
+      "Y aun así"
+     ],
+     [
+      "vuela hasta",
+      "vuela hasta"
+     ],
+     [
+      "*4.800 *km",
+      "cuatro mil ochocientos kilómetros,"
+     ],
+     [
+      "de Canadá",
+      "de Canadá"
+     ],
+     [
+      "hasta *México.",
+      "hasta México."
+     ]
+    ],
+    [
+     [
+      "Pasa el invierno",
+      "Pasa el invierno"
+     ],
+     [
+      "en los bosques",
+      "en los bosques"
+     ],
+     [
+      "de *Michoacán,",
+      "de Michoacán,"
+     ],
+     [
+      "con *millones",
+      "con millones"
+     ],
+     [
+      "de mariposas",
+      "de mariposas"
+     ],
+     [
+      "colgadas",
+      "colgadas"
+     ],
+     [
+      "de los *árboles.",
+      "de los árboles."
+     ]
+    ],
+    [
+     [
+      "Una monarca normal",
+      "Una monarca normal"
+     ],
+     [
+      "vive",
+      "vive"
+     ],
+     [
+      "unas *semanas.",
+      "unas semanas."
+     ]
+    ],
+    [
+     [
+      "Pero la generación",
+      "Pero la generación"
+     ],
+     [
+      "que *migra",
+      "que migra"
+     ],
+     [
+      "vive",
+      "vive"
+     ],
+     [
+      "hasta *8 *meses.",
+      "hasta ocho meses."
+     ]
+    ],
+    [
+     [
+      "Y lo más loco:",
+      "Y lo más loco:"
+     ],
+     [
+      "ninguna",
+      "ninguna"
+     ],
+     [
+      "ha hecho",
+      "ha hecho"
+     ],
+     [
+      "el viaje *antes.",
+      "el viaje antes."
+     ]
+    ],
+    [
+     [
+      "Lo hicieron",
+      "Lo hicieron"
+     ],
+     [
+      "sus *bisabuelas.",
+      "sus bisabuelas."
+     ]
+    ],
+    [
+     [
+      "Pero la número *cuatro",
+      "Pero la número cuatro"
+     ],
+     [
+      "cruzó",
+      "cruzó"
+     ],
+     [
+      "*tres *océanos.",
+      "tres océanos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ballena",
+   "sentences": [
+    [
+     [
+      "Número *cuatro:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "la !ballena jorobada.",
+      "la ballena jorobada."
+     ]
+    ],
+    [
+     [
+      "En *2013",
+      "En dos mil trece"
+     ],
+     [
+      "fotografiaron",
+      "fotografiaron"
+     ],
+     [
+      "a un macho",
+      "a un macho"
+     ],
+     [
+      "en *Colombia.",
+      "en Colombia."
+     ]
+    ],
+    [
+     [
+      "En *2022",
+      "En dos mil veintidós"
+     ],
+     [
+      "lo vieron",
+      "lo vieron"
+     ],
+     [
+      "otra vez…",
+      "otra vez…"
+     ],
+     [
+      "en *Zanzíbar,",
+      "en Zanzíbar,"
+     ],
+     [
+      "África.",
+      "África."
+     ]
+    ],
+    [
+     [
+      "Su cola",
+      "Su cola"
+     ],
+     [
+      "era como",
+      "era como"
+     ],
+     [
+      "una *huella *digital:",
+      "una huella digital:"
+     ],
+     [
+      "era la *misma ballena.",
+      "era la misma ballena."
+     ]
+    ],
+    [
+     [
+      "Viajó",
+      "Viajó"
+     ],
+     [
+      "al menos",
+      "al menos"
+     ],
+     [
+      "*13.000 *km,",
+      "trece mil kilómetros,"
+     ],
+     [
+      "por el *Pacífico,",
+      "por el Pacífico,"
+     ],
+     [
+      "el *Atlántico",
+      "el Atlántico"
+     ],
+     [
+      "y el *Índico.",
+      "y el Índico."
+     ]
+    ],
+    [
+     [
+      "El récord",
+      "El récord"
+     ],
+     [
+      "de su especie.",
+      "de su especie."
+     ]
+    ],
+    [
+     [
+      "¿Y por qué",
+      "¿Y por qué"
+     ],
+     [
+      "tanto viaje?",
+      "tanto viaje?"
+     ]
+    ],
+    [
+     [
+      "Los científicos",
+      "Los científicos"
+     ],
+     [
+      "creen",
+      "creen"
+     ],
+     [
+      "que buscaba",
+      "que buscaba"
+     ],
+     [
+      "*pareja.",
+      "pareja."
+     ]
+    ],
+    [
+     [
+      "Pero la número *tres",
+      "Pero la número tres"
+     ],
+     [
+      "nadó",
+      "nadó"
+     ],
+     [
+      "casi la *mitad",
+      "casi la mitad"
+     ],
+     [
+      "del planeta.",
+      "del planeta."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tortuga",
+   "sentences": [
+    [
+     [
+      "Número *tres:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "la !tortuga laúd.",
+      "la tortuga laúd."
+     ]
+    ],
+    [
+     [
+      "Es la tortuga",
+      "Es la tortuga"
+     ],
+     [
+      "más *grande",
+      "más grande"
+     ],
+     [
+      "del mundo:",
+      "del mundo:"
+     ],
+     [
+      "puede pesar",
+      "puede pesar"
+     ],
+     [
+      "más de *500 *kilos.",
+      "más de quinientos kilos."
+     ]
+    ],
+    [
+     [
+      "Bucea",
+      "Bucea"
+     ],
+     [
+      "a más de",
+      "a más de"
+     ],
+     [
+      "*1.000 *metros",
+      "mil metros"
+     ],
+     [
+      "buscando *medusas.",
+      "buscando medusas."
+     ]
+    ],
+    [
+     [
+      "En *2008,",
+      "En dos mil ocho,"
+     ],
+     [
+      "científicos",
+      "científicos"
+     ],
+     [
+      "siguieron",
+      "siguieron"
+     ],
+     [
+      "a una tortuga laúd",
+      "a una tortuga laúd"
+     ],
+     [
+      "con *satélite.",
+      "con satélite."
+     ]
+    ],
+    [
+     [
+      "Salió",
+      "Salió"
+     ],
+     [
+      "de *Indonesia…",
+      "de Indonesia…"
+     ]
+    ],
+    [
+     [
+      "y llegó",
+      "y llegó"
+     ],
+     [
+      "hasta *Oregón,",
+      "hasta Oregón,"
+     ],
+     [
+      "en Estados Unidos.",
+      "en Estados Unidos."
+     ]
+    ],
+    [
+     [
+      "*20.558 *km",
+      "Veinte mil quinientos cincuenta y ocho kilómetros"
+     ],
+     [
+      "en *647 *días.",
+      "en seiscientos cuarenta y siete días."
+     ]
+    ],
+    [
+     [
+      "Es la migración",
+      "Es la migración"
+     ],
+     [
+      "más larga",
+      "más larga"
+     ],
+     [
+      "de un *reptil.",
+      "de un reptil."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "porque la número *dos",
+      "porque la número dos"
+     ],
+     [
+      "lo hace",
+      "lo hace"
+     ],
+     [
+      "*sin *parar.",
+      "sin parar."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "aguja",
+   "sentences": [
+    [
+     [
+      "Número *dos:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "la !aguja colipinta.",
+      "la aguja colipinta."
+     ]
+    ],
+    [
+     [
+      "En *2022,",
+      "En dos mil veintidós,"
+     ],
+     [
+      "una de *5 *meses",
+      "una de cinco meses"
+     ],
+     [
+      "salió",
+      "salió"
+     ],
+     [
+      "de *Alaska.",
+      "de Alaska."
+     ]
+    ],
+    [
+     [
+      "Voló",
+      "Voló"
+     ],
+     [
+      "*11 *días",
+      "once días"
+     ],
+     [
+      "sin *parar",
+      "sin parar"
+     ],
+     [
+      "hasta *Tasmania,",
+      "hasta Tasmania,"
+     ],
+     [
+      "en Australia.",
+      "en Australia."
+     ]
+    ],
+    [
+     [
+      "*13.560 *km",
+      "Trece mil quinientos sesenta kilómetros."
+     ]
+    ],
+    [
+     [
+      "Sin *comer,",
+      "Sin comer,"
+     ],
+     [
+      "sin *beber",
+      "sin beber"
+     ],
+     [
+      "y sin *aterrizar",
+      "y sin aterrizar"
+     ],
+     [
+      "ni una vez.",
+      "ni una vez."
+     ]
+    ],
+    [
+     [
+      "Es el *récord mundial",
+      "Es el récord mundial"
+     ],
+     [
+      "de vuelo *sin *escalas",
+      "de vuelo sin escalas"
+     ],
+     [
+      "de un ave.",
+      "de un ave."
+     ]
+    ],
+    [
+     [
+      "¿Su truco?",
+      "¿Su truco?"
+     ],
+     [
+      "Antes del viaje,",
+      "Antes del viaje,"
+     ],
+     [
+      "sus órganos *digestivos",
+      "sus órganos digestivos"
+     ],
+     [
+      "se *encogen.",
+      "se encogen."
+     ]
+    ],
+    [
+     [
+      "Así pesa *menos",
+      "Así pesa menos"
+     ],
+     [
+      "y vuela",
+      "y vuela"
+     ],
+     [
+      "con pura *grasa.",
+      "con pura grasa."
+     ]
+    ],
+    [
+     [
+      "Pero nadie",
+      "Pero nadie"
+     ],
+     [
+      "viaja más",
+      "viaja más"
+     ],
+     [
+      "que la número *uno.",
+      "que la número uno."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "charran",
+   "sentences": [
+    [
+     [
+      "Número *uno:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el !charrán ártico.",
+      "el charrán ártico."
+     ]
+    ],
+    [
+     [
+      "Pesa",
+      "Pesa"
+     ],
+     [
+      "unos *100 *gramos,",
+      "unos cien gramos,"
+     ],
+     [
+      "como una *barra",
+      "como una barra"
+     ],
+     [
+      "de chocolate.",
+      "de chocolate."
+     ]
+    ],
+    [
+     [
+      "Cada año",
+      "Cada año"
+     ],
+     [
+      "vuela",
+      "vuela"
+     ],
+     [
+      "del *Ártico",
+      "del Ártico"
+     ],
+     [
+      "a la *Antártida…",
+      "a la Antártida…"
+     ],
+     [
+      "y de *regreso.",
+      "y de regreso."
+     ]
+    ],
+    [
+     [
+      "En promedio,",
+      "En promedio,"
+     ],
+     [
+      "unos *70.900 *km",
+      "unos setenta mil novecientos kilómetros"
+     ],
+     [
+      "al año.",
+      "al año."
+     ]
+    ],
+    [
+     [
+      "Es la *migración",
+      "Es la migración"
+     ],
+     [
+      "más *larga",
+      "más larga"
+     ],
+     [
+      "de cualquier animal.",
+      "de cualquier animal."
+     ]
+    ],
+    [
+     [
+      "Y puede vivir",
+      "Y puede vivir"
+     ],
+     [
+      "*30 *años.",
+      "treinta años."
+     ]
+    ],
+    [
+     [
+      "En toda su vida",
+      "En toda su vida"
+     ],
+     [
+      "recorre",
+      "recorre"
+     ],
+     [
+      "unos *2,4 *millones",
+      "unos dos coma cuatro millones"
+     ],
+     [
+      "de km.",
+      "de kilómetros."
+     ]
+    ],
+    [
+     [
+      "Eso es como",
+      "Eso es como"
+     ],
+     [
+      "ir a la *Luna",
+      "ir a la Luna"
+     ],
+     [
+      "y *volver…",
+      "y volver…"
+     ],
+     [
+      "*tres *veces.",
+      "tres veces."
+     ]
+    ],
+    [
+     [
+      "Y como persigue",
+      "Y como persigue"
+     ],
+     [
+      "el verano",
+      "el verano"
+     ],
+     [
+      "en los dos polos,",
+      "en los dos polos,"
+     ],
+     [
+      "ve más luz del *sol",
+      "ve más luz del sol"
+     ],
+     [
+      "que *ningún otro animal.",
+      "que ningún otro animal."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál de estos",
+      "¿Cuál de estos"
+     ],
+     [
+      "viajes",
+      "viajes"
+     ],
+     [
+      "te *sorprendió más?",
+      "te sorprendió más?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
