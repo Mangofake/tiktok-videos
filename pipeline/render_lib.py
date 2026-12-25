@@ -3788,3 +3788,245 @@ def dna_icon(ctx, x, y, h, T, a=1.0, col=(120, 220, 160)):
         ctx.set_source_rgba(*rgb(col, 0.5 * a)); ctx.set_line_width(4); ctx.move_to(x1, yy); ctx.line_to(x2, yy); ctx.stroke()
         for xx, d in ((x1, cos(ph)), (x2, -cos(ph))):
             ctx.set_source_rgba(*rgb(mul(col, 0.8 + 0.3 * d), a)); ctx.arc(xx, yy, 8 + 2 * d, 0, 2 * pi); ctx.fill()
+
+# ---------------------------------------------------------------- ep17 (ilustrado): emperor penguin, chick, egg, Antarctica backdrop, space props
+EMP = dict(back=(34, 38, 52), back_hi=(70, 78, 100), belly=(248, 246, 238), belly_d=(206, 208, 214), chest=(252, 224, 140),
+           ear=(250, 176, 40), beak=(30, 30, 36), beak_stripe=(244, 140, 70), foot=(50, 46, 50), eye=(14, 12, 16))
+
+def emperor_penguin(ctx, x, y, s, T, a=1.0, flip=False, waddle=0.0, look=0.0, egg=0.0, beak_open=0.0, ang=0.0,
+                    flap=0.0, thin=0.0, blink=True, phase=0.0, pal=EMP):
+    """Emperor penguin, 3/4 side view facing right (flip=True faces left). (x, y) = feet; ~420*s tall.
+    waddle 0..1 walk rock; egg 0..1 shows the egg on the feet under the belly fold; ang rotates the whole bird
+    (use ~1.45 for a swimming dive pose); flap 0..1 flippers out; thin 0..1 narrows the body (fasting)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    rock = waddle * 0.09 * math.sin(T * 7 + phase)
+    ctx.rotate(rock + ang)
+    if ang: ctx.translate(0, 0)
+    bob = 3 * math.sin(T * 2 + phase) * (1 - waddle) + waddle * 6 * abs(math.sin(T * 7 + phase))
+    ctx.translate(0, -bob)
+    wf = 1 - 0.18 * thin
+    # feet
+    for k, fx in enumerate((-30, 32)):
+        lift = waddle * max(0, math.sin(T * 7 + phase + k * math.pi)) * 10
+        ctx.set_source_rgba(*rgb(pal["foot"], a)); _ellipse(ctx, fx + 22, -6 - lift, 42, 12); ctx.fill()
+    # body silhouette (back colour)
+    def body(scale=1.0):
+        ctx.move_to(-20 * wf, 0)
+        ctx.curve_to(-150 * wf, -10, -150 * wf, -230, -95 * wf, -320)
+        ctx.curve_to(-70, -370, -40, -410, 10, -410)
+        ctx.curve_to(70, -410, 90, -360, 80, -320)
+        ctx.curve_to(120 * wf, -240, 125 * wf, -40, 40 * wf, 0); ctx.close_path()
+    g = cairo.LinearGradient(-150, 0, 120, 0); g.add_color_stop_rgba(0, *rgb(pal["back"], a)); g.add_color_stop_rgba(1, *rgb(pal["back_hi"], a))
+    body(); ctx.set_source(g); ctx.fill()
+    # white belly (front side)
+    ctx.save(); body(); ctx.clip()
+    gb = cairo.LinearGradient(0, -330, 0, 0); gb.add_color_stop_rgba(0, *rgb(pal["chest"], a)); gb.add_color_stop_rgba(0.35, *rgb(pal["belly"], a)); gb.add_color_stop_rgba(1, *rgb(pal["belly_d"], a))
+    ctx.set_source(gb); ctx.move_to(-60 * wf, 0); ctx.curve_to(-70 * wf, -120, -40, -260, 30, -300)
+    ctx.curve_to(80, -300, 140, -200, 140, 0); ctx.close_path(); ctx.fill_preserve()
+    ctx.clip()
+    scales(ctx, -40, -260, 140, -20, 14, mul(pal["belly_d"], 0.95), a=0.35 * a)
+    ctx.restore()
+    # egg on feet + belly fold
+    if egg > 0:
+        ge = cairo.RadialGradient(40, -44, 4, 50, -30, 48); ge.add_color_stop_rgba(0, 1, 1, 0.98, a * egg); ge.add_color_stop_rgba(1, 0.78, 0.8, 0.86, a * egg)
+        ctx.set_source(ge); _ellipse(ctx, 52, -30, 34, 28); ctx.fill()
+        ctx.set_source_rgba(0.45, 0.48, 0.56, 0.8 * a * egg); ctx.set_line_width(3); _ellipse(ctx, 52, -30, 34, 28); ctx.stroke()
+        # belly fold drooping over the top of the egg
+        ctx.set_source_rgba(*rgb(pal["belly_d"], a * egg)); ctx.move_to(0, -66); ctx.curve_to(40, -50, 80, -52, 104, -66)
+        ctx.curve_to(96, -44, 70, -36, 52, -40); ctx.curve_to(30, -38, 10, -48, 0, -66); ctx.close_path(); ctx.fill()
+    # flipper
+    fa = -0.15 - 0.9 * flap + 0.06 * math.sin(T * 3 + phase)
+    ctx.save(); ctx.translate(-40, -250); ctx.rotate(fa)
+    ctx.set_source_rgba(*rgb(mul(pal["back"], 0.8), a)); ctx.move_to(0, 0); ctx.curve_to(-40, 40, -40, 140, -20, 190)
+    ctx.curve_to(0, 140, 25, 60, 20, 0); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # head
+    ctx.save(); ctx.translate(20, -350); ctx.rotate(0.12 * look)
+    ctx.set_source_rgba(*rgb(pal["back"], a)); _ellipse(ctx, 0, 0, 72, 64); ctx.fill()
+    # ear patch
+    # ear patch: comma shape from behind the eye down the side of the neck, fading into the chest
+    ge = cairo.LinearGradient(0, 10, 0, 110); ge.add_color_stop_rgba(0, *rgb(pal["ear"], a)); ge.add_color_stop_rgba(1, *rgb(pal["chest"], 0.0))
+    ctx.set_source(ge); ctx.move_to(-30, 10); ctx.curve_to(-50, 30, -40, 80, 0, 110); ctx.curve_to(20, 80, 10, 40, -4, 14); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["ear"], a)); ctx.move_to(-28, 12); ctx.curve_to(-40, 30, -30, 60, -8, 70); ctx.curve_to(0, 50, -4, 26, -10, 12); ctx.close_path(); ctx.fill()
+    # beak: long, slightly down-curved, with orange stripe
+    bo = 0.25 * beak_open
+    ctx.set_source_rgba(*rgb(pal["beak"], a)); ctx.move_to(50, -18); ctx.curve_to(110, -22, 150, -4, 170, 18); ctx.curve_to(130, 6, 90, 6, 52, 10); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.translate(52, 8); ctx.rotate(bo)
+    ctx.set_source_rgba(*rgb(pal["beak"], a)); ctx.move_to(0, 0); ctx.curve_to(40, 0, 90, 8, 116, 12); ctx.curve_to(80, 18, 30, 20, 0, 14); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["beak_stripe"], a)); ctx.move_to(4, 4); ctx.curve_to(30, 4, 60, 8, 80, 12); ctx.curve_to(55, 14, 25, 14, 4, 12); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # eye
+    bl = 1.0
+    if blink:
+        ph = (T * 0.37 + phase * 0.13) % 1.0
+        if ph < 0.03: bl = 0.1
+    ctx.set_source_rgba(1, 1, 1, a); _ellipse(ctx, 26, -12, 15, 16 * bl); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"], a)); _ellipse(ctx, 30, -11, 10, 11 * bl); ctx.fill()
+    if bl > 0.5: ctx.set_source_rgba(1, 1, 1, 0.95 * a); ctx.arc(34, -16, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.restore()
+
+def penguin_chick(ctx, x, y, s, T, a=1.0, flip=False, beg=0.0, phase=0.0):
+    """Fluffy grey chick with black head and white face mask. (x, y) = feet; ~230*s tall. beg 0..1 lifts the head, beak open."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 2 * math.sin(T * 3 + phase)); ctx.scale(-s if flip else s, s)
+    ctx.set_source_rgba(0.2, 0.19, 0.2, a); _ellipse(ctx, -20, -4, 26, 8); ctx.fill(); _ellipse(ctx, 26, -4, 26, 8); ctx.fill()
+    g = cairo.RadialGradient(-20, -110, 10, 0, -90, 130); g.add_color_stop_rgba(0, 0.86, 0.86, 0.88, a); g.add_color_stop_rgba(1, 0.58, 0.6, 0.64, a)
+    ctx.set_source(g); _ellipse(ctx, 0, -85, 82, 88); ctx.fill()
+    _fur(ctx, 0, -85, 76, 80, (120, 122, 130), n=70, seed=9, L=14, a=0.5 * a)
+    for sx in (-1, 1):
+        ctx.set_source_rgba(0.62, 0.64, 0.68, a); _ellipse(ctx, sx * 70, -90, 18, 46, sx * 0.3); ctx.fill()
+    ctx.save(); ctx.translate(6, -185 - 14 * beg); ctx.rotate(-0.35 * beg)
+    ctx.set_source_rgba(0.12, 0.12, 0.15, a); _ellipse(ctx, 0, 0, 62, 56); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); _ellipse(ctx, 6, 12, 44, 36); ctx.fill()
+    ctx.set_source_rgba(0.12, 0.12, 0.15, a); _ellipse(ctx, 12, 0, 10, 11); ctx.fill(); _ellipse(ctx, -16, 2, 10, 11); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(15, -4, 3.5, 0, 2 * math.pi); ctx.fill(); ctx.arc(-13, -2, 3.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.15, 0.15, 0.18, a); ctx.move_to(-4, 22); ctx.line_to(32, 26 - 8 * beg); ctx.line_to(-2, 32); ctx.close_path(); ctx.fill()
+    if beg > 0: ctx.move_to(-2, 32); ctx.line_to(30, 36 + 10 * beg); ctx.line_to(-2, 38); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(1, 0.6, 0.6, 0.0); ctx.restore()
+
+def penguin_egg(ctx, x, y, s, a=1.0, crack=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3))
+    g = cairo.RadialGradient(-20, -40, 5, 0, -10, 110); g.add_color_stop_rgba(0, 1, 1, 0.98, a); g.add_color_stop_rgba(1, 0.8, 0.82, 0.86, a)
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 70, 92); ctx.fill()
+    if crack > 0:
+        ctx.set_source_rgba(0.3, 0.3, 0.35, a); ctx.set_line_width(5)
+        ctx.move_to(-60, -10); ctx.line_to(-30, -30); ctx.line_to(-5, 0); ctx.line_to(20, -28); ctx.line_to(60 * crack, -5); ctx.stroke()
+    ctx.restore()
+
+ANT = {
+    "day":   dict(sky=((90, 170, 230), (200, 232, 248), (150, 205, 240)), mtn=(214, 230, 244), ice=(236, 244, 252), sea=(40, 110, 170)),
+    "dusk":  dict(sky=((60, 50, 110), (250, 170, 140), (190, 110, 140)), mtn=(190, 170, 200), ice=(232, 214, 226), sea=(70, 70, 130)),
+    "night": dict(sky=((8, 14, 40), (30, 60, 90), (14, 30, 60)), mtn=(70, 90, 130), ice=(140, 165, 200), sea=(20, 40, 70)),
+    "storm": dict(sky=((90, 100, 120), (180, 190, 205), (140, 150, 168)), mtn=(170, 180, 196), ice=(214, 222, 234), sea=(70, 90, 110)),
+}
+
+def antarctica(ctx, T, mood="day", y=1150, sea=False, snow=0.0, wind=0.0, aurora=None):
+    """Storybook Antarctica: sky, dotted sun/moon, far icy mountains, icebergs, snow plain (from y), halftone.
+    snow 0..1 falling flakes; wind 0..1 sideways blizzard streaks; sea=True puts open water at the horizon."""
+    th = ANT.get(mood, ANT["day"])
+    sky(ctx, th["sky"][0], th["sky"][2], mid=th["sky"][1])
+    if mood == "night":
+        r = random.Random(31)
+        for i in range(90):
+            ctx.set_source_rgba(1, 1, 1, 0.4 + 0.4 * math.sin(T * 2 + i)); ctx.arc(r.uniform(0, W), r.uniform(0, 900), r.uniform(1, 3), 0, 2 * math.pi); ctx.fill()
+        if aurora is None: aurora = 1.0
+    if aurora:
+        for k, col in enumerate(((90, 240, 170), (120, 200, 255))):
+            ctx.move_to(-50, 380 + k * 80)
+            for xx in range(-50, W + 60, 40):
+                ctx.line_to(xx, 380 + k * 80 + 60 * math.sin(xx * 0.006 + T * 0.5 + k) + 30 * math.sin(xx * 0.017 - T * 0.7))
+            ctx.set_source_rgba(*rgb(col, 0.25 * aurora)); ctx.set_line_width(90 - 30 * k); ctx.stroke()
+    if mood in ("day", "dusk"):
+        sun(ctx, W * 0.76 if mood == "day" else W / 2, 560 if mood == "day" else 860, 100 if mood == "day" else 170,
+            col=(255, 244, 190) if mood == "day" else (255, 200, 130))
+    elif mood == "night":
+        sun(ctx, W * 0.22, 520, 70, col=(236, 236, 214))
+    # far mountains
+    ctx.move_to(0, y)
+    r = random.Random(7); xx = 0
+    pts = [(0, y - 120)]
+    while xx < W + 100:
+        xx += r.uniform(90, 170); pts.append((xx, y - r.uniform(110, 300)))
+    for p in pts: ctx.line_to(*p)
+    ctx.line_to(W + 100, y); ctx.close_path(); ctx.set_source_rgba(*rgb(th["mtn"])); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(th["mtn"], 0.85)))
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]; ctx.move_to(px, py); ctx.line_to(px + 40, py + 120); ctx.line_to(px + 10, y); ctx.line_to(px - 10, py + 60); ctx.close_path(); ctx.fill()
+    halftone(ctx, a=0.10, cell=14)
+    if sea:
+        ctx.set_source_rgba(*rgb(th["sea"])); ctx.rectangle(0, y - 30, W, 40); ctx.fill()
+        for bx, bw, bh in ((180, 140, 70), (820, 200, 110)):
+            ctx.set_source_rgba(*rgb(th["ice"])); ctx.move_to(bx - bw / 2, y - 20); ctx.line_to(bx - bw / 3, y - 20 - bh); ctx.line_to(bx + bw / 4, y - 20 - bh * 1.1); ctx.line_to(bx + bw / 2, y - 20); ctx.close_path(); ctx.fill()
+            ctx.set_source_rgba(*rgb(mul(th["ice"], 0.82))); ctx.move_to(bx + bw / 4, y - 20 - bh * 1.1); ctx.line_to(bx + bw / 2, y - 20); ctx.line_to(bx + bw / 8, y - 20); ctx.close_path(); ctx.fill()
+    # snow plain
+    g = cairo.LinearGradient(0, y, 0, H); g.add_color_stop_rgba(0, *rgb(th["ice"])); g.add_color_stop_rgba(1, *rgb(mul(th["ice"], 0.78)))
+    ctx.set_source(g); ctx.move_to(0, y)
+    for xx in range(0, W + 41, 40): ctx.line_to(xx, y + 8 * math.sin(xx * 0.01))
+    ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(th["ice"], 0.88))); 
+    for k in range(5): _ellipse(ctx, 120 + k * 230, y + 160 + 60 * (k % 2), 160, 18); ctx.fill()
+    halftone(ctx, a=0.10, cell=10, col=(60, 80, 120), y0=y, y1=H)
+    if snow > 0:
+        r = random.Random(5)
+        for i in range(int(70 * snow)):
+            sx = (r.uniform(0, W) + T * (30 + 500 * wind) * r.uniform(0.6, 1.2)) % W
+            sy = (r.uniform(0, H) + T * r.uniform(60, 140)) % H
+            snowflake(ctx, sx, sy, r.uniform(5, 12), a=0.8, rot=T + i)
+    if wind > 0:
+        r = random.Random(6)
+        for i in range(int(40 * wind)):
+            L = r.uniform(80, 260); sx = (r.uniform(0, W + L) + T * r.uniform(900, 1500)) % (W + L) - L; sy = r.uniform(250, 1500)
+            ctx.set_source_rgba(1, 1, 1, 0.45 * wind); ctx.set_line_width(r.uniform(2, 5)); ctx.move_to(sx, sy); ctx.line_to(sx + L, sy + L * 0.08); ctx.stroke()
+    v = cairo.RadialGradient(W / 2, H * 0.42, 420, W / 2, H * 0.42, 1250)
+    v.add_color_stop_rgba(0, 0, 0, 0, 0); v.add_color_stop_rgba(1, 0, 0, 0, 0.45); ctx.set_source(v); ctx.paint()
+
+def space_bg(ctx, T):
+    sky(ctx, (4, 6, 20), (10, 16, 44), mid=(6, 10, 30))
+    r = random.Random(41)
+    for i in range(140):
+        ctx.set_source_rgba(1, 1, 1, 0.35 + 0.35 * math.sin(T * 1.7 + i)); ctx.arc(r.uniform(0, W), r.uniform(0, H), r.uniform(0.8, 2.6), 0, 2 * math.pi); ctx.fill()
+    halftone(ctx, a=0.12, cell=12, col=(0, 0, 0))
+
+def earth_south(ctx, x, y, R, T, a=1.0):
+    """Globe seen from below: oceans, white Antarctica at the centre-bottom."""
+    glow(ctx, x, y, R * 1.3, (120, 180, 255), 0.35 * a)
+    g = cairo.RadialGradient(x - R * 0.3, y - R * 0.3, R * 0.1, x, y, R); g.add_color_stop_rgba(0, 0.25, 0.55, 0.9, a); g.add_color_stop_rgba(1, 0.05, 0.18, 0.45, a)
+    ctx.set_source(g); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.fill()
+    ctx.save(); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.clip()
+    ctx.set_source_rgba(0.97, 0.98, 1, a); ctx.move_to(x - R * 0.55, y + R * 0.1)
+    pts = [(-0.4, -0.12), (-0.15, -0.22), (0.1, -0.18), (0.38, -0.05), (0.52, 0.12), (0.4, 0.38), (0.1, 0.48), (-0.25, 0.42), (-0.5, 0.3)]
+    for px, py in pts: ctx.line_to(x + R * px, y + R * py)
+    ctx.close_path(); ctx.fill()
+    for (px, py) in ((-0.95, -0.7), (0.75, -0.85), (0.9, 0.6)):
+        ctx.set_source_rgba(0.35, 0.6, 0.3, a); _ellipse(ctx, x + R * px, y + R * py, R * 0.35, R * 0.22); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.35 * a)
+    for k in range(3): _ellipse(ctx, x + R * (0.4 * math.sin(T * 0.2 + k * 2)), y - R * 0.5 + k * R * 0.35, R * 0.5, R * 0.05); ctx.fill()
+    ctx.restore()
+
+def satellite(ctx, x, y, s, T, a=1.0, ang=0.0, beam=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang + 0.05 * math.sin(T)); ctx.scale(max(s, 1e-3), max(s, 1e-3))
+    if beam > 0:
+        g = cairo.LinearGradient(0, 0, 0, 600); g.add_color_stop_rgba(0, 1, 0.95, 0.5, 0.45 * beam * a); g.add_color_stop_rgba(1, 1, 0.95, 0.5, 0)
+        ctx.set_source(g); ctx.move_to(-10, 20); ctx.line_to(10, 20); ctx.line_to(160, 600); ctx.line_to(-160, 600); ctx.close_path(); ctx.fill()
+    for sx in (-1, 1):
+        ctx.set_source_rgba(0.15, 0.3, 0.65, a); ctx.rectangle(sx * 60 if sx > 0 else -200, -30, 140, 60); ctx.fill()
+        ctx.set_source_rgba(0.6, 0.75, 1, 0.8 * a); ctx.set_line_width(2)
+        for k in range(1, 4): xx = (sx * 60 if sx > 0 else -200) + k * 35; ctx.move_to(xx, -30); ctx.line_to(xx, 30); ctx.stroke()
+        ctx.set_source_rgba(0.7, 0.7, 0.72, a); ctx.rectangle(sx * 45 - 8 if sx > 0 else -60, -4, 23, 8); ctx.fill()
+    ctx.set_source_rgba(0.85, 0.75, 0.3, a); rrect(ctx, -40, -50, 80, 100, 10); ctx.fill()
+    ctx.set_source_rgba(0.55, 0.45, 0.15, a); ctx.set_line_width(3); rrect(ctx, -40, -50, 80, 100, 10); ctx.stroke()
+    ctx.set_source_rgba(0.15, 0.15, 0.2, a); ctx.arc(0, 50, 18, 0, math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 0.3, 0.3, a * (0.5 + 0.5 * math.sin(T * 6))); ctx.arc(0, -36, 6, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def guano_stain(ctx, x, y, rx, ry, a=1.0, seed=3):
+    r = random.Random(seed)
+    for k in range(9):
+        ctx.set_source_rgba(0.55, 0.36, 0.2, 0.35 * a); _ellipse(ctx, x + r.uniform(-rx, rx) * 0.6, y + r.uniform(-ry, ry) * 0.5, rx * r.uniform(0.4, 0.8), ry * r.uniform(0.4, 0.8), r.uniform(-0.3, 0.3)); ctx.fill()
+
+def empire_state(ctx, x, y, h, a=1.0, col=(70, 84, 120), win=(255, 220, 140)):
+    """Empire State-like stepped tower (art-deco silhouette), bottom-centre (x, y), total height h incl. spire."""
+    if a <= 0: return
+    tiers = [(0.0, 0.42, 0.30), (0.42, 0.62, 0.22), (0.62, 0.78, 0.16), (0.78, 0.86, 0.10), (0.86, 0.90, 0.06)]
+    for (b, t, w) in tiers:
+        ww = w * h * 0.75
+        ctx.set_source_rgba(*rgb(col, a)); ctx.rectangle(x - ww / 2, y - t * h, ww, (t - b) * h); ctx.fill()
+        ctx.set_source_rgba(*rgb(win, 0.55 * a))
+        n = max(1, int(ww / 16))
+        for f in range(int((t - b) * h / 14)):
+            for k in range(n):
+                if (f + k) % 3: ctx.rectangle(x - ww / 2 + 5 + k * (ww - 10) / n, y - b * h - (f + 1) * 14 + 4, (ww - 10) / n - 4, 6); ctx.fill()
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(max(2, h * 0.012)); ctx.move_to(x, y - 0.90 * h); ctx.line_to(x, y - h); ctx.stroke()
+
+def penguin_huddle(ctx, cx, y, T, n_rows=4, per_row=7, s=0.28, a=1.0, warm=0.0, spread=150):
+    """A tight huddle seen from the front: rows from back (small, higher) to front. warm 0..1 adds an orange heat glow."""
+    if warm > 0: glow(ctx, cx, y - 160, 420, (255, 140, 60), 0.55 * warm * a)
+    for r in range(n_rows):
+        k = r / max(1, n_rows - 1); sc = s * (0.7 + 0.3 * k); yy = y - (n_rows - 1 - r) * 55
+        m = per_row + (1 if r % 2 else 0)
+        for i in range(m):
+            xx = cx + (i - (m - 1) / 2) * spread * sc / s * 0.55
+            emperor_penguin(ctx, xx, yy, sc, T, a=a, flip=(i + r) % 3 == 0, phase=i * 1.3 + r, look=0.3 * math.sin(T + i))
