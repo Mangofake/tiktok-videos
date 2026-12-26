@@ -12,16 +12,16 @@ The channel owner reads English; write your messages to them in English. Everyth
    epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
 ## 0.5 Pick the visual style (cycle by slot)
+The owner retired the 3d and toon3d styles (2026-12-26): never make them again. Three styles remain: cartoon, neon, ilustrado.
 Set `"style"` at the top level of script.json and in the topics.md line. The style comes from this run's **slot index**
-k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot), so ep19 (12-26 10:00) is k = 0:
-- **k % 5 == 4 → style "cartoon"** (the 5th style). Cartoon episodes are NOT made by the slot run: a separate scheduled task
-  (the "cartoon builder", see `pipeline/cartoon/CARTOON.md`) builds them in advance on the owner's PC and lists the slot under
-  "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops this run. If a cartoon slot is NOT pre-scheduled (the
-  builder failed or the PC was off), make a **neon** episode instead and write "(cartoon fallback)" in the topics.md line.
-- otherwise j = k − floor((k + 1) / 5) (the number of non-cartoon slots before this one) and
-  style = ["3d", "toon3d", "neon", "ilustrado"][j % 4]. So: k0 3d, k1 toon3d, k2 neon, k3 ilustrado, k4 cartoon, k5 3d…
-**3d, toon3d and cartoon episodes are always single-animal** (one animal carries the whole video): for those styles pick a
-single-animal format even if the format alternation says list. Never skip a style.
+k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot):
+- **k % 3 == 1 → style "cartoon"** (12-26 16:00, 12-28 10:00, 12-29 16:00, 12-31 10:00, …). Cartoon episodes are NOT made by the
+  slot run: a separate scheduled task (the "cartoon builder", see `pipeline/cartoon/CARTOON.md`) builds them in advance on
+  the owner's PC and lists the slot under "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops this run. If a
+  cartoon slot is NOT pre-scheduled (the builder failed or the PC was off), make a **neon** episode instead and write
+  "(cartoon fallback)" in the topics.md line.
+- otherwise j = k − floor((k + 1) / 3) and style = ["neon", "ilustrado"][j % 2] (12-27 10:00 ilustrado, 12-27 16:00 neon, …).
+**Cartoon episodes are always single-animal** (one animal carries the whole video). Never skip a style.
 - **cartoon**: flat 2D cartoon animals and people on cards inside a colourful 3D world with ink lines (Remotion + three.js),
   sticker graphics on every number/country/fact, original score + SFX, Spanish captions. Rendered on the owner's PC.
   Everything is in `pipeline/cartoon/CARTOON.md`. See `episodes/capibara`.

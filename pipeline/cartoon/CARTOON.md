@@ -158,7 +158,7 @@ The cloud workspace (2 cores, no GPU) needs about 4 h for a 2:30 episode. the ow
 ## The cartoon builder run (scheduled task, needs the owner's PC)
 1. Set up as GUIDE section 0 (repo, `videos` branch, `cd pipeline/cartoon/engine && npm ci`).
 2. Find the next cartoon slot: slot index k = 2 × (days since 2026-12-26) + (0 at 10:00, 1 at 16:00); cartoon slots are
-   k % 5 == 4. Take the first cartoon slot later than now that is not already under "Pre-scheduled slots" in topics.md.
+   k % 3 == 1. Take the first cartoon slot later than now that is not already under "Pre-scheduled slots" in topics.md.
    If it is more than 40 h away, there is nothing to do: stop without a message.
 3. Check the PC: `device_list_dir` on the engine folder. If it cannot be reached, retry once after 2 min; still nothing →
    tell the owner the PC looks off/asleep and that the slot will fall back to neon, and stop.
