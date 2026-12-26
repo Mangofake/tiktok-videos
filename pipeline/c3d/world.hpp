@@ -372,7 +372,7 @@ void island(Stage& d, V c, float R, float t, int n, int light) {
     V p = c + V{rr * cosf(a), .12f + .3f * smooth(((1 - rr / R) - .2f) / .5f) * .9f, rr * sinf(a)};
     miniQuokka(d, p, .085f, a + pi + .4f * bipolar(i), t, i); }
 }
-void australia(Stage& d, V c, float s, float t) {
+void australia(Stage& d, V c, float s, float t, float px = -.86f, float pz = .3f) {
   static const float pts[][2] = {{-.95f,.05f},{-.8f,.35f},{-.55f,.5f},{-.35f,.62f},{-.15f,.85f},{.0f,.7f},{.12f,.88f},{.3f,.6f},{.4f,.95f},{.5f,.55f},{.62f,.42f},
     {.8f,.2f},{.92f,-.05f},{.85f,-.35f},{.7f,-.55f},{.55f,-.78f},{.35f,-.72f},{.2f,-.5f},{.05f,-.42f},{-.15f,-.38f},{-.4f,-.45f},{-.65f,-.52f},{-.88f,-.4f},{-.98f,-.15f}};
   const int N = 24;
@@ -384,7 +384,7 @@ void australia(Stage& d, V c, float s, float t) {
   d.grid(MATTE, 240, 2, [&](float u, float v) { V e = P(u); return Vertex{c + e + V{0, .0f - .08f * s * v, 0}, rgb(0x6d4a32), e}; }, true);
   // pin on the south-west corner (Perth / Rottnest)
   float bounce = .1f * s * fabsf(sinf(t * 4)) * smooth((t - .2f) / .3f);
-  V pin = c + V{-.86f, 0, .3f} * s;
+  V pin = c + V{px, 0, pz} * s;
   d.ell(MATTE, pin + V{0, .35f * s + bounce, 0}, V{.09f, .09f, .09f} * s, red, {}, 20);
   d.bar(METAL, pin + V{0, .05f * s, 0}, pin + V{0, .3f * s + bounce, 0}, .015f * s, gray(220), 8);
   d.ell(BRIGHT, pin + V{0, .38f * s + bounce, .05f * s}, gray(.025f * s), white, {}, 8);
@@ -449,13 +449,13 @@ void beach(Stage& d, float f, bool far = true) {
     d.ell(MATTE, p, {r * 1.3f, r * .7f, r}, rock * (.85f + .2f * rnd(i)), ry(i), 14, .3f);
   }
 }
-void bushland(Stage& d, float f) { // mainland scrub: red earth, tall grass
+void bushland(Stage& d, float f, bool nearStuff = true) { // mainland scrub: red earth, tall grass (nearStuff=false: clear foreground)
   d.grid(MATTE, 120, 70, [&](float u, float v) { float x = (u - .5f) * 30, z = 6 - v * 30;
     float y = .25f * noise2(x * .3f, z * .3f) + .6f * smooth((-z - 6) / 14) * (.5f + .5f * noise2(x * .15f, 3));
     return Vertex{{x, y, z}, mix(rgb(0xa86a40), rgb(0x8a7a48), .5f + .5f * noise2(x * .7f, z * .7f)), {x, z, 0}}; });
   grass(d, {-.5f, 0, -2.6f}, 4, .8f, 140, rgb(0xb7a35a));
-  grass(d, {0, 0, 1.2f}, 3, .6f, 40, rgb(0xa08f4c));
-  bush(d, {-1.2f, .05f, .1f}, .8f, 7, {.8f, .85f, .9f}); bush(d, {2.6f, .1f, -2.5f}, 1.1f, 8, {.8f, .85f, .9f});
+  if (nearStuff) { grass(d, {0, 0, 1.2f}, 3, .6f, 40, rgb(0xa08f4c)); bush(d, {-1.2f, .05f, .1f}, .8f, 7, {.8f, .85f, .9f}); }
+  else bush(d, {-2.6f, .05f, -1.6f}, .8f, 7, {.8f, .85f, .9f}); bush(d, {2.6f, .1f, -2.5f}, 1.1f, 8, {.8f, .85f, .9f});
   bush(d, {-3.5f, .2f, -4.f}, 1.4f, 9, {.8f, .85f, .9f});
   for (int i = 0; i < 6; i++) { V p = {-8 + 3.2f * i, .5f, -12 - 4 * rnd(i)}; tree(d, p, 3 + 2 * rnd(i * 3)); }
 }
@@ -463,6 +463,186 @@ void studio(Stage& d, V col) { // soft seamless backdrop for diorama shots
   d.grid(WALL, 40, 30, [&](float u, float v) { float x = (u - .5f) * 30, a = v * pi * .5f;
     V q = {x, -1.f + (1 - cosf(a)) * 0 + 10 * v * v, 4 - 18 * sinf(a) - 2 * v};
     return Vertex{q, col, q}; });
+}
+
+// ---------------------------------------------------------------- wombat (ep19): four-legged, +z = forward (head)
+V wFur = rgb(0x8a7764), wDark = rgb(0x5a4c3f), wBelly = rgb(0xa89580), wSteel = rgb(0x7f8c9c), dirt = rgb(0x7a5638), dirtDark = rgb(0x4f3524);
+struct WP {
+  V pos{0, 0, 0};
+  float face = 0, scale = 1, t = 0, seed = 0;
+  float yaw = 0, nod = 0, tilt = 0;
+  float walk = 0, run = 0, dig = 0;            // gaits 0..1 (cycle from t)
+  float lid = 0, blink = -1, open = 0, teeth = 0, startle = 0;
+  float joey = 0, shield = 0, squash = 0, hop = 0, pitch = 0, detail = 1;
+};
+void wombat(Stage& d, const WP& q) {
+  float s = q.scale;
+  int hi = q.detail > .5f ? 1 : 0;
+  float freq = q.run > .01f ? mix(1.6f, 4.2f, q.run) : 1.3f;
+  float ph = q.t * tau * freq + q.seed;
+  float gait = max(q.walk, q.run);
+  float bob = gait * (.012f + .03f * q.run) * fabsf(sinf(ph)) + q.hop;
+  M R = ry(q.face) * rx(q.pitch);
+  float br = sinf(q.t * tau * .8f + q.seed);
+  float sy = 1 + q.squash + .015f * br - .04f * q.startle, sx = 1 - .5f * q.squash + .02f * q.startle;
+  V base = q.pos + V{0, bob, 0};
+  auto Q = [&](V l) { return base + R * (V{l.x * sx, l.y * sy, l.z} * s); };
+  // body: a furry barrel with a broad round rump
+  d.globe(HIDE, hi ? 60 : 18, hi ? 36 : 12, [&](V u, float, float) {
+    float back = smooth(-u.z);
+    float wide = .36f + .05f * back - .03f * smooth(u.z - .4f);
+    V p = {u.x * wide, .37f + u.y * (.29f + .03f * back) * (u.y > 0 ? .95f : 1.f), u.z * .56f};
+    p.y += .03f * back * (u.y > 0);
+    p = p * (1 + .02f * noise(u * 7));
+    V col = mix(wFur, wDark, .45f * smooth((u.y - .2f) / .7f));
+    col = mix(col, wBelly, .6f * smooth((-u.y - .3f) / .5f));
+    float rump = smooth((-u.z - .55f) / .3f);
+    col = mix(col, mix(wSteel, rgb(0xc8d4e0), .3f * (.5f + .5f * sinf(q.t * 4 - u.x * 4))), .5f * q.shield * rump);
+    return Vertex{Q(p), col, p * 3};
+  });
+  if (hi) for (int i = 0; i < 40; i++) { // fur tufts
+    float a = tau * rnd(i * 13 + 1), zz = bipolar(i * 13 + 2) * .85f;
+    V n = norm(V{sinf(a), cosf(a) * .8f, zz});
+    if (n.y < -.3f) continue;
+    V p0 = V{n.x * .37f, .37f + n.y * .29f, n.z * .56f} * .98f;
+    V tip = p0 + n * .012f + V{0, -.035f, -.035f};
+    d.path(HIDE, Q(p0 - n * .01f), Q(mix(p0, tip, .4f)), Q(mix(p0, tip, .7f)), Q(tip), .018f * s, .003f * s, mix(wFur, wDark, .5f * rnd(i * 5)), 5, 5);
+  }
+  if (q.shield > .05f) { // glint sweeping across the armoured rump
+    float g = fmodf(q.t * .7f, 1.f);
+    V gp = Q({mix(-.25f, .25f, g), .48f + .08f * sinf(g * 3), -.58f});
+    d.ell(BRIGHT, gp, V{.045f, .015f, .008f} * s * q.shield, gray(235), R * rz(.5f), 10);
+  }
+  // head
+  V neck = {0, .44f, .52f};
+  M HL = ry(q.yaw) * rx(q.nod) * rz(-q.tilt);
+  M HB = R * HL;
+  auto H = [&](V l) { return Q(neck + HL * l); };
+  d.globe(HIDE, hi ? 52 : 16, hi ? 32 : 10, [&](V u, float, float) {
+    V p = {u.x * .25f, u.y * .21f, u.z * .23f + .1f};
+    p.x *= 1 + .1f * smooth((-u.y + .1f) / .6f);
+    p = p * (1 + .015f * noise(u * 9));
+    return Vertex{H(p), mix(wFur, wDark, .3f * smooth((u.y - .2f) / .7f)), p * 3};
+  });
+  d.ell(HIDE, H({0, -.05f, .28f}), V{.17f, .13f, .1f} * s, mix(wFur, wBelly, .4f), HB, hi ? 26 : 10);
+  d.ell(GLAZE, H({0, -.01f, .36f}), V{.1f, .075f, .05f} * s, rgb(0x2a2322), HB, 18); // big bare nose
+  for (float a : {-1.f, 1.f}) d.ell(MATTE, H({a * .035f, -.03f, .405f}), V{.018f, .012f, .008f} * s, rgb(0x0d0a09), HB, 8);
+  float lw = .006f * s, op = .03f * q.open + .02f * q.teeth;
+  d.path(MATTE, H({0, -.08f, .37f}), H({0, -.095f, .37f}), H({0, -.1f, .365f}), H({0, -.105f, .36f}), lw, lw, rgb(0x1d1512), 6, 5);
+  for (float a : {-1.f, 1.f})
+    d.path(MATTE, H({0, -.105f, .36f}), H({a * .03f, -.115f - op, .35f}), H({a * .06f, -.11f - op * .5f, .335f}), H({a * .08f, -.095f, .31f}), lw, lw * .7f, rgb(0x1d1512), 8, 5);
+  if (op > .004f) d.ell(MATTE, H({0, -.12f - op * .6f, .34f}), V{.045f, .01f + op * .9f, .02f} * s, rgb(0x4a1c1c), HB, 14);
+  if (q.teeth > .01f) for (float a : {-1.f, 1.f}) // ever-growing incisors
+    d.ell(BRIGHT, H({a * .017f, -.12f - .02f * q.teeth, .36f}), V{.016f, .034f * q.teeth, .009f} * s, rgb(0xfff4dc), HB, 10);
+  float bl = q.blink >= 0 ? q.blink : blinkAt(q.t, q.seed);
+  float lid = 1 - .93f * max(bl, q.lid);
+  float big = 1 + .35f * q.startle;
+  for (float a : {-1.f, 1.f}) {
+    V ec = H({a * .135f, .07f, .23f});
+    M E = HB * ry(a * .55f);
+    d.ell(MATTE, ec, V{.062f, .062f * max(lid, .15f), .035f} * s * big, rgb(0x3f3328), E, hi ? 20 : 8);
+    d.ell(EYE, ec + E * V{0, 0, .005f} * s, V{.05f, .05f * lid, .036f} * s * big, rgb(0x140e0b), E, hi ? 22 : 8);
+    if (lid > .3f) {
+      d.ell(BRIGHT, ec + E * V{a * .01f, .018f * lid, .033f} * s * big, V{.015f, .015f * lid, .007f} * s, white, E, 10);
+      d.ell(BRIGHT, ec + E * V{-a * .012f, -.016f * lid, .034f} * s * big, gray(.006f * s), gray(210), E, 6);
+    }
+    // small round ears
+    float ear = .06f * sinf(q.t * 1.1f + a + q.seed) - .25f * q.startle;
+    M Rr = HB * rz(-a * (.5f + ear)) * rx(-.1f);
+    V eb = H({a * .15f, .16f, .02f});
+    d.grid(HIDE, hi ? 20 : 8, hi ? 10 : 5, [&](float u, float v) {
+      float b = tau * u, rr = v;
+      V p = V{.07f * rr * cosf(b), .07f + .08f * rr * sinf(b), -.02f * (1 - rr * rr)} * s;
+      return Vertex{eb + Rr * p, mix(rgb(0x6a5040), wDark, smooth((rr - .5f) / .4f)), p * 4};
+    });
+    // whiskers
+    if (hi) for (int w = 0; w < 2; w++) {
+      V s0 = H({a * .1f, -.04f + w * .02f, .33f});
+      d.path(BRIGHT, s0, s0 + HB * V{a * .05f, 0, 0} * s, s0 + HB * V{a * .1f, -.01f - w * .01f, -.03f} * s, s0 + HB * V{a * .14f, -.03f - w * .02f, -.06f} * s, .002f * s, .001f * s, gray(70), 6, 4);
+    }
+  }
+  // legs: short and thick. front legs also dig.
+  for (int L = 0; L < 4; L++) {
+    float a = (L % 2) ? 1.f : -1.f; bool front = L < 2;
+    float off = (front ? 0 : pi) + (a > 0 ? pi : 0) * (q.run > .5f ? .25f : 1.f);
+    float stride = gait * (.09f + .1f * q.run);
+    float sw = stride * cosf(ph + off), lift = (.04f + .07f * q.run) * gait * max(0.f, sinf(ph + off));
+    V hip = {a * .23f, .24f, front ? .3f : -.3f};
+    V foot = {a * .22f, 0, (front ? .33f : -.3f) + sw};
+    foot.y = lift;
+    if (front && q.dig > .01f) { // scooping stroke, alternating paws
+      float dp = q.t * tau * 2.6f + (a > 0 ? pi : 0);
+      V dg = {a * .17f, .06f + .09f * max(0.f, sinf(dp)), .52f + .12f * cosf(dp)};
+      foot = mix(foot, dg, q.dig);
+    }
+    V hw = Q(hip), fw = Q(foot) - V{0, bob * (foot.y < .02f ? 1.f : .3f), 0};
+    if (fw.y < q.pos.y) fw.y = q.pos.y;
+    V mid = mix(hw, fw, .5f) + R * V{0, 0, front ? .03f : -.03f} * s;
+    d.path(HIDE, hw, mix(hw, mid, .6f), mix(mid, fw, .5f), fw + V{0, .05f * s, 0}, .13f * s, .1f * s, mix(wFur, wDark, .3f), hi ? 10 : 6, hi ? 10 : 6);
+    M F = R * ry(a * .1f);
+    d.ell(HIDE, fw + V{0, .03f * s, 0} + F * V{0, 0, .03f} * s, V{.08f, .045f, .1f} * s, wDark, F, hi ? 14 : 8);
+    if (front) for (int c = -1; c <= 1; c++) { // claws
+      V c0 = fw + V{0, .03f * s, 0} + F * V{c * .03f, 0, .1f} * s;
+      d.path(BRIGHT, c0, c0 + F * V{0, -.005f, .02f} * s, c0 + F * V{0, -.015f, .04f} * s, c0 + F * V{0, -.03f, .05f} * s, .012f * s, .003f * s, rgb(0xd8d0c0), 5, 5);
+    }
+  }
+  d.ell(HIDE, Q({0, .4f, -.55f}), V{.05f, .04f, .04f} * s, wDark, R, 8); // stub tail
+  if (q.dig > .01f) for (int i = 0; i < 18; i++) { // dirt flung backwards under the body
+    float pp = fmodf(q.t * 1.4f + rnd(i * 7), 1.f);
+    V p0 = {bipolar(i * 3) * .15f, .05f, .5f};
+    V p = mix(p0, V{bipolar(i * 5) * .45f, 0, -1.1f - .4f * rnd(i)}, pp);
+    p.y = .05f + (.35f + .3f * rnd(i * 11)) * 4 * pp * (1 - pp);
+    float r = (.04f + .03f * rnd(i * 9)) * q.dig * (1 - .4f * pp);
+    d.ell(MATTE, Q(p), gray(r * s), mix(dirt, dirtDark, rnd(i * 13)), {}, 8);
+  }
+  if (q.joey > .01f) { // joey peeking out of the backward-facing pouch (between the hind legs)
+    float js = .7f * s, pk = q.joey;
+    M J = R * ry(pi) * rx(-.15f + .1f * sinf(q.t * 1.3f));
+    V jc = Q({0, .17f, -.3f - .16f * pk});
+    d.ell(HIDE, Q({0, .16f, -.32f}), V{.17f, .08f, .12f} * s, wBelly, R, 18); // pouch rim
+    d.ell(HIDE, jc, V{.2f, .17f, .18f} * js, mix(wFur, wBelly, .3f), J, 22);
+    d.ell(GLAZE, jc + J * V{0, -.02f, .19f} * js, V{.07f, .05f, .04f} * js, rgb(0x2a2322), J, 10);
+    for (float a : {-1.f, 1.f}) {
+      float jl = 1 - .93f * blinkAt(q.t, q.seed + 5);
+      V ec = jc + J * V{a * .09f, .05f, .14f} * js;
+      d.ell(EYE, ec, V{.05f, .05f * jl, .03f} * js, rgb(0x140e0b), J, 12);
+      if (jl > .3f) d.ell(BRIGHT, ec + J * V{a * .01f, .02f, .03f} * js, gray(.015f * js), white, J, 6);
+      d.ell(HIDE, jc + J * V{a * .13f, .14f, -.02f} * js, V{.05f, .06f, .025f} * js, wDark, J * rz(-a * .4f), 10);
+    }
+  }
+}
+// burrow: dirt mound with a dark entrance facing +z (local)
+void burrow(Stage& d, V p, float face, float s) {
+  M R = ry(face);
+  d.ell(MATTE, p + R * V{0, -.15f, -.25f} * s, V{1.2f, .55f, .9f} * s, dirt, R, 30, .25f);
+  d.ell(MATTE, p + R * V{0, .12f, .5f} * s, V{.5f, .4f, .2f} * s, rgb(0x120b07), R, 24);
+  for (int i = 0; i < 10; i++) d.ell(MATTE, p + R * V{bipolar(i * 3) * 1.2f, .02f, .7f + .5f * rnd(i)} * s, gray(.06f + .05f * rnd(i * 7)) * s, mix(dirt, dirtDark, rnd(i)), R, 8);
+}
+void poopCube(Stage& d, V p, float s, float rot) {
+  d.box(MATTE, p + V{0, s, 0}, gray(s), rgb(0x5b402b), ry(rot));
+  d.ell(MATTE, p + V{0, s, 0}, gray(s * 1.32f), rgb(0x553b28), ry(rot), 10, .05f); // softened corners
+}
+void logProp(Stage& d, V a, V b, float r) {
+  d.bar(WOOD, a, b, r, rgb(0x7a5a3e), 20);
+  V ax = norm(b - a);
+  for (V e : {a, b}) d.ring(WOOD, e, orient(ax), r * .6f, r * .35f, rgb(0xc8a070), 24, 6);
+}
+void ruler(Stage& d, V a, V b, float w) {
+  d.bar(MATTE, a, b, w, rgb(0xf2c230), 4);
+  for (int i = 0; i <= 10; i++) d.bar(MATTE, mix(a, b, i / 10.f) + V{0, w * .9f, 0}, mix(a, b, i / 10.f) + V{0, w * (i % 5 ? 1.4f : 1.9f), 0}, w * .12f, rgb(0x222222), 4);
+}
+void arrow3d(Stage& d, V p, V dir, float len, V col) {
+  V e = p + norm(dir) * len;
+  d.bar(MATTE, p, e - norm(dir) * len * .25f, len * .07f, col, 14);
+  d.bar(MATTE, e - norm(dir) * len * .3f, e, len * .18f, col, 18, 0);
+}
+void trophy(Stage& d, V p, float s, float t) {
+  d.box(MATTE, p + V{0, .2f, 0} * s, V{.35f, .2f, .35f} * s, rgb(0x2a2433));
+  d.turn(GOLD, p + V{0, .4f * s, 0}, {}, 32, 24, [&](float v) {
+    float r = v < .3f ? mix(.18f, .06f, v / .3f) : .06f + .32f * powf(smooth((v - .3f) / .7f), .7f);
+    return Vertex{V{r * s, v * 1.1f * s, 0}, rgb(0xe0b040), {}}; });
+  for (float a : {-1.f, 1.f}) d.ring(GOLD, p + V{a * .4f, 1.15f, 0} * s, ry(pi / 2), .14f * s, .03f * s, rgb(0xe0b040), 24, 6);
+  poopCube(d, p + V{0, 1.5f, 0} * s, .1f * s, t * .5f);
 }
 } // namespace qk
 

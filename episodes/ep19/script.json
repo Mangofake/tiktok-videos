@@ -1,0 +1,690 @@
+{
+ "style": "3d",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal",
+      "Este animal"
+     ],
+     [
+      "tiene el trasero",
+      "tiene el trasero"
+     ],
+     [
+      "*blindado…",
+      "blindado…"
+     ]
+    ],
+    [
+     [
+      "su bolsa",
+      "su bolsa"
+     ],
+     [
+      "está *al *revés…",
+      "está al revés…"
+     ]
+    ],
+    [
+     [
+      "y hace algo",
+      "y hace algo"
+     ],
+     [
+      "tan raro",
+      "tan raro"
+     ],
+     [
+      "que quienes lo estudiaron",
+      "que quienes lo estudiaron"
+     ],
+     [
+      "ganaron un *premio.",
+      "ganaron un premio."
+     ]
+    ],
+    [
+     [
+      "Hoy te cuento",
+      "Hoy te cuento"
+     ],
+     [
+      "*5 datos",
+      "cinco datos"
+     ],
+     [
+      "del !wómbat…",
+      "del wómbat…"
+     ],
+     [
+      "y el último",
+      "y el último"
+     ],
+     [
+      "es el más *raro.",
+      "es el más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato *uno:",
+      "Dato uno:"
+     ],
+     [
+      "parece lento.",
+      "parece lento."
+     ]
+    ],
+    [
+     [
+      "Es un *marsupial",
+      "Es un marsupial"
+     ],
+     [
+      "de *Australia,",
+      "de Australia,"
+     ],
+     [
+      "pariente del *koala.",
+      "pariente del koala."
+     ]
+    ],
+    [
+     [
+      "Mide cerca de",
+      "Mide cerca de"
+     ],
+     [
+      "*1 metro",
+      "un metro"
+     ],
+     [
+      "y pesa hasta",
+      "y pesa hasta"
+     ],
+     [
+      "*35 kilos.",
+      "treinta y cinco kilos."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "un barril peludo",
+      "un barril peludo"
+     ],
+     [
+      "con patas *cortas.",
+      "con patas cortas."
+     ]
+    ],
+    [
+     [
+      "Pero si se asusta…",
+      "Pero si se asusta…"
+     ]
+    ],
+    [
+     [
+      "corre hasta",
+      "corre hasta"
+     ],
+     [
+      "!40 km/h.",
+      "cuarenta kilómetros por hora."
+     ]
+    ],
+    [
+     [
+      "Más rápido que",
+      "Más rápido que"
+     ],
+     [
+      "casi cualquier",
+      "casi cualquier"
+     ],
+     [
+      "*persona.",
+      "persona."
+     ]
+    ],
+    [
+     [
+      "Y eso no es nada",
+      "Y eso no es nada"
+     ],
+     [
+      "comparado con",
+      "comparado con"
+     ],
+     [
+      "lo que hace",
+      "lo que hace"
+     ],
+     [
+      "*bajo *tierra.",
+      "bajo tierra."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene",
+      "que lo que viene"
+     ],
+     [
+      "es más *raro.",
+      "es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato *dos:",
+      "Dato dos:"
+     ],
+     [
+      "es una *excavadora.",
+      "es una excavadora."
+     ]
+    ],
+    [
+     [
+      "Con sus garras",
+      "Con sus garras"
+     ],
+     [
+      "cava hasta",
+      "cava hasta"
+     ],
+     [
+      "*1 metro",
+      "un metro"
+     ],
+     [
+      "de tierra dura",
+      "de tierra dura"
+     ],
+     [
+      "en una *noche.",
+      "en una noche."
+     ]
+    ],
+    [
+     [
+      "Algunos túneles",
+      "Algunos túneles"
+     ],
+     [
+      "miden unos",
+      "miden unos"
+     ],
+     [
+      "!30 metros,",
+      "treinta metros,"
+     ],
+     [
+      "más largos que",
+      "más largos que"
+     ],
+     [
+      "una *cancha *de *básquet.",
+      "una cancha de básquet."
+     ]
+    ],
+    [
+     [
+      "Y sus dientes",
+      "Y sus dientes"
+     ],
+     [
+      "de adelante",
+      "de adelante"
+     ],
+     [
+      "*nunca dejan",
+      "nunca dejan"
+     ],
+     [
+      "de *crecer,",
+      "de crecer,"
+     ],
+     [
+      "como los de un *ratón.",
+      "como los de un ratón."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato *tres:",
+      "Dato tres:"
+     ],
+     [
+      "la bolsa",
+      "la bolsa"
+     ],
+     [
+      "al *revés.",
+      "al revés."
+     ]
+    ],
+    [
+     [
+      "La mamá wómbat",
+      "La mamá wómbat"
+     ],
+     [
+      "carga a su bebé",
+      "carga a su bebé"
+     ],
+     [
+      "en una *bolsa,",
+      "en una bolsa,"
+     ],
+     [
+      "como el *canguro.",
+      "como el canguro."
+     ]
+    ],
+    [
+     [
+      "Pero su bolsa",
+      "Pero su bolsa"
+     ],
+     [
+      "no se abre",
+      "no se abre"
+     ],
+     [
+      "hacia arriba…",
+      "hacia arriba…"
+     ]
+    ],
+    [
+     [
+      "se abre",
+      "se abre"
+     ],
+     [
+      "hacia !atrás.",
+      "hacia atrás."
+     ]
+    ],
+    [
+     [
+      "¿Por qué?",
+      "¿Por qué?"
+     ]
+    ],
+    [
+     [
+      "Porque cuando cava,",
+      "Porque cuando cava,"
+     ],
+     [
+      "la tierra",
+      "la tierra"
+     ],
+     [
+      "sale volando",
+      "sale volando"
+     ],
+     [
+      "*hacia *atrás…",
+      "hacia atrás…"
+     ]
+    ],
+    [
+     [
+      "y así",
+      "y así"
+     ],
+     [
+      "no le cae",
+      "no le cae"
+     ],
+     [
+      "*encima al bebé.",
+      "encima al bebé."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que el siguiente",
+      "que el siguiente"
+     ],
+     [
+      "es un *escudo.",
+      "es un escudo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato *cuatro:",
+      "Dato cuatro:"
+     ],
+     [
+      "el trasero",
+      "el trasero"
+     ],
+     [
+      "*blindado.",
+      "blindado."
+     ]
+    ],
+    [
+     [
+      "La parte de atrás",
+      "La parte de atrás"
+     ],
+     [
+      "del wómbat",
+      "del wómbat"
+     ],
+     [
+      "es casi todo",
+      "es casi todo"
+     ],
+     [
+      "*cartílago *duro.",
+      "cartílago duro."
+     ]
+    ],
+    [
+     [
+      "Si un depredador",
+      "Si un depredador"
+     ],
+     [
+      "lo persigue…",
+      "lo persigue…"
+     ]
+    ],
+    [
+     [
+      "se mete",
+      "se mete"
+     ],
+     [
+      "en su túnel",
+      "en su túnel"
+     ],
+     [
+      "y lo tapa",
+      "y lo tapa"
+     ],
+     [
+      "con el !trasero.",
+      "con el trasero."
+     ]
+    ],
+    [
+     [
+      "Como una *puerta",
+      "Como una puerta"
+     ],
+     [
+      "blindada",
+      "blindada"
+     ],
+     [
+      "y peluda.",
+      "y peluda."
+     ]
+    ],
+    [
+     [
+      "Morder ahí",
+      "Morder ahí"
+     ],
+     [
+      "es casi",
+      "es casi"
+     ],
+     [
+      "*imposible.",
+      "imposible."
+     ]
+    ],
+    [
+     [
+      "Pero lo más raro",
+      "Pero lo más raro"
+     ],
+     [
+      "del wómbat",
+      "del wómbat"
+     ],
+     [
+      "sale de",
+      "sale de"
+     ],
+     [
+      "ese mismo *trasero…",
+      "ese mismo trasero…"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato *cinco:",
+      "Dato cinco:"
+     ],
+     [
+      "su caca",
+      "su caca"
+     ],
+     [
+      "tiene forma",
+      "tiene forma"
+     ],
+     [
+      "de !cubo.",
+      "de cubo."
+     ]
+    ],
+    [
+     [
+      "Sí, de *cubo.",
+      "Sí, de cubo."
+     ]
+    ],
+    [
+     [
+      "Cada noche",
+      "Cada noche"
+     ],
+     [
+      "hace entre",
+      "hace entre"
+     ],
+     [
+      "*80 y *100",
+      "ochenta y cien"
+     ],
+     [
+      "cubitos",
+      "cubitos"
+     ],
+     [
+      "de unos *2 cm.",
+      "de unos dos centímetros."
+     ]
+    ],
+    [
+     [
+      "Su digestión",
+      "Su digestión"
+     ],
+     [
+      "tarda hasta",
+      "tarda hasta"
+     ],
+     [
+      "*14 días,",
+      "catorce días,"
+     ],
+     [
+      "y la caca",
+      "y la caca"
+     ],
+     [
+      "sale muy *seca.",
+      "sale muy seca."
+     ]
+    ],
+    [
+     [
+      "Las paredes",
+      "Las paredes"
+     ],
+     [
+      "de su intestino",
+      "de su intestino"
+     ],
+     [
+      "le dan *forma",
+      "le dan forma"
+     ],
+     [
+      "de cubo.",
+      "de cubo."
+     ]
+    ],
+    [
+     [
+      "Y la usa",
+      "Y la usa"
+     ],
+     [
+      "para marcar",
+      "para marcar"
+     ],
+     [
+      "su *territorio",
+      "su territorio"
+     ],
+     [
+      "sobre *rocas",
+      "sobre rocas"
+     ],
+     [
+      "y *troncos…",
+      "y troncos…"
+     ]
+    ],
+    [
+     [
+      "donde los cubos",
+      "donde los cubos"
+     ],
+     [
+      "*no *ruedan.",
+      "no ruedan."
+     ]
+    ],
+    [
+     [
+      "Los científicos",
+      "Los científicos"
+     ],
+     [
+      "que lo explicaron",
+      "que lo explicaron"
+     ],
+     [
+      "ganaron",
+      "ganaron"
+     ],
+     [
+      "el *Ig *Nobel",
+      "el Ig Nobel"
+     ],
+     [
+      "de física",
+      "de física"
+     ],
+     [
+      "en *2019.",
+      "en dos mil diecinueve."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió",
+      "¿Cuál te sorprendió"
+     ],
+     [
+      "*más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "!Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

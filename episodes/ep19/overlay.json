@@ -1,0 +1,271 @@
+{
+ "pills": [
+  [
+   "hook",
+   0,
+   3,
+   "TRASERO BLINDADO",
+   "info"
+  ],
+  [
+   "hook",
+   3,
+   5,
+   "BOLSA AL REVÉS",
+   "info"
+  ],
+  [
+   "hook",
+   5,
+   9,
+   "¿UN PREMIO?",
+   "warn"
+  ],
+  [
+   "dato1",
+   2,
+   4,
+   "MARSUPIAL DE AUSTRALIA",
+   "info"
+  ],
+  [
+   "dato1",
+   4,
+   5,
+   "PARIENTE DEL KOALA",
+   "ok"
+  ],
+  [
+   "dato1",
+   9,
+   12,
+   "UN BARRIL PELUDO",
+   "ok"
+  ],
+  [
+   "dato1",
+   12,
+   14,
+   "¡SE ASUSTA!",
+   "warn"
+  ],
+  [
+   "dato1",
+   15,
+   18,
+   "MÁS QUE CASI CUALQUIER PERSONA",
+   "ok"
+  ],
+  [
+   "dato1",
+   18,
+   22,
+   "BAJO TIERRA…",
+   "info"
+  ],
+  [
+   "dato1",
+   22,
+   null,
+   "+ SÍGUEME",
+   "ok"
+  ],
+  [
+   "dato2",
+   1,
+   4,
+   "UNA EXCAVADORA",
+   "ok"
+  ],
+  [
+   "dato2",
+   4,
+   7,
+   "EN UNA SOLA NOCHE",
+   "ok"
+  ],
+  [
+   "dato2",
+   7,
+   12,
+   "MÁS LARGO QUE UNA CANCHA",
+   "info"
+  ],
+  [
+   "dato2",
+   12,
+   null,
+   "DIENTES QUE NUNCA PARAN",
+   "ok"
+  ],
+  [
+   "dato3",
+   1,
+   7,
+   "BOLSA AL REVÉS",
+   "info"
+  ],
+  [
+   "dato3",
+   7,
+   10,
+   "¿HACIA ARRIBA?",
+   "warn"
+  ],
+  [
+   "dato3",
+   10,
+   13,
+   "¡HACIA ATRÁS!",
+   "ok"
+  ],
+  [
+   "dato3",
+   13,
+   20,
+   "LA TIERRA NO CAE AL BEBÉ",
+   "ok"
+  ],
+  [
+   "dato3",
+   20,
+   null,
+   "LO QUE SIGUE: UN ESCUDO",
+   "info"
+  ],
+  [
+   "dato4",
+   1,
+   7,
+   "CARTÍLAGO DURO",
+   "ok"
+  ],
+  [
+   "dato4",
+   7,
+   9,
+   "DEPREDADOR",
+   "warn"
+  ],
+  [
+   "dato4",
+   9,
+   16,
+   "PUERTA BLINDADA",
+   "ok"
+  ],
+  [
+   "dato4",
+   16,
+   19,
+   "IMPOSIBLE DE MORDER",
+   "ok"
+  ],
+  [
+   "dato4",
+   19,
+   null,
+   "LO MÁS RARO…",
+   "info"
+  ],
+  [
+   "dato5",
+   1,
+   5,
+   "CACA EN CUBOS",
+   "ok"
+  ],
+  [
+   "dato5",
+   8,
+   10,
+   "CUBITOS DE 2 CM",
+   "info"
+  ],
+  [
+   "dato5",
+   15,
+   19,
+   "FORMADOS EN EL INTESTINO",
+   "info"
+  ],
+  [
+   "dato5",
+   19,
+   24,
+   "MARCA SU TERRITORIO",
+   "ok"
+  ],
+  [
+   "dato5",
+   24,
+   26,
+   "¡NO RUEDAN!",
+   "ok"
+  ],
+  [
+   "dato5",
+   26,
+   null,
+   "IG NOBEL DE FÍSICA",
+   "ok"
+  ],
+  [
+   "outro",
+   0,
+   null,
+   "SÍGUEME PARA MÁS DATOS",
+   "ok"
+  ]
+ ],
+ "big": [
+  [
+   "dato1",
+   6,
+   8,
+   "1 M"
+  ],
+  [
+   "dato1",
+   8,
+   12,
+   "35 KG"
+  ],
+  [
+   "dato1",
+   14,
+   18,
+   "40 KM/H"
+  ],
+  [
+   "dato2",
+   4,
+   7,
+   "1 M"
+  ],
+  [
+   "dato2",
+   9,
+   12,
+   "30 M"
+  ],
+  [
+   "dato5",
+   7,
+   10,
+   "80–100"
+  ],
+  [
+   "dato5",
+   12,
+   15,
+   "14 DÍAS"
+  ],
+  [
+   "dato5",
+   31,
+   null,
+   "2019"
+  ]
+ ]
+}
