@@ -24,6 +24,8 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 
 - capibara (cartoon) · 2026-12-25 · 5 datos (single animal, famous) · style cartoon · El capibara: el roedor más grande (1,30 m, 66 kg, tamaño de labrador, pariente del cuyo, el doble que un castor, grupos de 10–20 y hasta 100 en época seca), semiacuático (patas palmeadas, ojos/orejas/nariz arriba, 5 min bajo el agua, duerme con la nariz afuera), come su propia caca y rumia, dientes que no paran de crecer, aves le comen las garrapatas, aguas termales en Japón desde 1982 (Shizuoka, yuzu, ~20 zoológicos), en Venezuela cuenta como pescado en Cuaresma (carta al Vaticano), caza regulada · 2:31 · scheduled 2026-12-28 10:00
 
+- ep19 · 2026-12-26 · 5 datos (single animal, little-known) · style 3d · El wómbat: marsupial de Australia pariente del koala (~1 m, hasta 35 kg), corre hasta 40 km/h, cava hasta 1 m de tierra dura por noche, túneles de ~30 m (> cancha de básquet), incisivos que nunca dejan de crecer, bolsa que se abre hacia atrás (la tierra no cae al bebé), trasero de cartílago duro que tapa la entrada del túnel, caca en cubos (80–100 por noche, ~2 cm, digestión 8–14 días, la forma la dan las paredes del intestino, marcan territorio en rocas y troncos sin rodar, Ig Nobel de Física 2019) · 2:35 (voice slowed 10% + pauses added; raw take was 2:00) · scheduled 10:00
+
 ## Pre-scheduled slots (a run for one of these slots makes nothing; see GUIDE section 0, item 3)
 - 2026-12-28 10:00 · capibara (cartoon)
 
