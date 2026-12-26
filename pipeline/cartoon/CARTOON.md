@@ -61,6 +61,9 @@ The reference episode is the capybara (Dec 2026). Its project was `/home/claude/
   2. "Hoy te cuento cinco datos del X, y el último es el más loco de todos."
   3. Dato uno … Dato cinco, with a teaser line before datos 3 and 4 ("Ahora viene el dato que nadie quiere escuchar", "Pero espera…").
   4. Closing line on the twist.
+  4b. **A follow ask in the first minute** (35–60 s), between two datos (usually right after Dato 1 or 2 ends, before the
+      next "Dato" pause): "Si te está gustando, sígueme, que lo que viene es todavía más raro." (or similar, ≤ 12 words).
+      Overlay: the pulsing "+ SÍGUEME" pill on that line (~2.5 s, y ≈ 560, nothing else on screen with it).
   5. "¿Cuál dato te sorprendió más? Te leo en los comentarios. Sígueme para más datos del reino animal."
 - **Sources:** facts with sources go at the top of SCRIPT.md. Paraphrase the sources, never copy them.
 - **Pauses:** insert 1.2 s of silence before every "Dato" word, and shift words.json to match. The DATO card fills that pause.

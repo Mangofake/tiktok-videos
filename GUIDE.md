@@ -44,7 +44,7 @@ single-animal format even if the format alternation says list. Never skip a styl
   the world). Easiest animals: soft or legless bodies (octopus, squid, jellyfish, fish, eel, snake, worm, ray, whale shark)
   or animals you can build from tubes + sculpted bodies; four-legged walkers take longer (build their legs as tubes like the
   octopus arms). Workflow in section 5c. See `pipeline/toon/kit/scenes/example_octopus.js`.
-In all styles keep the retention playbook and the outro line "Sígueme para más datos". neon/ilustrado also use the progress
+In all styles keep the retention playbook, the mid-video follow line in the first minute (playbook item 7) and the outro line "Sígueme para más datos". neon/ilustrado also use the progress
 bar and the Animalario outro scene.
 
 ## 1. Pick the topic
@@ -81,9 +81,15 @@ Format: see `episodes/ep01/script.json` and the docstring of `pipeline/timeline.
 5. **Something changes on screen every 2–4 s**: new tag, number, comparison graphic, camera zoom, the animal moving.
    Never leave one static picture for more than 4 s.
 6. **Short spoken sentences** (≤ 14 words), conversational, second person ("imagínate…", "¿sabías que…?").
-7. **Payoff then a fast ending**: after #1, at most 2 sentences: a question that invites comments
+7. **Mid-video follow ask (every episode, owner's rule)**: once in the first minute (between 35 and 60 s), right after an
+   item/fact ends and before the next one starts, one short line asking to follow, tied to what's coming, e.g.
+   "Si te está gustando, sígueme, que lo que viene es todavía más raro." / "Sígueme para no perderte el número uno."
+   Max ~12 words, then go straight into the next item. On screen at the same time: a clear follow graphic for ~2.5 s
+   (neon/ilustrado/3d/toon3d: a "+ SÍGUEME" pill/tag that pops in near the top; cartoon: the "+ SÍGUEME" sticker from
+   Overlay.tsx). This is in addition to the outro follow line, never instead of it.
+8. **Payoff then a fast ending**: after #1, at most 2 sentences: a question that invites comments
    ("¿Cuál te sorprendió más? Te leo en los comentarios.") + "Sígueme para más datos." Never promise a "parte 2".
-8. Use `chapter_bar(ctx, t, i, N)` in every item scene and `big_number()` for each item's number.
+9. Use `chapter_bar(ctx, t, i, N)` in every item scene and `big_number()` for each item's number.
 
 Scene structure: `hook` (5–8 s, ends with the open loop) → one scene per item (for single-animal episodes: one scene per fact,
 e.g. `dato1`…`dato5`) → `outro`. Scene names are lowercase, no spaces.
