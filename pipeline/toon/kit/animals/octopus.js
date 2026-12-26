@@ -1,6 +1,6 @@
 // OCTOPUS for the Animalario "toon3d" style: a real octopus (no human pose, no face that talks) in the kit's cartoon light.
 // makeOctopus(kit) adds it to kit.scene and returns { O, update(u, s) }.
-// s = { pos: [x,y,z], yaw, swim 0..1, crawl 0..1, xray 0..1 (see-through body + 3 hearts), stop 0..1 (middle heart stops),
+// s = { pos: [x,y,z], yaw, beak 0..1 (x-ray shows the beak), hearts: false (hide hearts in x-ray), scale: [x,y,z] (whole animal, bubbles follow), swim 0..1, crawl 0..1, xray 0..1 (see-through body + 3 hearts), stop 0..1 (middle heart stops),
 //       flash 0..1 (dark-red colour wave), vel: [x,y,z] (travel direction while swimming), pale 0..1 }
 import { mesh, smin, smax, sphere, ellipsoid } from '../engine/sculpt.js';
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -33,6 +33,10 @@ export function makeOctopus({ scene, toon, ink, THREE }) {
       const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), i === 0 ? heartM : heartM); m.position.set(x, y, z); m.scale.set(r, r * 1.15, r * 0.9); B.add(m); ink(m, 1.4); m.visible = false; return { m, r };
     });
     const heart0off = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), heartOff); heart0off.position.copy(hearts[0].m.position); heart0off.scale.copy(hearts[0].m.scale); B.add(heart0off); ink(heart0off, 1.4); heart0off.visible = false;
+    // beak: the only hard part of the body (shown in x-ray with s.beak)
+    const beakM = toon(0x2a2228, 0x403040), beak = new THREE.Group(); beak.position.set(0, -0.05, 0.04); B.add(beak);
+    [[0.05, 1], [0.04, -1]].forEach(([r, k]) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, 0.1, 16), beakM); c.rotation.x = k > 0 ? 0 : Math.PI; c.position.y = 0.028 * k; beak.add(c); ink(c, 1.4); });
+    beak.visible = false;
 
     // eight tentacles: tubes whose vertices are rewritten every frame; the ink line shares the geometry, so it follows
     const N = 48, RS = 10, L = 0.86;
@@ -95,16 +99,19 @@ export function makeOctopus({ scene, toon, ink, THREE }) {
       const q = new THREE.Quaternion().setFromAxisAngle(up, s.yaw ?? 0), vel = V(...(s.vel ?? [0, 0, 0]));
       if (swim > 0.01 && vel.lengthSq() > 1e-8) { const hv = vel.clone(); hv.y = Math.max(hv.y, 0) * 0.6 + 0.15 * Math.hypot(hv.x, hv.z); const qs = new THREE.Quaternion().setFromUnitVectors(MANTLE_AXIS, hv.normalize()); q.slerp(qs, swim * 0.8); }
       O.quaternion.copy(q);
+      if (s.scale) O.scale.set(...s.scale);
       const jet = swim * Math.max(0, Math.sin(u * 7));
       B.scale.set(1 + 0.025 * Math.sin(u * 2.4) - 0.1 * jet, 1 + 0.03 * Math.sin(u * 2.4) - 0.06 * jet, 1 + 0.025 * Math.sin(u * 2.4) - 0.1 * jet);
-      jetBubbles.forEach((b, i) => { const t = (u * 1.5 + i / 14) % 1; const w = O.localToWorld(V(0, 0.06 - 0.25 * t, 0.12 + 0.35 * t + 0.03 * Math.sin(i * 3))); b.position.copy(w); b.visible = swim > 0.2; b.scale.setScalar(1 + t); });
+      jetBubbles.forEach((b, i) => { const t = (u * 1.5 + i / 14) % 1; const w = O.localToWorld(V(0, 0.06 - 0.25 * t, 0.12 + 0.35 * t + 0.03 * Math.sin(i * 3))); b.position.copy(w); b.visible = swim > 0.2; b.scale.setScalar((1 + t) * 0.6 * O.scale.x); });
       const groundY = -O.position.y;
       arms.forEach(arm => writeTube(arm, armPoints(arm, u, { swim, crawl, groundY })));
       const blink = ph => { const x = (u + ph) % 3.7; return x < 0.12 ? Math.sin(x / 0.12 * Math.PI) : 0; };
       eyes.forEach((e, i) => { const b = blink(i * 0.03 + 1.1); e.lid.rotation.x = -Math.PI / 2 + (1 - b) * -0.9; e.lid.visible = b > 0.02; });
       body.opacity = 1 - 0.5 * xray; body.depthWrite = xray < 0.05; spotM.transparent = true; spotM.opacity = 1 - 0.7 * xray;
       hearts.forEach(({ m, r }, i) => { m.visible = xray > 0.05 && !(i === 0 && stop > 0.5); const beat = 1 + 0.22 * Math.max(0, Math.sin(u * 13 + i * 0.6)) ** 3; m.scale.set(r * beat, r * 1.15 * beat, r * 0.9 * beat); });
-      heart0off.visible = xray > 0.05 && stop > 0.5;
+      heart0off.visible = xray > 0.05 && stop > 0.5 && s.hearts !== false;
+      if (s.hearts === false) hearts.forEach(({ m }) => { m.visible = false; });
+      beak.visible = xray > 0.05 && (s.beak ?? 0) > 0.5; beak.scale.setScalar(1 + 0.25 * Math.max(0, Math.sin(u * 6)) * (s.beak ?? 0));
       const c = BASE.clone().lerp(PALE, 0.55 * Math.max(stop, s.pale ?? 0)).lerp(DARK, 0.7 * flash * (0.5 + 0.5 * Math.sin(u * 9)));
       skin.color.copy(c); body.color.copy(c.clone().lerp(new THREE.Color(0xffc2b4), 0.75 * xray));
     },

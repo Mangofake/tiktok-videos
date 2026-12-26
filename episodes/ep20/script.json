@@ -1,0 +1,839 @@
+{
+ "style": "toon3d",
+ "pills": [
+  [
+   0.3,
+   3.2,
+   "HISTORIA REAL"
+  ],
+  [
+   57.8,
+   60.4,
+   "+ SÍGUEME"
+  ],
+  [
+   28.0,
+   31.6,
+   "NAPIER · NUEVA ZELANDA"
+  ]
+ ],
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Un !pulpo",
+      "Un pulpo"
+     ],
+     [
+      "se *escapó",
+      "se escapó"
+     ],
+     [
+      "de un *acuario…",
+      "de un acuario…"
+     ]
+    ],
+    [
+     [
+      "en plena *noche,",
+      "en plena noche,"
+     ],
+     [
+      "y nadie",
+      "y nadie"
+     ],
+     [
+      "lo vio.",
+      "lo vio."
+     ]
+    ],
+    [
+     [
+      "Esta historia",
+      "Esta historia"
+     ],
+     [
+      "es *real.",
+      "es real."
+     ]
+    ],
+    [
+     [
+      "Y el *final…",
+      "Y el final…"
+     ],
+     [
+      "nadie",
+      "nadie"
+     ],
+     [
+      "se lo esperaba.",
+      "se lo esperaba."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "rescate",
+   "sentences": [
+    [
+     [
+      "Se llamaba",
+      "Se llamaba"
+     ],
+     [
+      "!Inky.",
+      "Inky."
+     ]
+    ],
+    [
+     [
+      "Vivía en el mar",
+      "Vivía en el mar"
+     ],
+     [
+      "de *Nueva *Zelanda,",
+      "de Nueva Zelanda,"
+     ],
+     [
+      "cerca del",
+      "cerca del"
+     ],
+     [
+      "arrecife *Pania.",
+      "arrecife Pania."
+     ]
+    ],
+    [
+     [
+      "En *2014",
+      "En dos mil catorce,"
+     ],
+     [
+      "cayó en una",
+      "cayó en una"
+     ],
+     [
+      "*trampa",
+      "trampa"
+     ],
+     [
+      "para langostas.",
+      "para langostas."
+     ]
+    ],
+    [
+     [
+      "Tenía *cicatrices",
+      "Tenía cicatrices"
+     ],
+     [
+      "y un par",
+      "y un par"
+     ],
+     [
+      "de brazos",
+      "de brazos"
+     ],
+     [
+      "lastimados.",
+      "lastimados."
+     ]
+    ],
+    [
+     [
+      "Un *pescador",
+      "Un pescador"
+     ],
+     [
+      "lo rescató…",
+      "lo rescató…"
+     ],
+     [
+      "y lo llevaron",
+      "y lo llevaron"
+     ],
+     [
+      "al *Acuario *Nacional",
+      "al Acuario Nacional"
+     ],
+     [
+      "de Nueva Zelanda,",
+      "de Nueva Zelanda,"
+     ],
+     [
+      "en *Napier.",
+      "en Napier."
+     ]
+    ],
+    [
+     [
+      "Ahí",
+      "Ahí"
+     ],
+     [
+      "lo *curaron.",
+      "lo curaron."
+     ]
+    ],
+    [
+     [
+      "Pero Inky",
+      "Pero Inky"
+     ],
+     [
+      "no era un pulpo",
+      "no era un pulpo"
+     ],
+     [
+      "*cualquiera.",
+      "cualquiera."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "acuario",
+   "sentences": [
+    [
+     [
+      "En el acuario,",
+      "En el acuario,"
+     ],
+     [
+      "Inky",
+      "Inky"
+     ],
+     [
+      "se *adaptó",
+      "se adaptó"
+     ],
+     [
+      "muy bien.",
+      "muy bien."
+     ]
+    ],
+    [
+     [
+      "Era !curioso,",
+      "Era curioso,"
+     ],
+     [
+      "lo exploraba",
+      "lo exploraba"
+     ],
+     [
+      "*todo,",
+      "todo,"
+     ],
+     [
+      "y siempre",
+      "y siempre"
+     ],
+     [
+      "ponía a prueba",
+      "ponía a prueba"
+     ],
+     [
+      "los *límites.",
+      "los límites."
+     ]
+    ],
+    [
+     [
+      "Compartía",
+      "Compartía"
+     ],
+     [
+      "su tanque",
+      "su tanque"
+     ],
+     [
+      "con otro pulpo",
+      "con otro pulpo"
+     ],
+     [
+      "más *pequeño,",
+      "más pequeño,"
+     ],
+     [
+      "llamado *Blotchy.",
+      "llamado Blotchy."
+     ]
+    ],
+    [
+     [
+      "Imagínate:",
+      "Imagínate:"
+     ],
+     [
+      "casi *dos *años",
+      "casi dos años"
+     ],
+     [
+      "mirando",
+      "mirando"
+     ],
+     [
+      "el mismo *cristal…",
+      "el mismo cristal…"
+     ]
+    ],
+    [
+     [
+      "estudiando",
+      "estudiando"
+     ],
+     [
+      "cada *rincón.",
+      "cada rincón."
+     ]
+    ],
+    [
+     [
+      "Si te está",
+      "Si te está"
+     ],
+     [
+      "gustando,",
+      "gustando,"
+     ],
+     [
+      "!sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene",
+      "que lo que viene"
+     ],
+     [
+      "es *increíble.",
+      "es increíble."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "noche",
+   "sentences": [
+    [
+     [
+      "Una *noche",
+      "Una noche"
+     ],
+     [
+      "de comienzos",
+      "de comienzos"
+     ],
+     [
+      "de *2016,",
+      "de dos mil dieciséis,"
+     ],
+     [
+      "después de",
+      "después de"
+     ],
+     [
+      "una *limpieza…",
+      "una limpieza…"
+     ]
+    ],
+    [
+     [
+      "la *tapa",
+      "la tapa"
+     ],
+     [
+      "del tanque",
+      "del tanque"
+     ],
+     [
+      "quedó",
+      "quedó"
+     ],
+     [
+      "un poquito *abierta.",
+      "un poquito abierta."
+     ]
+    ],
+    [
+     [
+      "Solo",
+      "Solo"
+     ],
+     [
+      "una !rendija.",
+      "una rendija."
+     ]
+    ],
+    [
+     [
+      "Para nosotros,",
+      "Para nosotros,"
+     ],
+     [
+      "*nada.",
+      "nada."
+     ]
+    ],
+    [
+     [
+      "Para un pulpo…",
+      "Para un pulpo…"
+     ],
+     [
+      "una *puerta.",
+      "una puerta."
+     ]
+    ],
+    [
+     [
+      "Inky *salió",
+      "Inky salió"
+     ],
+     [
+      "del agua",
+      "del agua"
+     ],
+     [
+      "y se *deslizó",
+      "y se deslizó"
+     ],
+     [
+      "hasta el suelo.",
+      "hasta el suelo."
+     ]
+    ],
+    [
+     [
+      "Cruzó",
+      "Cruzó"
+     ],
+     [
+      "el piso",
+      "el piso"
+     ],
+     [
+      "del acuario",
+      "del acuario"
+     ],
+     [
+      "a *oscuras,",
+      "a oscuras,"
+     ],
+     [
+      "sin hacer",
+      "sin hacer"
+     ],
+     [
+      "*ruido.",
+      "ruido."
+     ]
+    ],
+    [
+     [
+      "Y entonces",
+      "Y entonces"
+     ],
+     [
+      "encontró",
+      "encontró"
+     ],
+     [
+      "algo…",
+      "algo…"
+     ],
+     [
+      "un *agujero",
+      "un agujero"
+     ],
+     [
+      "en el suelo.",
+      "en el suelo."
+     ]
+    ],
+    [
+     [
+      "Y lo que hizo",
+      "Y lo que hizo"
+     ],
+     [
+      "después",
+      "después"
+     ],
+     [
+      "rompe",
+      "rompe"
+     ],
+     [
+      "todas las *reglas.",
+      "todas las reglas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "desague",
+   "sentences": [
+    [
+     [
+      "Era",
+      "Era"
+     ],
+     [
+      "un !desagüe.",
+      "un desagüe."
+     ]
+    ],
+    [
+     [
+      "Un tubo",
+      "Un tubo"
+     ],
+     [
+      "de apenas",
+      "de apenas"
+     ],
+     [
+      "*15 *cm",
+      "quince centímetros"
+     ],
+     [
+      "de *ancho.",
+      "de ancho."
+     ]
+    ],
+    [
+     [
+      "Inky",
+      "Inky"
+     ],
+     [
+      "se *metió…",
+      "se metió…"
+     ],
+     [
+      "y bajó",
+      "y bajó"
+     ],
+     [
+      "por un tubo",
+      "por un tubo"
+     ],
+     [
+      "de *50 *metros…",
+      "de cincuenta metros…"
+     ]
+    ],
+    [
+     [
+      "directo",
+      "directo"
+     ],
+     [
+      "al *mar.",
+      "al mar."
+     ]
+    ],
+    [
+     [
+      "A la mañana",
+      "A la mañana"
+     ],
+     [
+      "siguiente,",
+      "siguiente,"
+     ],
+     [
+      "el tanque",
+      "el tanque"
+     ],
+     [
+      "estaba *vacío.",
+      "estaba vacío."
+     ]
+    ],
+    [
+     [
+      "Los cuidadores",
+      "Los cuidadores"
+     ],
+     [
+      "solo encontraron",
+      "solo encontraron"
+     ],
+     [
+      "un *rastro *húmedo",
+      "un rastro húmedo"
+     ],
+     [
+      "en el suelo.",
+      "en el suelo."
+     ]
+    ],
+    [
+     [
+      "Lo siguieron…",
+      "Lo siguieron…"
+     ],
+     [
+      "hasta",
+      "hasta"
+     ],
+     [
+      "el desagüe.",
+      "el desagüe."
+     ]
+    ],
+    [
+     [
+      "Nadie",
+      "Nadie"
+     ],
+     [
+      "lo vio *salir.",
+      "lo vio salir."
+     ]
+    ],
+    [
+     [
+      "Inky",
+      "Inky"
+     ],
+     [
+      "se había",
+      "se había"
+     ],
+     [
+      "escapado",
+      "escapado"
+     ],
+     [
+      "al *océano.",
+      "al océano."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "secreto",
+   "sentences": [
+    [
+     [
+      "¿Cómo",
+      "¿Cómo"
+     ],
+     [
+      "lo *hizo?",
+      "lo hizo?"
+     ]
+    ],
+    [
+     [
+      "El pulpo",
+      "El pulpo"
+     ],
+     [
+      "no tiene",
+      "no tiene"
+     ],
+     [
+      "!huesos.",
+      "huesos."
+     ]
+    ],
+    [
+     [
+      "Lo único",
+      "Lo único"
+     ],
+     [
+      "*duro",
+      "duro"
+     ],
+     [
+      "de su cuerpo",
+      "de su cuerpo"
+     ],
+     [
+      "es el *pico.",
+      "es el pico."
+     ]
+    ],
+    [
+     [
+      "Si el pico",
+      "Si el pico"
+     ],
+     [
+      "*cabe",
+      "cabe"
+     ],
+     [
+      "por un agujero,",
+      "por un agujero,"
+     ],
+     [
+      "el pulpo *entero",
+      "el pulpo entero"
+     ],
+     [
+      "también cabe.",
+      "también cabe."
+     ]
+    ],
+    [
+     [
+      "Los pulpos",
+      "Los pulpos"
+     ],
+     [
+      "aprenden *rápido,",
+      "aprenden rápido,"
+     ],
+     [
+      "y hasta pueden",
+      "y hasta pueden"
+     ],
+     [
+      "reconocer",
+      "reconocer"
+     ],
+     [
+      "*caras humanas.",
+      "caras humanas."
+     ]
+    ],
+    [
+     [
+      "Y Inky",
+      "Y Inky"
+     ],
+     [
+      "no es",
+      "no es"
+     ],
+     [
+      "el *único.",
+      "el único."
+     ]
+    ],
+    [
+     [
+      "En *Bermudas,",
+      "En Bermudas,"
+     ],
+     [
+      "un pulpo",
+      "un pulpo"
+     ],
+     [
+      "se *escapaba",
+      "se escapaba"
+     ],
+     [
+      "de su tanque",
+      "de su tanque"
+     ],
+     [
+      "varias veces",
+      "varias veces"
+     ],
+     [
+      "para *comerse",
+      "para comerse"
+     ],
+     [
+      "a los vecinos",
+      "a los vecinos"
+     ],
+     [
+      "de otros acuarios.",
+      "de otros acuarios."
+     ]
+    ],
+    [
+     [
+      "La historia",
+      "La historia"
+     ],
+     [
+      "de Inky",
+      "de Inky"
+     ],
+     [
+      "dio la vuelta",
+      "dio la vuelta"
+     ],
+     [
+      "al *mundo.",
+      "al mundo."
+     ]
+    ],
+    [
+     [
+      "Y el acuario",
+      "Y el acuario"
+     ],
+     [
+      "dijo",
+      "dijo"
+     ],
+     [
+      "que ahora",
+      "que ahora"
+     ],
+     [
+      "*vigilarían",
+      "vigilarían"
+     ],
+     [
+      "muy de cerca",
+      "muy de cerca"
+     ],
+     [
+      "al otro pulpo.",
+      "al otro pulpo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Tú lo habrías",
+      "¿Tú lo habrías"
+     ],
+     [
+      "dejado *escapar?",
+      "dejado escapar?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "!Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
