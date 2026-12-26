@@ -11,12 +11,20 @@ The channel owner reads English; write your messages to them in English. Everyth
    10:00 or 16:00) is listed there, do NOT make an episode: send the owner one short line ("Today's HH:MM slot already has
    epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
-## 0.5 Pick the visual style (cycle)
-Set `"style"` at the top level of script.json and in the topics.md line. The style comes from the episode number,
-4 styles in a fixed cycle starting at ep19: **ep19 3d, ep20 toon3d, ep21 neon, ep22 ilustrado, ep23 3d, ep24 toon3d…**
-(style = ["3d", "toon3d", "neon", "ilustrado"][(N - 19) % 4]). **3d and toon3d episodes are always single-animal**
-(one animal carries the whole video): for those two styles pick a single-animal format even if the format alternation
-says list. Never skip a style.
+## 0.5 Pick the visual style (cycle by slot)
+Set `"style"` at the top level of script.json and in the topics.md line. The style comes from this run's **slot index**
+k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot), so ep19 (12-26 10:00) is k = 0:
+- **k % 5 == 4 → style "cartoon"** (the 5th style). Cartoon episodes are NOT made by the slot run: a separate scheduled task
+  (the "cartoon builder", see `pipeline/cartoon/CARTOON.md`) builds them in advance on the owner's PC and lists the slot under
+  "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops this run. If a cartoon slot is NOT pre-scheduled (the
+  builder failed or the PC was off), make a **neon** episode instead and write "(cartoon fallback)" in the topics.md line.
+- otherwise j = k − floor((k + 1) / 5) (the number of non-cartoon slots before this one) and
+  style = ["3d", "toon3d", "neon", "ilustrado"][j % 4]. So: k0 3d, k1 toon3d, k2 neon, k3 ilustrado, k4 cartoon, k5 3d…
+**3d, toon3d and cartoon episodes are always single-animal** (one animal carries the whole video): for those styles pick a
+single-animal format even if the format alternation says list. Never skip a style.
+- **cartoon**: flat 2D cartoon animals and people on cards inside a colourful 3D world with ink lines (Remotion + three.js),
+  sticker graphics on every number/country/fact, original score + SFX, Spanish captions. Rendered on the owner's PC.
+  Everything is in `pipeline/cartoon/CARTOON.md`. See `episodes/capibara`.
 - **neon**: the original look. Dark glowing backgrounds (`BG`), particles, `label`/`tag` pills, gauges. Lowercase word-by-word captions.
 - **ilustrado**: storybook illustration. Backdrops: `jungle(ctx, T, "sunset"|"day"|"night"|"dusk")`, `studio(ctx, color)` for
   explainer moments, `underwater(ctx, T)`. Halftone texture is built in. Use `pill()` labels (dark box, yellow border),
