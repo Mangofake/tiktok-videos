@@ -1,0 +1,792 @@
+{
+ "style": "ilustrado",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un *animal",
+      "Hay un animal"
+     ],
+     [
+      "que construyó algo",
+      "que construyó algo"
+     ],
+     [
+      "que se ve",
+      "que se ve"
+     ],
+     [
+      "desde el !espacio.",
+      "desde el espacio."
+     ]
+    ],
+    [
+     [
+      "Y no es",
+      "Y no es"
+     ],
+     [
+      "el *castor.",
+      "el castor."
+     ]
+    ],
+    [
+     [
+      "Estos son",
+      "Estos son"
+     ],
+     [
+      "los *5 mejores",
+      "los cinco mejores"
+     ],
+     [
+      "*constructores",
+      "constructores"
+     ],
+     [
+      "del reino animal…",
+      "del reino animal…"
+     ]
+    ],
+    [
+     [
+      "y el número *uno",
+      "y el número uno"
+     ],
+     [
+      "lleva *trabajando",
+      "lleva trabajando"
+     ],
+     [
+      "*4.000 años.",
+      "cuatro mil años."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pergolero",
+   "sentences": [
+    [
+     [
+      "Número *5:",
+      "Número cinco:"
+     ],
+     [
+      "el !pergolero",
+      "el pergolero"
+     ],
+     [
+      "*satinado",
+      "satinado"
+     ],
+     [
+      "de *Australia.",
+      "de Australia."
+     ]
+    ],
+    [
+     [
+      "El *macho construye",
+      "El macho construye"
+     ],
+     [
+      "un *pasillo",
+      "un pasillo"
+     ],
+     [
+      "con dos paredes",
+      "con dos paredes"
+     ],
+     [
+      "de *ramitas.",
+      "de ramitas."
+     ]
+    ],
+    [
+     [
+      "Y luego",
+      "Y luego"
+     ],
+     [
+      "lo *decora…",
+      "lo decora…"
+     ]
+    ],
+    [
+     [
+      "solo con",
+      "solo con"
+     ],
+     [
+      "cosas *azules.",
+      "cosas azules."
+     ]
+    ],
+    [
+     [
+      "Plumas, *flores,",
+      "Plumas, flores,"
+     ],
+     [
+      "y si hay gente cerca,",
+      "y si hay gente cerca,"
+     ],
+     [
+      "*tapas de botellas",
+      "tapas de botellas"
+     ],
+     [
+      "y *pinzas de ropa.",
+      "y pinzas de ropa."
+     ]
+    ],
+    [
+     [
+      "Hasta *pinta las paredes",
+      "Hasta pinta las paredes"
+     ],
+     [
+      "con plantas *masticadas",
+      "con plantas masticadas"
+     ],
+     [
+      "y *saliva.",
+      "y saliva."
+     ]
+    ],
+    [
+     [
+      "Todo para",
+      "Todo para"
+     ],
+     [
+      "*impresionar",
+      "impresionar"
+     ],
+     [
+      "a una *hembra.",
+      "a una hembra."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene",
+      "que lo que viene"
+     ],
+     [
+      "es más *raro.",
+      "es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pezglobo",
+   "sentences": [
+    [
+     [
+      "Número *4:",
+      "Número cuatro:"
+     ],
+     [
+      "un !pez globo",
+      "un pez globo"
+     ],
+     [
+      "de *Japón.",
+      "de Japón."
+     ]
+    ],
+    [
+     [
+      "Mide apenas",
+      "Mide apenas"
+     ],
+     [
+      "*10 centímetros…",
+      "diez centímetros…"
+     ]
+    ],
+    [
+     [
+      "pero en el *fondo del mar",
+      "pero en el fondo del mar"
+     ],
+     [
+      "dibuja un *círculo",
+      "dibuja un círculo"
+     ],
+     [
+      "de *2 metros.",
+      "de dos metros."
+     ]
+    ],
+    [
+     [
+      "Lo hace *nadando",
+      "Lo hace nadando"
+     ],
+     [
+      "y agitando",
+      "y agitando"
+     ],
+     [
+      "sus *aletas,",
+      "sus aletas,"
+     ],
+     [
+      "de *7 a *9 días seguidos.",
+      "de siete a nueve días seguidos."
+     ]
+    ],
+    [
+     [
+      "Le salen *crestas,",
+      "Le salen crestas,"
+     ],
+     [
+      "*surcos",
+      "surcos"
+     ],
+     [
+      "y un *laberinto",
+      "y un laberinto"
+     ],
+     [
+      "en el centro.",
+      "en el centro."
+     ]
+    ],
+    [
+     [
+      "Los *buzos",
+      "Los buzos"
+     ],
+     [
+      "veían estos círculos",
+      "veían estos círculos"
+     ],
+     [
+      "desde *1995…",
+      "desde mil novecientos noventa y cinco…"
+     ]
+    ],
+    [
+     [
+      "y nadie sabía",
+      "y nadie sabía"
+     ],
+     [
+      "*quién los hacía.",
+      "quién los hacía."
+     ]
+    ],
+    [
+     [
+      "Si a la *hembra le gusta,",
+      "Si a la hembra le gusta,"
+     ],
+     [
+      "pone sus *huevos",
+      "pone sus huevos"
+     ],
+     [
+      "justo en el *centro.",
+      "justo en el centro."
+     ]
+    ],
+    [
+     [
+      "Pero el número *tres",
+      "Pero el número tres"
+     ],
+     [
+      "construye",
+      "construye"
+     ],
+     [
+      "un *edificio entero.",
+      "un edificio entero."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tejedor",
+   "sentences": [
+    [
+     [
+      "Número *3:",
+      "Número tres:"
+     ],
+     [
+      "el !tejedor",
+      "el tejedor"
+     ],
+     [
+      "*sociable",
+      "sociable"
+     ],
+     [
+      "de *África.",
+      "de África."
+     ]
+    ],
+    [
+     [
+      "Es un *pajarito",
+      "Es un pajarito"
+     ],
+     [
+      "de unos *30 gramos.",
+      "de unos treinta gramos."
+     ]
+    ],
+    [
+     [
+      "Pero *cientos de ellos",
+      "Pero cientos de ellos"
+     ],
+     [
+      "construyen *juntos",
+      "construyen juntos"
+     ],
+     [
+      "un solo",
+      "un solo"
+     ],
+     [
+      "nido *gigante.",
+      "nido gigante."
+     ]
+    ],
+    [
+     [
+      "Puede medir",
+      "Puede medir"
+     ],
+     [
+      "*6 metros de ancho",
+      "seis metros de ancho"
+     ],
+     [
+      "y pesar *1 tonelada",
+      "y pesar una tonelada"
+     ],
+     [
+      "o *más.",
+      "o más."
+     ]
+    ],
+    [
+     [
+      "Tanto,",
+      "Tanto,"
+     ],
+     [
+      "que a veces *rompe",
+      "que a veces rompe"
+     ],
+     [
+      "el *árbol",
+      "el árbol"
+     ],
+     [
+      "que lo sostiene.",
+      "que lo sostiene."
+     ]
+    ],
+    [
+     [
+      "Adentro tiene",
+      "Adentro tiene"
+     ],
+     [
+      "hasta *100 cámaras,",
+      "hasta cien cámaras,"
+     ],
+     [
+      "como *departamentos.",
+      "como departamentos."
+     ]
+    ],
+    [
+     [
+      "En las noches *frías,",
+      "En las noches frías,"
+     ],
+     [
+      "duermen en el *centro,",
+      "duermen en el centro,"
+     ],
+     [
+      "donde está",
+      "donde está"
+     ],
+     [
+      "más *calentito.",
+      "más calentito."
+     ]
+    ],
+    [
+     [
+      "Y algunos nidos",
+      "Y algunos nidos"
+     ],
+     [
+      "llevan *habitados",
+      "llevan habitados"
+     ],
+     [
+      "más de *100 años.",
+      "más de cien años."
+     ]
+    ],
+    [
+     [
+      "Y espera,",
+      "Y espera,"
+     ],
+     [
+      "que el número *dos",
+      "que el número dos"
+     ],
+     [
+      "se ve desde",
+      "se ve desde"
+     ],
+     [
+      "el *espacio.",
+      "el espacio."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "castor",
+   "sentences": [
+    [
+     [
+      "Número *2:",
+      "Número dos:"
+     ],
+     [
+      "el !castor.",
+      "el castor."
+     ]
+    ],
+    [
+     [
+      "En un parque",
+      "En un parque"
+     ],
+     [
+      "del *norte",
+      "del norte"
+     ],
+     [
+      "de *Canadá…",
+      "de Canadá…"
+     ]
+    ],
+    [
+     [
+      "hay una *presa",
+      "hay una presa"
+     ],
+     [
+      "de castores",
+      "de castores"
+     ],
+     [
+      "de unos *850 metros.",
+      "de unos ochocientos cincuenta metros."
+     ]
+    ],
+    [
+     [
+      "Es la más *larga",
+      "Es la más larga"
+     ],
+     [
+      "del *mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Mide más del *doble",
+      "Mide más del doble"
+     ],
+     [
+      "que la famosa",
+      "que la famosa"
+     ],
+     [
+      "presa *Hoover.",
+      "presa Hoover."
+     ]
+    ],
+    [
+     [
+      "Nadie la había visto…",
+      "Nadie la había visto…"
+     ]
+    ],
+    [
+     [
+      "hasta que en *2007",
+      "hasta que en dos mil siete"
+     ],
+     [
+      "un *científico",
+      "un científico"
+     ],
+     [
+      "la encontró",
+      "la encontró"
+     ],
+     [
+      "en *Google Earth.",
+      "en Google Earth."
+     ]
+    ],
+    [
+     [
+      "La construyeron",
+      "La construyeron"
+     ],
+     [
+      "varias *generaciones",
+      "varias generaciones"
+     ],
+     [
+      "de castores",
+      "de castores"
+     ],
+     [
+      "desde los años *70.",
+      "desde los años setenta."
+     ]
+    ],
+    [
+     [
+      "Pero el número *uno",
+      "Pero el número uno"
+     ],
+     [
+      "es mucho,",
+      "es mucho,"
+     ],
+     [
+      "mucho más *grande.",
+      "mucho más grande."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "termitas",
+   "sentences": [
+    [
+     [
+      "Número *1:",
+      "Número uno:"
+     ],
+     [
+      "las !termitas",
+      "las termitas"
+     ],
+     [
+      "de *Brasil.",
+      "de Brasil."
+     ]
+    ],
+    [
+     [
+      "En el *noreste de Brasil",
+      "En el noreste de Brasil"
+     ],
+     [
+      "hay unos",
+      "hay unos"
+     ],
+     [
+      "*200 millones",
+      "doscientos millones"
+     ],
+     [
+      "de *montículos de tierra.",
+      "de montículos de tierra."
+     ]
+    ],
+    [
+     [
+      "Cada uno mide",
+      "Cada uno mide"
+     ],
+     [
+      "unos *2,5 metros de alto",
+      "unos dos metros y medio de alto"
+     ],
+     [
+      "y *9 de ancho.",
+      "y nueve de ancho."
+     ]
+    ],
+    [
+     [
+      "Juntos cubren",
+      "Juntos cubren"
+     ],
+     [
+      "un área",
+      "un área"
+     ],
+     [
+      "del tamaño",
+      "del tamaño"
+     ],
+     [
+      "de *Gran Bretaña.",
+      "de Gran Bretaña."
+     ]
+    ],
+    [
+     [
+      "Y se ven",
+      "Y se ven"
+     ],
+     [
+      "desde el *espacio,",
+      "desde el espacio,"
+     ],
+     [
+      "en imágenes",
+      "en imágenes"
+     ],
+     [
+      "de *satélite.",
+      "de satélite."
+     ]
+    ],
+    [
+     [
+      "Los científicos",
+      "Los científicos"
+     ],
+     [
+      "*fecharon la tierra",
+      "fecharon la tierra"
+     ],
+     [
+      "de algunos…",
+      "de algunos…"
+     ]
+    ],
+    [
+     [
+      "y tenían",
+      "y tenían"
+     ],
+     [
+      "hasta *4.000 años.",
+      "hasta cuatro mil años."
+     ]
+    ],
+    [
+     [
+      "Movieron tanta *tierra",
+      "Movieron tanta tierra"
+     ],
+     [
+      "como para hacer",
+      "como para hacer"
+     ],
+     [
+      "*4.000 pirámides",
+      "cuatro mil pirámides"
+     ],
+     [
+      "de *Guiza.",
+      "de Guiza."
+     ]
+    ],
+    [
+     [
+      "Y lo más *loco:",
+      "Y lo más loco:"
+     ],
+     [
+      "no son *nidos.",
+      "no son nidos."
+     ]
+    ],
+    [
+     [
+      "Es la tierra",
+      "Es la tierra"
+     ],
+     [
+      "que sacaron",
+      "que sacaron"
+     ],
+     [
+      "al cavar *túneles",
+      "al cavar túneles"
+     ],
+     [
+      "para buscar *hojas secas.",
+      "para buscar hojas secas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te *sorprendió",
+      "¿Cuál te sorprendió"
+     ],
+     [
+      "más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo en",
+      "Te leo en"
+     ],
+     [
+      "los *comentarios.",
+      "los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

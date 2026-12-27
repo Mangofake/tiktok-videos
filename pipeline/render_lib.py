@@ -4370,3 +4370,294 @@ def globe(ctx, x, y, R, T, a=1.0, spin=0.0):
     ctx.restore()
     s = cairo.RadialGradient(x + R * 0.4, y + R * 0.4, R * 0.2, x, y, R * 1.05); s.add_color_stop_rgba(0, 0, 0, 0, 0); s.add_color_stop_rgba(1, 0, 0, 0, 0.45 * a)
     ctx.set_source(s); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.fill()
+
+# ---------------------------------------------------------------- ep21 builders (ilustrado): bowerbird, pufferfish, sociable weaver, beaver, termite + props
+SATIN = dict(body=(34, 36, 78), body_hi=(80, 90, 170), wing=(24, 24, 58), bill=(214, 222, 236), iris=(120, 90, 230), leg=(200, 190, 170))
+WEAVER = dict(body=(186, 160, 120), body_hi=(220, 200, 160), wing=(140, 112, 76), bill=(170, 170, 176), iris=(60, 40, 30), leg=(150, 130, 110),
+              cap=(150, 120, 80), bib=(30, 26, 26), scale=(80, 62, 44))
+GREENBIRD = dict(body=(120, 140, 80), body_hi=(196, 206, 150), wing=(90, 110, 60), bill=(60, 56, 50), iris=(110, 90, 200), leg=(180, 170, 150))
+
+def songbird(ctx, x, y, s, T, a=1.0, flip=False, pal=SATIN, hop=0.0, flap=0.0, beak=0.0, look=0.0, twig=False, item=None, phase=0.0):
+    """Perched storybook songbird, side view facing right; (x, y) = feet. hop 0..1 lifts it, flap 0..1 opens wings,
+    beak 0..1 opens the bill, look tilts the head, twig draws a twig in the bill, item = (r, g, b) small object in the bill."""
+    if a <= 0: return
+    hy = -abs(math.sin(T * 7 + phase)) * 40 * hop
+    ctx.save(); ctx.translate(x, y + hy); ctx.scale(-s if flip else s, s)
+    # legs
+    ctx.set_source_rgba(*rgb(pal["leg"], a)); ctx.set_line_width(7); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lx in (-10, 14):
+        ctx.move_to(lx, -40); ctx.line_to(lx - 4, 0); ctx.stroke(); ctx.move_to(lx - 18, 0); ctx.line_to(lx + 14, 0); ctx.stroke()
+    br = 1 + 0.03 * math.sin(T * 3 + phase)
+    # tail
+    ctx.set_source_rgba(*rgb(pal["wing"], a)); ctx.move_to(-60, -70); ctx.line_to(-150, -40); ctx.line_to(-145, -20); ctx.line_to(-50, -50); ctx.close_path(); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -130, 0, -30); g.add_color_stop_rgba(0, *rgb(pal["body_hi"], a)); g.add_color_stop_rgba(1, *rgb(pal["body"], a))
+    ctx.set_source(g); ctx.save(); ctx.translate(0, -80); ctx.rotate(-0.3); ctx.scale(80 * br, 52 * br); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    if "scale" in pal:
+        ctx.save(); ctx.translate(0, -80); ctx.rotate(-0.3); ctx.scale(80, 52); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.clip()
+        scales(ctx, -90, -130, 40, -40, 11, pal["scale"], a=0.55 * a); ctx.reset_clip()
+    # wing
+    wa = -0.9 * flap * (0.5 + 0.5 * math.sin(T * 22))
+    ctx.save(); ctx.translate(-5, -100); ctx.rotate(-0.25 + wa)
+    ctx.set_source_rgba(*rgb(pal["wing"], a)); ctx.move_to(30, 0); ctx.curve_to(10, -30, -60, -30, -100, 15); ctx.curve_to(-50, 25, 0, 25, 30, 0); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["wing"], 1.5), 0.5 * a)); ctx.set_line_width(3)
+    for k in range(3): ctx.move_to(-30 - k * 22, 5); ctx.line_to(-55 - k * 22, 16); ctx.stroke()
+    ctx.restore()
+    # head
+    ctx.save(); ctx.translate(62, -130); ctx.rotate(look * 0.4)
+    ctx.set_source_rgba(*rgb(pal["body"] if "cap" not in pal else pal["body_hi"], a)); ctx.arc(0, 0, 40, 0, 2 * math.pi); ctx.fill()
+    if "cap" in pal:
+        ctx.set_source_rgba(*rgb(pal["cap"], a)); ctx.arc(0, 0, 40, math.pi * 1.05, math.pi * 1.95); ctx.fill()
+        ctx.set_source_rgba(*rgb(pal["bib"], a)); ctx.move_to(20, 10); ctx.curve_to(30, 40, 0, 55, -15, 35); ctx.curve_to(0, 30, 10, 20, 20, 10); ctx.fill()
+    else:
+        ctx.set_source_rgba(*rgb(pal["body_hi"], 0.35 * a)); ctx.arc(-8, -14, 22, 0, 2 * math.pi); ctx.fill()
+    # bill (opens)
+    bo = 0.25 * beak
+    ctx.set_source_rgba(*rgb(pal["bill"], a))
+    ctx.save(); ctx.translate(34, 2); ctx.rotate(-bo); ctx.move_to(0, -12); ctx.line_to(40, 2); ctx.line_to(0, 2); ctx.close_path(); ctx.fill(); ctx.restore()
+    ctx.save(); ctx.translate(34, 2); ctx.rotate(bo); ctx.move_to(0, 2); ctx.line_to(34, 4); ctx.line_to(0, 12); ctx.close_path(); ctx.fill(); ctx.restore()
+    if twig:
+        ctx.set_source_rgba(0.45, 0.3, 0.18, a); ctx.set_line_width(6); ctx.move_to(10, 6); ctx.line_to(110, -10); ctx.stroke()
+        ctx.move_to(70, -4); ctx.line_to(90, -24); ctx.stroke()
+    if item:
+        ctx.set_source_rgba(*rgb(item, a)); _ellipse(ctx, 62, 4, 16, 12); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.5 * a); ctx.arc(57, 0, 4, 0, 2 * math.pi); ctx.fill()
+    # big eye
+    blink = 0.12 if (T * 0.7 + phase) % 3.0 < 0.12 else 1.0
+    ctx.set_source_rgba(1, 1, 1, a); _ellipse(ctx, 12, -6, 15, 16 * blink); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["iris"], a)); _ellipse(ctx, 15, -6, 10, 11 * blink); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, a); _ellipse(ctx, 16, -6, 5, 6 * blink); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(19, -10, 3.5, 0, 2 * math.pi); ctx.fill()
+    ctx.restore(); ctx.restore()
+
+def bower(ctx, x, y, s, a=1.0, build=1.0, deco=1.0, paint=0.0, T=0.0):
+    """Satin-bowerbird bower: avenue of two stick walls on the ground, blue treasures in front. (x, y) = ground centre."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3))
+    ctx.set_source_rgba(0.55, 0.44, 0.3, 0.6 * a); _ellipse(ctx, 0, 10, 330, 50); ctx.fill()
+    r = random.Random(5)
+    n = int(70 * clamp(build))
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        side = -1 if i % 2 else 1
+        bx = side * r.uniform(40, 70) + r.uniform(-120, 120) * 0.35; h = r.uniform(170, 240)
+        lean = side * r.uniform(0.05, 0.25)
+        col = mix((120, 84, 50), (190, 150, 96), r.random())
+        if paint > 0 and r.random() < 0.7: col = mix(col, (70, 80, 60), 0.6 * paint)
+        ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(r.uniform(5, 9))
+        ctx.move_to(bx, 0); ctx.line_to(bx - math.sin(lean) * h, -h); ctx.stroke()
+    if deco > 0:
+        rr = random.Random(9)
+        items = []
+        for i in range(26):
+            items.append((rr.uniform(-300, 300), rr.uniform(-10, 40), rr.choice(["cap", "peg", "feather", "flower"]), rr.uniform(0, 6.28)))
+        items.sort(key=lambda q: abs(q[0]))
+        m = int(len(items) * clamp(deco))
+        for (ix, iy, kind, rot) in items[:m]:
+            if abs(ix) < 90: continue
+            blue = mix((40, 90, 230), (90, 170, 255), (ix + 300) / 600)
+            ctx.save(); ctx.translate(ix, iy); ctx.rotate(rot * 0.3)
+            ctx.set_source_rgba(*rgb(blue, a))
+            if kind == "cap":
+                _ellipse(ctx, 0, 0, 16, 9); ctx.fill(); ctx.set_source_rgba(1, 1, 1, 0.5 * a); _ellipse(ctx, -4, -3, 5, 2); ctx.fill()
+            elif kind == "peg":
+                rrect(ctx, -22, -5, 44, 10, 4); ctx.fill()
+            elif kind == "feather":
+                ctx.move_to(-28, 0); ctx.curve_to(-10, -14, 14, -14, 28, 0); ctx.curve_to(14, 10, -10, 10, -28, 0); ctx.fill()
+            else:
+                for k in range(5): _ellipse(ctx, 9 * math.cos(k * 1.256), 9 * math.sin(k * 1.256) * 0.6, 7, 5); ctx.fill()
+                ctx.set_source_rgba(1, 0.9, 0.5, a); ctx.arc(0, 0, 4, 0, 2 * math.pi); ctx.fill()
+            ctx.restore()
+    ctx.restore()
+
+PUFFER = dict(body=(120, 104, 84), belly=(236, 228, 210), spot=(250, 250, 240), fin=(170, 150, 120), eye=(30, 40, 30))
+
+def pufferfish(ctx, x, y, s, T, a=1.0, flip=False, pal=PUFFER, swim=1.0, ang=0.0, puff=0.0):
+    """Small white-spotted pufferfish, side view facing right."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 6 * math.sin(T * 3)); ctx.rotate(ang); ctx.scale(-s if flip else s, s)
+    k = 1 + 0.35 * puff
+    tw_ = 0.35 * math.sin(T * 12) * swim
+    ctx.save(); ctx.translate(-80 * k, 0); ctx.rotate(tw_)
+    ctx.set_source_rgba(*rgb(pal["fin"], a)); ctx.move_to(0, 0); ctx.line_to(-60, -36); ctx.curve_to(-50, 0, -50, 0, -60, 36); ctx.close_path(); ctx.fill(); ctx.restore()
+    g = cairo.LinearGradient(0, -60 * k, 0, 60 * k); g.add_color_stop_rgba(0, *rgb(pal["body"], a)); g.add_color_stop_rgba(0.55, *rgb(pal["body"], a)); g.add_color_stop_rgba(0.62, *rgb(pal["belly"], a)); g.add_color_stop_rgba(1, *rgb(pal["belly"], a))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 95 * k, 58 * k); ctx.fill()
+    ctx.save(); _ellipse(ctx, 0, 0, 95 * k, 58 * k); ctx.clip()
+    r = random.Random(3); ctx.set_source_rgba(*rgb(pal["spot"], 0.9 * a))
+    for i in range(40):
+        px, py = r.uniform(-95, 90) * k, r.uniform(-58, 10) * k
+        ctx.arc(px, py, r.uniform(3, 6), 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    # dorsal fin + pectoral fin (fluttering)
+    ctx.set_source_rgba(*rgb(pal["fin"], a)); ctx.move_to(-30 * k, -52 * k); ctx.line_to(-60 * k, -80 * k - 6 * math.sin(T * 10)); ctx.line_to(-55 * k, -44 * k); ctx.close_path(); ctx.fill()
+    fa = 0.5 * math.sin(T * 18) * swim
+    ctx.save(); ctx.translate(20 * k, 10 * k); ctx.rotate(fa); ctx.set_source_rgba(*rgb(mul(pal["fin"], 1.2), 0.9 * a))
+    _ellipse(ctx, -14, 0, 22, 12); ctx.fill(); ctx.restore()
+    # eye + mouth
+    ctx.set_source_rgba(0.98, 0.95, 0.8, a); ctx.arc(52 * k, -16 * k, 17, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"], a)); ctx.arc(56 * k, -16 * k, 10, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(59 * k, -20 * k, 3.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.4, 0.25, 0.2, a); ctx.set_line_width(4); ctx.arc(90 * k, 8 * k, 8, 1.6, 4.6); ctx.stroke()
+    ctx.restore()
+
+def sand_circle(ctx, cx, cy, R, prog=1.0, maze=1.0, shells=0.0, a=1.0, tilt=0.42, T=0.0):
+    """The pufferfish's sand 'crop circle' seen at an angle: radial ridges between two rings + a maze in the centre.
+    prog 0..1 draws the ridges around, maze 0..1 the centre pattern, shells 0..1 shell decorations."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, tilt)
+    ctx.set_source_rgba(0.85, 0.78, 0.6, 0.35 * a); ctx.arc(0, 0, R * 1.08, 0, 2 * math.pi); ctx.fill()
+    n = 52; m = int(n * clamp(prog))
+    for i in range(m):
+        th = -math.pi / 2 + i / n * 2 * math.pi
+        for (off, col, lw) in ((0.035, (150, 130, 96), 16), (0, (246, 236, 206), 10)):
+            ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(lw)
+            ctx.move_to(math.cos(th + off) * R * 0.45, math.sin(th + off) * R * 0.45)
+            ctx.line_to(math.cos(th + off) * R, math.sin(th + off) * R); ctx.stroke()
+    if prog > 0.98:
+        ctx.set_source_rgba(0.96, 0.92, 0.8, a); ctx.set_line_width(10); ctx.arc(0, 0, R, 0, 2 * math.pi); ctx.stroke()
+    if maze > 0:
+        r = random.Random(4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgba(0.7, 0.62, 0.46, a * clamp(maze)); ctx.set_line_width(6)
+        for i in range(int(40 * clamp(maze))):
+            rr0 = r.uniform(0.05, 0.4) * R; th0 = r.uniform(0, 6.28); L = r.uniform(0.3, 0.9)
+            ctx.arc(0, 0, rr0, th0, th0 + L); ctx.stroke()
+    if shells > 0:
+        r = random.Random(8)
+        for i in range(int(16 * clamp(shells))):
+            th = r.uniform(0, 6.28); rr0 = R * r.uniform(0.55, 0.95)
+            ctx.set_source_rgba(1, 0.92, 0.86, a); ctx.arc(math.cos(th) * rr0, math.sin(th) * rr0, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def weaver_nest(ctx, x, y, s, a=1.0, xray=0.0, warm=0.0, grow=1.0, T=0.0, birds=0.0):
+    """Sociable-weaver colony nest hanging under a branch: huge haystack with entrance holes underneath.
+    (x, y) = centre of the branch line. xray 0..1 reveals the chambers, warm 0..1 glows the inner ones."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s * grow, 1e-3), max(s * grow, 1e-3))
+    ctx.set_source_rgba(0.35, 0.25, 0.16, a); ctx.set_line_width(26); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-440, 10); ctx.curve_to(-200, -30, 200, -20, 440, 20); ctx.stroke()
+    path = lambda: (ctx.move_to(-380, 0), ctx.curve_to(-420, 140, -360, 260, -200, 280), ctx.curve_to(-60, 300, 80, 300, 220, 280),
+                    ctx.curve_to(380, 260, 420, 140, 380, 0), ctx.close_path())
+    path(); g = cairo.LinearGradient(0, 0, 0, 300); g.add_color_stop_rgba(0, 0.86, 0.74, 0.46, a); g.add_color_stop_rgba(1, 0.62, 0.5, 0.3, a)
+    ctx.set_source(g); ctx.fill()
+    ctx.save(); path(); ctx.clip()
+    r = random.Random(2); ctx.set_line_width(3)
+    for i in range(320):
+        px, py = r.uniform(-420, 420), r.uniform(0, 300); L = r.uniform(20, 50); th = r.uniform(-0.6, 0.6) + (0.4 if px > 0 else -0.4)
+        ctx.set_source_rgba(*rgb(mix((150, 120, 70), (240, 220, 160), r.random()), 0.8 * a))
+        ctx.move_to(px, py); ctx.line_to(px + L * math.cos(th), py + L * math.sin(th)); ctx.stroke()
+    halftone(ctx, a=0.10 * a, cell=10)
+    if xray > 0:
+        ctx.set_source_rgba(0.12, 0.08, 0.05, 0.55 * xray * a); ctx.paint()
+        rc = random.Random(6)
+        for row in range(3):
+            for col in range(9):
+                cx_ = -320 + col * 80 + (40 if row % 2 else 0); cy_ = 70 + row * 70
+                if abs(cx_) > 340 - row * 20: continue
+                inner = 1 - min(1, abs(cx_) / 300)
+                c = mix((255, 200, 120), (255, 120, 60), inner * warm)
+                ctx.set_source_rgba(*rgb(c, xray * a * (0.6 + 0.4 * inner * warm)))
+                _ellipse(ctx, cx_, cy_, 30, 24); ctx.fill()
+                if birds > 0 and rc.random() < 0.6:
+                    ctx.set_source_rgba(0.5, 0.38, 0.25, xray * a * birds); _ellipse(ctx, cx_, cy_ + 4, 14, 10); ctx.fill()
+                    ctx.set_source_rgba(0, 0, 0, xray * a * birds); ctx.arc(cx_ + 6, cy_, 2.5, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(0.15, 0.1, 0.06, a)
+    for hx in (-260, -170, -80, 10, 100, 190, 270):
+        _ellipse(ctx, hx, 282 - 0.0008 * hx * hx * 4 + 4, 18, 8); ctx.fill()
+    ctx.restore()
+
+BEAVER = dict(fur=(122, 80, 48), fur_d=(86, 54, 32), belly=(160, 116, 76), tail=(60, 48, 46), tooth=(240, 140, 50), nose=(40, 28, 24))
+
+def beaver(ctx, x, y, s, T, a=1.0, flip=False, pal=BEAVER, walk=0.0, swim=0.0, chew=0.0, stick=False, look=0.0):
+    """Storybook beaver, side view facing right. (x, y) = feet (or the waterline when swim=1)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    bob = 4 * math.sin(T * 6) * walk
+    # tail (flat paddle with cross-hatch)
+    ctx.save(); ctx.translate(-120, -40 + bob); ctx.rotate(0.15 + 0.08 * math.sin(T * 4) * (walk + swim))
+    ctx.set_source_rgba(*rgb(pal["tail"], a)); _ellipse(ctx, -70, 0, 80, 26); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["tail"], 1.5), 0.5 * a)); ctx.set_line_width(2)
+    for k in range(-6, 7): ctx.move_to(-70 + k * 12 - 10, -24); ctx.line_to(-70 + k * 12 + 10, 24); ctx.stroke(); ctx.move_to(-70 + k * 12 + 10, -24); ctx.line_to(-70 + k * 12 - 10, 24); ctx.stroke()
+    ctx.restore()
+    # legs
+    if swim < 0.5:
+        for (lx, ph) in ((-60, 0), (60, math.pi)):
+            ctx.set_source_rgba(*rgb(pal["fur_d"], a)); sw = 12 * math.sin(T * 8 + ph) * walk
+            _ellipse(ctx, lx + sw, -18, 26, 22); ctx.fill()
+            ctx.set_source_rgba(*rgb(pal["nose"], a)); _ellipse(ctx, lx + sw + 10, -2, 26, 9); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -170, 0, -10); g.add_color_stop_rgba(0, *rgb(mul(pal["fur"], 1.15), a)); g.add_color_stop_rgba(1, *rgb(pal["fur_d"], a))
+    ctx.set_source(g); _ellipse(ctx, 0, -80 + bob, 140, 82); ctx.fill()
+    _fur(ctx, 0, -100 + bob, 120, 55, mul(pal["fur"], 1.35), n=70, seed=4, L=16, a=0.4 * a)
+    # head
+    hx, hy = 125, -120 + bob
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(look * 0.3)
+    ctx.set_source_rgba(*rgb(pal["fur"], a)); _ellipse(ctx, 0, 0, 66, 56); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["fur_d"], a)); ctx.arc(-30, -48, 14, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"], a)); _ellipse(ctx, 44, 16, 34, 28); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["nose"], a)); _ellipse(ctx, 70, 2, 14, 10); ctx.fill()
+    jaw = 6 * abs(math.sin(T * 14)) * chew
+    ctx.set_source_rgba(*rgb(pal["tooth"], a)); rrect(ctx, 52, 34, 9, 22 + jaw * 0.3, 2); ctx.fill(); rrect(ctx, 62, 34, 9, 22 + jaw * 0.3, 2); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(18, -12, 14, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(0.08, 0.06, 0.05, a); ctx.arc(21, -12, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(24, -16, 3.5, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["fur_d"], a)); ctx.set_line_width(2)
+    for k in (-1, 0, 1): ctx.move_to(60, 16 + k * 6); ctx.line_to(100, 10 + k * 14); ctx.stroke()
+    if stick:
+        ctx.set_source_rgba(0.5, 0.34, 0.2, a); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-20, 46); ctx.line_to(140, 40); ctx.stroke()
+        ctx.set_source_rgba(0.3, 0.6, 0.3, a); leaf(ctx, 120, 40, 40, -0.8, (70, 140, 70), a=a)
+    ctx.restore()
+    if swim > 0:
+        # water covers the lower body
+        ctx.set_source_rgba(0.2, 0.42, 0.55, 0.92 * swim * a); ctx.rectangle(-320, -70, 640, 200); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.6 * swim * a); ctx.set_line_width(4)
+        for k in range(4): ctx.move_to(-240 + k * 150 + 20 * math.sin(T * 2 + k), -70); ctx.curve_to(-220 + k * 150, -78, -190 + k * 150, -78, -170 + k * 150, -70); ctx.stroke()
+    ctx.restore()
+
+def beaver_dam(ctx, x0, x1, y, a=1.0, prog=1.0, h=70, seed=3, water=True):
+    """Long beaver dam seen from the side: a mound of crossed sticks and mud from x0 to x0+(x1-x0)*prog."""
+    if a <= 0 or prog <= 0: return
+    xe = x0 + (x1 - x0) * clamp(prog)
+    if water:
+        ctx.set_source_rgba(0.18, 0.4, 0.55, 0.95 * a); ctx.rectangle(x0 - 400, y - h * 0.55, (xe - x0) + 800, h * 2); ctx.fill()
+    ctx.set_source_rgba(0.36, 0.26, 0.18, a); ctx.move_to(x0, y + h * 0.4)
+    ctx.curve_to(x0, y - h, xe, y - h, xe, y + h * 0.4); ctx.close_path(); ctx.fill()
+    r = random.Random(seed); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    n = int(abs(xe - x0) / 6)
+    for i in range(n):
+        px = r.uniform(x0, xe); py = y + r.uniform(-h * 0.55, h * 0.3); L = r.uniform(30, 80); th = r.uniform(-0.7, 0.7)
+        ctx.set_source_rgba(*rgb(mix((110, 78, 48), (196, 160, 110), r.random()), a)); ctx.set_line_width(r.uniform(4, 8))
+        ctx.move_to(px - L / 2 * math.cos(th), py - L / 2 * math.sin(th)); ctx.line_to(px + L / 2 * math.cos(th), py + L / 2 * math.sin(th)); ctx.stroke()
+
+def termite(ctx, x, y, s, T, a=1.0, flip=False, walk=1.0, soil=False, col=(244, 228, 196), head=(176, 100, 50)):
+    """Worker termite, side view facing right; soil=True carries a crumb of earth."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    ctx.set_source_rgba(*rgb(mul(head, 0.8), a)); ctx.set_line_width(4); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(3):
+        sw = 0.5 * math.sin(T * 16 + k * 2) * walk; lx = -10 + k * 18
+        ctx.move_to(lx, -12); ctx.line_to(lx - 10 + 10 * sw, 0); ctx.line_to(lx - 16 + 12 * sw, 8); ctx.stroke()
+    g = cairo.LinearGradient(0, -40, 0, 0); g.add_color_stop_rgba(0, *rgb(col, a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.8), a))
+    ctx.set_source(g); _ellipse(ctx, -34, -18, 34, 18); ctx.fill(); _ellipse(ctx, 6, -18, 14, 12); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(col, 0.75), 0.8 * a)); ctx.set_line_width(2)
+    for k in range(4): ctx.move_to(-56 + k * 12, -32); ctx.line_to(-56 + k * 12, -4); ctx.stroke()
+    ctx.set_source_rgba(*rgb(head, a)); _ellipse(ctx, 30, -22, 18, 15); ctx.fill()
+    ctx.set_line_width(3); ctx.move_to(40, -32); ctx.curve_to(52, -48, 62, -46, 70, -40); ctx.stroke()
+    ctx.move_to(46, -16); ctx.line_to(54, -10); ctx.stroke()
+    if soil: ctx.set_source_rgba(0.5, 0.33, 0.2, a); ctx.arc(56, -12, 10, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def caatinga(ctx, T, a=1.0, y=1250, mounds=12, seed=5, mood="day"):
+    """Dry thorny scrub of NE Brazil with termite mounds (cones) between grey shrubs."""
+    sky(ctx, (90, 170, 220) if mood == "day" else (240, 150, 80), (240, 220, 170), mid=(170, 210, 220) if mood == "day" else (250, 190, 120))
+    sun(ctx, 840, 470, 90, col=(255, 236, 150))
+    hills(ctx, y - 160, (160, 150, 110), amp=30, seed=seed)
+    r = random.Random(seed)
+    items = sorted([(r.uniform(0, W), r.uniform(y - 140, y + 120), r.random()) for _ in range(mounds)], key=lambda q: q[1])
+    ctx.set_source_rgba(0.74, 0.62, 0.42, a); ctx.rectangle(0, y - 140, W, H); ctx.fill()
+    for (mx, my, k) in items:
+        sc = 0.25 + 0.4 * (my - (y - 140)) / 260
+        if k < 0.35: bush(ctx, mx, my, 70 * sc * 2, (120, 120, 90), seed=int(k * 100))
+        else: termite_mound(ctx, mx, my, sc * 0.7, a=a, col=(196, 150, 100))
+    halftone(ctx, a=0.12, cell=12)
