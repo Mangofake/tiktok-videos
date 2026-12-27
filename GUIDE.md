@@ -182,7 +182,7 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
 `git add episodes/epNN/{script.json,scenes.py,timeline.json,final.mp4}`; commit ("Add episode NN: <topic>"); `git push origin videos`.
 Video URL: `https://raw.githubusercontent.com/Mangofake/tiktok-videos/videos/episodes/epNN/final.mp4`
 
-## 8. Schedule on TikTok (Buffer)
+## 8. Schedule on TikTok (Buffer), then YouTube (8b)
 - Organization and TikTok channel IDs: given in the scheduled task's instructions (not stored here).
 - `upload_asset` with the URL above → asset id (wait with `list_assets` if "processing").
 - `create_post`: channelId above, schedulingType `automatic`, mode `customScheduled`, `dueAt` = the slot this run is for
@@ -190,6 +190,15 @@ Video URL: `https://raw.githubusercontent.com/Mangofake/tiktok-videos/videos/epi
   metadata `{"tiktok": {"isAiGenerated": false}}` (the owner's choice; the videos are cartoons, not realistic scenes).
 - Caption (Spanish): hook line + emoji + question for comments, then 5–8 hashtags (#animales #datoscuriosos #sabiasque #naturaleza + topic tags + #fyp).
 - If the slot time has already passed (the run was delayed), schedule it for the next 10:00 or 16:00 slot instead and tell the owner.
+
+## 8b. Also post it as a YouTube Short (Buffer)
+- YouTube channel ID: given in the scheduled task's instructions (not stored here). Reuse the same asset id from step 8.
+- `create_post` on the YouTube channel, schedulingType `automatic`, mode `customScheduled`, the **same `dueAt`** as the TikTok post.
+- metadata `{"youtube": {"type": "short", "title": "<short hook title, max ~70 chars> #shorts", "categoryId": "15",
+  "madeForKids": false, "isAiGenerated": false, "privacy": "public", "notifySubscribers": true}}`.
+- Text: the TikTok caption, with `#fyp` replaced by `#shorts` and at most 5 hashtags.
+- A Short must be **under 3:00**: keep every final.mp4 between 150 and 178 s. If it is longer, post TikTok only and tell the owner.
+- If the YouTube post fails, keep the TikTok post and tell the owner.
 
 ## 9. Log and report
 - Append to `topics.md`: `- epNN · YYYY-MM-DD · format · topic · scheduled HH:MM`. Commit and push.
