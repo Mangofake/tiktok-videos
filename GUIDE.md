@@ -191,7 +191,15 @@ Video URL: `https://raw.githubusercontent.com/Mangofake/tiktok-videos/videos/epi
 - Caption (Spanish): hook line + emoji + question for comments, then 5–8 hashtags (#animales #datoscuriosos #sabiasque #naturaleza + topic tags + #fyp).
 - If the slot time has already passed (the run was delayed), schedule it for the next 10:00 or 16:00 slot instead and tell the owner.
 
-## 8b. Also post it as a YouTube Short (Buffer)
+## 8b. Also post it as a YouTube Short
+Buffer's free plan only allows ONE YouTube Short per 24 hours, so the two daily slots use different tools:
+- **10:00 slot → Buffer** (as below).
+- **16:00 slot → Windsor.ai** `youtube_upload_video` (account id given in the scheduled task), with
+  video_url = the raw GitHub URL of final.mp4, the same title/description rules, category_id "15", made_for_kids false,
+  tags (5–8 plain words), privacy_status "private" and publish_at = the 16:00 slot (ISO 8601 with offset) so YouTube
+  publishes it at that time. If the run is already past 16:00, upload with privacy_status "public" and no publish_at.
+
+Buffer (10:00 slot):
 - YouTube channel ID: given in the scheduled task's instructions (not stored here). Reuse the same asset id from step 8.
 - `create_post` on the YouTube channel, schedulingType `automatic`, mode `customScheduled`, the **same `dueAt`** as the TikTok post.
 - metadata `{"youtube": {"type": "short", "title": "<short hook title, max ~70 chars> #shorts", "categoryId": "15",
