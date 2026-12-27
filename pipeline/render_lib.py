@@ -4661,3 +4661,142 @@ def caatinga(ctx, T, a=1.0, y=1250, mounds=12, seed=5, mood="day"):
         if k < 0.35: bush(ctx, mx, my, 70 * sc * 2, (120, 120, 90), seed=int(k * 100))
         else: termite_mound(ctx, mx, my, sc * 0.7, a=a, col=(196, 150, 100))
     halftone(ctx, a=0.12, cell=12)
+
+# ---------------------------------------------------------------- ep22: flamingo (+ lake, crop-milk drop, hammock icon)
+FLAMINGO = dict(body=(246, 128, 150), body_hi=(255, 186, 196), wing=(236, 84, 112), black=(26, 20, 26), leg=(240, 120, 140),
+                leg_d=(200, 88, 110), bill=(250, 226, 220), eye=(250, 210, 80), neck=(248, 140, 160))
+FLAMINGO_PALE = dict(FLAMINGO, body=(240, 214, 214), body_hi=(252, 240, 238), wing=(230, 176, 182), neck=(242, 222, 222),
+                     leg=(232, 168, 170), leg_d=(196, 138, 140))
+FLAMINGO_CHICK = dict(FLAMINGO, body=(176, 176, 182), body_hi=(220, 220, 224), wing=(150, 150, 158), black=(120, 120, 128),
+                      leg=(90, 90, 96), leg_d=(70, 70, 76), bill=(60, 60, 66), neck=(190, 190, 196), eye=(40, 40, 40))
+
+def _two_bone(hx, hy, fx, fy, L1, L2, back=1):
+    """Joint position for a two-segment limb from hip (hx,hy) to foot (fx,fy); back=1 puts the joint toward -x."""
+    dx, dy = fx - hx, fy - hy; d = max(1e-3, min(math.hypot(dx, dy), L1 + L2 - 1e-3))
+    a = (L1 * L1 - L2 * L2 + d * d) / (2 * d); h = math.sqrt(max(0.0, L1 * L1 - a * a))
+    mx, my = hx + dx * a / d, hy + dy * a / d
+    nx, ny = -dy / d, dx / d          # perpendicular
+    j1 = (mx + nx * h, my + ny * h); j2 = (mx - nx * h, my - ny * h)
+    return j1 if (j1[0] < j2[0]) == (back == 1) else j2
+
+def flamingo(ctx, x, y, s, T, a=1.0, flip=False, pal=FLAMINGO, walk=0.0, one_leg=0.0, feed=0.0, sleep=0.0,
+             bill_bend=1.0, look=0.0, pump=0.0, legs=1.0):
+    """Flamingo, side view facing right. (x, y) = ground point under the standing leg; ~690*s tall standing.
+    walk 0..1 gait; one_leg 0..1 folds the far leg up (heel pointing back); feed 0..1 head upside down in the water in front
+    (bill toward the feet); sleep 0..1 head resting on the back; bill_bend 0 = straight chick bill; pump = tongue pumping (0..1).
+    Returns dict of joints in screen coords: knee (hidden in the body), ankle (visible 'backward knee'), foot, head."""
+    out = {}
+    if a <= 0: return out
+    sx = -s if flip else s
+    def P(px, py): return (x + px * sx, y + py * s)
+    ctx.save(); ctx.translate(x, y); ctx.scale(sx, s); ctx.push_group()
+    bob = 4 * math.sin(T * 2.0) * (1 - sleep) + (6 * math.sin(T * 6) * walk)
+    tilt = 0.18 * feed
+    hip = (0.0, -320 + bob + 30 * feed)
+    L1, L2 = 175 * legs, 165 * legs
+    # ---- legs
+    def leg(far, ph):
+        if far and one_leg > 0:
+            fx0, fy0 = (14 + 40 * math.sin(ph) * walk, -max(0.0, math.cos(ph)) * 40 * walk) if walk else (14, 0)
+            fx, fy = lerp(fx0, 40, one_leg), lerp(fy0, -270, one_leg)
+        else:
+            fx, fy = (50 * math.sin(ph) * walk + (14 if far else 0), -max(0.0, math.cos(ph)) * 46 * walk)
+        hx, hy = hip[0] + (14 if far else 0), hip[1]
+        ax, ay = _two_bone(hx, hy, fx, fy, L1, L2, back=1)
+        c = pal["leg_d"] if far else pal["leg"]
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.set_source_rgba(*rgb(c)); ctx.set_line_width(15)
+        ctx.move_to(hx, hy); ctx.line_to(ax, ay); ctx.stroke()
+        ctx.set_line_width(12); ctx.move_to(ax, ay); ctx.line_to(fx, fy); ctx.stroke()
+        ctx.arc(ax, ay, 11, 0, 2 * math.pi); ctx.fill()           # the 'backward knee' (ankle)
+        # webbed foot pointing forward (folded when lifted)
+        lift = clamp(-fy / 60)
+        fl = lerp(46, 20, lift)
+        ctx.move_to(fx - 6, fy); ctx.line_to(fx + fl, fy + 4 - 10 * lift); ctx.line_to(fx + fl * 0.8, fy + 12 - 8 * lift); ctx.close_path(); ctx.fill()
+        return (ax, ay), (fx, fy), (hx, hy)
+    far = leg(True, T * 6 + math.pi)
+    # ---- tail + body
+    bx, by = hip[0] + 10, hip[1] - 40
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(-0.08 + tilt)
+    ctx.set_source_rgba(*rgb(pal["black"])); ctx.move_to(-60, -10); ctx.curve_to(-120, -12, -150, 0, -160, 16); ctx.curve_to(-120, 20, -80, 22, -50, 24); ctx.close_path(); ctx.fill()
+    g = cairo.LinearGradient(0, -70, 0, 70); g.add_color_stop_rgba(0, *rgb(pal["body_hi"])); g.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 0, 118, 64); ctx.fill()
+    ctx.move_to(-110, -6); ctx.curve_to(-140, 0, -150, 14, -142, 22); ctx.curve_to(-120, 24, -100, 30, -80, 40); ctx.close_path(); ctx.fill()
+    # folded wing: coral coverts + black flight-feather edge
+    ctx.set_source_rgba(*rgb(pal["wing"])); ctx.move_to(70, -30); ctx.curve_to(20, -52, -80, -44, -128, -6); ctx.curve_to(-90, 18, 0, 24, 60, 4); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["black"])); ctx.move_to(-60, -6); ctx.curve_to(-90, -18, -120, -14, -136, -2); ctx.curve_to(-110, 8, -80, 8, -60, 4); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["wing"], 1.15), 0.7)); ctx.set_line_width(3)
+    for i in range(5): ctx.move_to(40 - i * 26, -26 + i * 3); ctx.curve_to(20 - i * 26, -14 + i * 3, 0 - i * 26, -4 + i * 2, -14 - i * 26, 4); ctx.stroke()
+    ctx.restore()
+    out["knee"] = P(hip[0] + 6, hip[1] + 6)
+    # ---- neck + head
+    chest = (bx + 96, by - 26)
+    # head target: standing (look sways), feeding (upside-down in front, at the waterline), sleeping (on the back)
+    hs = (bx + 80 + 18 * look, -680 + bob * 0.6 + 6 * math.sin(T * 1.3)); hf = (bx + 190, -14 + 6 * math.sin(T * 2.2)); hz = (bx - 40, by - 62)
+    k_st = 1 - feed - sleep
+    hx = hs[0] * k_st + hf[0] * feed + hz[0] * sleep; hy = hs[1] * k_st + hf[1] * feed + hz[1] * sleep
+    # neck control points
+    c1s, c2s = (chest[0] + 70, chest[1] - 80), (hx - 80, hy + 170)
+    c1f, c2f = (chest[0] + 110, chest[1] - 60), (hx + 60, hy - 140)
+    c1z, c2z = (chest[0] + 50, chest[1] - 90), (hx + 70, hy - 40)
+    c1 = (c1s[0] * k_st + c1f[0] * feed + c1z[0] * sleep, c1s[1] * k_st + c1f[1] * feed + c1z[1] * sleep)
+    c2 = (c2s[0] * k_st + c2f[0] * feed + c2z[0] * sleep, c2s[1] * k_st + c2f[1] * feed + c2z[1] * sleep)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for wdt, col in ((34, mul(pal["neck"], 0.86)), (26, pal["neck"])):
+        ctx.set_source_rgba(*rgb(col)); ctx.set_line_width(wdt)
+        ctx.move_to(*chest); ctx.curve_to(c1[0], c1[1], c2[0], c2[1], hx, hy); ctx.stroke()
+    ctx.set_source_rgba(*rgb(pal["neck"])); _ellipse(ctx, chest[0] - 10, chest[1] + 4, 34, 30); ctx.fill()
+    ang = math.pi * feed + (math.pi * 0.92) * sleep
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang)
+    ctx.set_source_rgba(*rgb(pal["neck"])); ctx.arc(0, 0, 25, 0, 2 * math.pi); ctx.fill()
+    # bill: thick base, bent down in the middle, black tip
+    bb = bill_bend
+    ctx.set_source_rgba(*rgb(pal["bill"]))
+    ctx.move_to(14, -18); ctx.curve_to(40, -22, 60, -16, 70, -6); ctx.curve_to(80, 10 * bb, 86, 30 * bb, 84, 50 * bb + 2)
+    ctx.line_to(74, 46 * bb + 6); ctx.curve_to(70, 26 * bb + 8, 58, 14, 40, 16); ctx.curve_to(30, 18, 18, 16, 12, 10); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["black"])); ctx.move_to(72, -2); ctx.curve_to(80, 10 * bb, 86, 30 * bb, 84, 50 * bb + 2); ctx.line_to(74, 46 * bb + 6)
+    ctx.curve_to(70, 30 * bb + 8, 64, 16, 56, 10); ctx.close_path(); ctx.fill()
+    if pump > 0:   # water jets out of the bill sides
+        ctx.set_source_rgba(0.75, 0.9, 1, 0.8 * pump)
+        for k in range(3):
+            ph = (T * 4 + k / 3) % 1
+            ctx.arc(60 + 20 * ph, 30 + 40 * ph, 5 * (1 - ph) + 1, 0, 2 * math.pi); ctx.fill()
+    # eye
+    if sleep > 0.5:
+        ctx.set_source_rgba(0.2, 0.1, 0.12, 1); ctx.set_line_width(3); ctx.arc(2, -4, 7, 0.2, math.pi - 0.2); ctx.stroke()
+    else:
+        ctx.set_source_rgba(*rgb(pal["eye"])); ctx.arc(2, -6, 8, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0.05, 0.04, 0.05, 1); ctx.arc(3, -6, 4, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(4.5, -8, 1.6, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    near = leg(False, T * 6)
+    out["ankle"] = P(*near[0]); out["foot"] = P(*near[1]); out["head"] = P(hx, hy); out["ankle_far"] = P(*far[0])
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+    return out
+
+def lake(ctx, y, T, a=1.0, col=(40, 110, 150), red=0.0, crust=0.0):
+    """Shallow lake surface from y down. red 0..1 tints it Natron red; crust 0..1 adds white salt crust patches."""
+    if a <= 0: return
+    c = mix(col, (170, 60, 50), red)
+    g = cairo.LinearGradient(0, y, 0, y + 400); g.add_color_stop_rgba(0, *rgb(mul(c, 1.15), 0.95 * a)); g.add_color_stop_rgba(1, *rgb(mul(c, 0.5), 0.9 * a))
+    ctx.set_source(g); ctx.rectangle(0, y, W, H - y); ctx.fill()
+    ctx.set_line_width(3)
+    for i in range(14):
+        yy = y + 14 + i * 22; ph = T * 1.4 + i
+        ctx.set_source_rgba(1, 1, 1, 0.12 * a * (1 - i / 14))
+        for k in range(5):
+            xx = ((k * 260 + i * 90 + T * 30 * (1 + i % 3)) % (W + 200)) - 100
+            ctx.move_to(xx, yy); ctx.line_to(xx + 70 + 20 * math.sin(ph + k), yy); ctx.stroke()
+    if crust > 0:
+        r = random.Random(4)
+        for i in range(10):
+            xx, yy = r.uniform(0, W), y + r.uniform(20, 300)
+            ctx.set_source_rgba(0.96, 0.93, 0.88, 0.75 * crust * a); _ellipse(ctx, xx, yy, r.uniform(50, 120), r.uniform(8, 18)); ctx.fill()
+
+def flamingo_crowd(ctx, y, T, a=1.0, n=9, s=0.32, seed=6, pal=FLAMINGO):
+    """A row of small flamingos (some feeding, some on one leg) standing at ground line y."""
+    r = random.Random(seed)
+    for i in range(n):
+        x = 60 + i * (W - 120) / max(1, n - 1) + r.uniform(-25, 25)
+        flamingo(ctx, x, y + r.uniform(-8, 8), s * r.uniform(0.85, 1.1), T + r.uniform(0, 6), a=a, pal=pal, flip=r.random() < 0.4,
+                 feed=1.0 if r.random() < 0.3 else 0.0, one_leg=1.0 if r.random() < 0.3 else 0.0)

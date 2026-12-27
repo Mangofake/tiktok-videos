@@ -1,0 +1,654 @@
+{
+ "style": "neon",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "El flamenco no nace *rosado…",
+      "El flamenco no nace rosado…"
+     ]
+    ],
+    [
+     [
+      "y sus rodillas",
+      "y sus rodillas"
+     ],
+     [
+      "no son !rodillas.",
+      "no son rodillas."
+     ]
+    ],
+    [
+     [
+      "Y el último dato",
+      "Y el último dato"
+     ],
+     [
+      "es tan *extremo",
+      "es tan extremo"
+     ],
+     [
+      "que parece mentira.",
+      "que parece mentira."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato número *uno:",
+      "Dato número uno:"
+     ],
+     [
+      "el color.",
+      "el color."
+     ]
+    ],
+    [
+     [
+      "Los pollitos nacen",
+      "Los pollitos nacen"
+     ],
+     [
+      "*grises",
+      "grises"
+     ],
+     [
+      "o blanquecinos.",
+      "o blanquecinos."
+     ]
+    ],
+    [
+     [
+      "El rosado viene",
+      "El rosado viene"
+     ],
+     [
+      "de lo que *comen:",
+      "de lo que comen:"
+     ]
+    ],
+    [
+     [
+      "algas y camarones diminutos",
+      "algas y camarones diminutos"
+     ],
+     [
+      "llenos de pigmentos",
+      "llenos de pigmentos"
+     ],
+     [
+      "llamados !carotenoides.",
+      "llamados carotenoides."
+     ]
+    ],
+    [
+     [
+      "Su cuerpo los transforma",
+      "Su cuerpo los transforma"
+     ],
+     [
+      "en plumas rosadas,",
+      "en plumas rosadas,"
+     ],
+     [
+      "como un *tinte natural.",
+      "como un tinte natural."
+     ]
+    ],
+    [
+     [
+      "Tardan unos *3 años",
+      "Tardan unos tres años"
+     ],
+     [
+      "en ponerse rosados del todo.",
+      "en ponerse rosados del todo."
+     ]
+    ],
+    [
+     [
+      "Y si dejaran de comerlos,",
+      "Y si dejaran de comerlos,"
+     ],
+     [
+      "poco a poco",
+      "poco a poco"
+     ],
+     [
+      "perderían el *color.",
+      "perderían el color."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene es más raro.",
+      "que lo que viene es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato número *dos:",
+      "Dato número dos:"
+     ],
+     [
+      "la rodilla al revés.",
+      "la rodilla al revés."
+     ]
+    ],
+    [
+     [
+      "Parece que el flamenco",
+      "Parece que el flamenco"
+     ],
+     [
+      "dobla la rodilla",
+      "dobla la rodilla"
+     ],
+     [
+      "hacia *atrás.",
+      "hacia atrás."
+     ]
+    ],
+    [
+     [
+      "Pero no:",
+      "Pero no:"
+     ],
+     [
+      "esa articulación",
+      "esa articulación"
+     ],
+     [
+      "es su !tobillo.",
+      "es su tobillo."
+     ]
+    ],
+    [
+     [
+      "La rodilla de verdad",
+      "La rodilla de verdad"
+     ],
+     [
+      "está mucho más arriba,",
+      "está mucho más arriba,"
+     ],
+     [
+      "escondida bajo las *plumas.",
+      "escondida bajo las plumas."
+     ]
+    ],
+    [
+     [
+      "El más grande",
+      "El más grande"
+     ],
+     [
+      "mide hasta *1,5 metros",
+      "mide hasta un metro y medio"
+     ],
+     [
+      "y casi todo es *pata.",
+      "y casi todo es pata."
+     ]
+    ],
+    [
+     [
+      "Imagínate caminar",
+      "Imagínate caminar"
+     ],
+     [
+      "siempre de *puntillas:",
+      "siempre de puntillas:"
+     ],
+     [
+      "así camina un flamenco.",
+      "así camina un flamenco."
+     ]
+    ],
+    [
+     [
+      "Por eso su pierna",
+      "Por eso su pierna"
+     ],
+     [
+      "se dobla igual",
+      "se dobla igual"
+     ],
+     [
+      "que la *tuya.",
+      "que la tuya."
+     ]
+    ],
+    [
+     [
+      "Y ahora mira",
+      "Y ahora mira"
+     ],
+     [
+      "cómo *come,",
+      "cómo come,"
+     ],
+     [
+      "porque es rarísimo.",
+      "porque es rarísimo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato número *tres:",
+      "Dato número tres:"
+     ],
+     [
+      "come cabeza *abajo.",
+      "come cabeza abajo."
+     ]
+    ],
+    [
+     [
+      "Mete la cabeza en el agua",
+      "Mete la cabeza en el agua"
+     ],
+     [
+      "*al revés,",
+      "al revés,"
+     ],
+     [
+      "con el pico mirando a sus patas.",
+      "con el pico mirando a sus patas."
+     ]
+    ],
+    [
+     [
+      "Su lengua funciona",
+      "Su lengua funciona"
+     ],
+     [
+      "como una !bomba:",
+      "como una bomba:"
+     ]
+    ],
+    [
+     [
+      "hasta *4 veces",
+      "hasta cuatro veces"
+     ],
+     [
+      "por segundo",
+      "por segundo"
+     ],
+     [
+      "chupa agua",
+      "chupa agua"
+     ],
+     [
+      "y la vuelve a escupir.",
+      "y la vuelve a escupir."
+     ]
+    ],
+    [
+     [
+      "El pico tiene",
+      "El pico tiene"
+     ],
+     [
+      "filas de *láminas",
+      "filas de láminas"
+     ],
+     [
+      "como un peine.",
+      "como un peine."
+     ]
+    ],
+    [
+     [
+      "El agua sale,",
+      "El agua sale,"
+     ],
+     [
+      "y la comida",
+      "y la comida"
+     ],
+     [
+      "se queda *adentro.",
+      "se queda adentro."
+     ]
+    ],
+    [
+     [
+      "Los flamencos enanos",
+      "Los flamencos enanos"
+     ],
+     [
+      "filtran algas",
+      "filtran algas"
+     ],
+     [
+      "de *medio milímetro.",
+      "de medio milímetro."
+     ]
+    ],
+    [
+     [
+      "Igual que una *ballena,",
+      "Igual que una ballena,"
+     ],
+     [
+      "pero en miniatura.",
+      "pero en miniatura."
+     ]
+    ],
+    [
+     [
+      "Y el número cuatro",
+      "Y el número cuatro"
+     ],
+     [
+      "rompe todas las *reglas.",
+      "rompe todas las reglas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato número *cuatro:",
+      "Dato número cuatro:"
+     ],
+     [
+      "duerme en una *pata.",
+      "duerme en una pata."
+     ]
+    ],
+    [
+     [
+      "Puede pasar horas así,",
+      "Puede pasar horas así,"
+     ],
+     [
+      "e incluso",
+      "e incluso"
+     ],
+     [
+      "quedarse *dormido.",
+      "quedarse dormido."
+     ]
+    ],
+    [
+     [
+      "En *2017,",
+      "En dos mil diecisiete,"
+     ],
+     [
+      "dos científicos de Estados Unidos",
+      "dos científicos de Estados Unidos"
+     ],
+     [
+      "hicieron una prueba *rarísima.",
+      "hicieron una prueba rarísima."
+     ]
+    ],
+    [
+     [
+      "Levantaron la pata",
+      "Levantaron la pata"
+     ],
+     [
+      "de un flamenco *muerto…",
+      "de un flamenco muerto…"
+     ]
+    ],
+    [
+     [
+      "y el cuerpo",
+      "y el cuerpo"
+     ],
+     [
+      "se quedó !parado.",
+      "se quedó parado."
+     ]
+    ],
+    [
+     [
+      "O sea:",
+      "O sea:"
+     ],
+     [
+      "se sostiene",
+      "se sostiene"
+     ],
+     [
+      "casi *sin músculos,",
+      "casi sin músculos,"
+     ]
+    ],
+    [
+     [
+      "como si su pata",
+      "como si su pata"
+     ],
+     [
+      "fuera una *hamaca",
+      "fuera una hamaca"
+     ],
+     [
+      "que se traba sola.",
+      "que se traba sola."
+     ]
+    ],
+    [
+     [
+      "Con dos patas,",
+      "Con dos patas,"
+     ],
+     [
+      "ese truco",
+      "ese truco"
+     ],
+     [
+      "*no funciona.",
+      "no funciona."
+     ]
+    ],
+    [
+     [
+      "Pero lo más extremo",
+      "Pero lo más extremo"
+     ],
+     [
+      "está en el lugar",
+      "está en el lugar"
+     ],
+     [
+      "donde nacen sus *hijos.",
+      "donde nacen sus hijos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato número *cinco:",
+      "Dato número cinco:"
+     ],
+     [
+      "el lago *Natron,",
+      "el lago Natron,"
+     ],
+     [
+      "en Tanzania.",
+      "en Tanzania."
+     ]
+    ],
+    [
+     [
+      "Su agua es tan *alcalina",
+      "Su agua es tan alcalina"
+     ],
+     [
+      "que puede quemar",
+      "que puede quemar"
+     ],
+     [
+      "la piel.",
+      "la piel."
+     ]
+    ],
+    [
+     [
+      "Llega a *60 grados,",
+      "Llega a sesenta grados,"
+     ],
+     [
+      "y los animales que mueren ahí",
+      "y los animales que mueren ahí"
+     ],
+     [
+      "quedan como de *piedra.",
+      "quedan como de piedra."
+     ]
+    ],
+    [
+     [
+      "Y justo ahí",
+      "Y justo ahí"
+     ],
+     [
+      "nacen cerca del !75 %",
+      "nacen cerca del setenta y cinco por ciento"
+     ],
+     [
+      "de los flamencos enanos",
+      "de los flamencos enanos"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Sus patas tienen",
+      "Sus patas tienen"
+     ],
+     [
+      "una piel *gruesa",
+      "una piel gruesa"
+     ],
+     [
+      "que aguanta esa agua.",
+      "que aguanta esa agua."
+     ]
+    ],
+    [
+     [
+      "Los depredadores",
+      "Los depredadores"
+     ],
+     [
+      "no se atreven a cruzar,",
+      "no se atreven a cruzar,"
+     ],
+     [
+      "así que el lago",
+      "así que el lago"
+     ],
+     [
+      "es un *foso",
+      "es un foso"
+     ],
+     [
+      "que protege a los pollitos.",
+      "que protege a los pollitos."
+     ]
+    ],
+    [
+     [
+      "Y los papás",
+      "Y los papás"
+     ],
+     [
+      "los alimentan",
+      "los alimentan"
+     ],
+     [
+      "con una *leche roja",
+      "con una leche roja"
+     ],
+     [
+      "que sale de su garganta…",
+      "que sale de su garganta…"
+     ]
+    ],
+    [
+     [
+      "tanto,",
+      "tanto,"
+     ],
+     [
+      "que al final de la temporada",
+      "que al final de la temporada"
+     ],
+     [
+      "quedan casi *blancos.",
+      "quedan casi blancos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió más?",
+      "¿Cuál te sorprendió más?"
+     ],
+     [
+      "Te leo en los *comentarios.",
+      "Te leo en los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
