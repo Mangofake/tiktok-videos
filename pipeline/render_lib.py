@@ -4800,3 +4800,173 @@ def flamingo_crowd(ctx, y, T, a=1.0, n=9, s=0.32, seed=6, pal=FLAMINGO):
         x = 60 + i * (W - 120) / max(1, n - 1) + r.uniform(-25, 25)
         flamingo(ctx, x, y + r.uniform(-8, 8), s * r.uniform(0.85, 1.1), T + r.uniform(0, 6), a=a, pal=pal, flip=r.random() < 0.4,
                  feed=1.0 if r.random() < 0.3 else 0.0, one_leg=1.0 if r.random() < 0.3 else 0.0)
+
+# ---------------------------------------------------------------- ep24 (ilustrado): great hornbill, seahorse, Darwin's frog palette, tadpole, egg cluster, ROV
+HORNBILL = dict(body=(30, 30, 36), body_hi=(70, 70, 82), white=(246, 242, 230), bill=(250, 200, 50), bill_d=(220, 140, 40),
+                casque=(252, 214, 70), eye=(200, 40, 40), skin=(230, 120, 110))
+
+def hornbill(ctx, x, y, s, T, a=1.0, flip=False, pal=HORNBILL, flap=0.0, beak=0.0, fruit=False, look=0.0, perch=True):
+    """Great hornbill, side view facing right; (x, y) = feet on the perch. flap 0..1 wings up; beak 0..1 open; fruit = berry in the bill tip."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 3 * math.sin(T * 2)); ctx.scale(-s if flip else s, s); ctx.push_group()
+    # tail (white with black band), hanging down-left
+    ctx.save(); ctx.translate(-70, -90); ctx.rotate(0.55 + 0.03 * math.sin(T * 1.7))
+    ctx.set_source_rgba(*rgb(pal["white"])); rrect(ctx, -26, 0, 52, 200, 18); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); ctx.rectangle(-26, 70, 52, 40); ctx.fill()
+    ctx.restore()
+    # feet
+    ctx.set_source_rgba(*rgb((90, 90, 96))); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for fx in (-10, 18): ctx.move_to(fx, -40); ctx.line_to(fx + 6, 0); ctx.stroke(); ctx.move_to(fx - 14, 0); ctx.line_to(fx + 24, 0); ctx.stroke()
+    # body
+    g = cairo.LinearGradient(0, -230, 0, -30); g.add_color_stop_rgba(0, *rgb(pal["body_hi"])); g.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(g); _ellipse(ctx, 0, -120, 120, 85, -0.35); ctx.fill()
+    # white belly / thighs
+    ctx.set_source_rgba(*rgb(pal["white"])); _ellipse(ctx, 30, -60, 60, 34, -0.2); ctx.fill()
+    # wing
+    ctx.save(); ctx.translate(-10, -150); ctx.rotate(-0.15 - 1.3 * flap * (0.5 + 0.5 * math.sin(T * 14)))
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, -60, 10, 120, 50, 0.25); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["white"])); _ellipse(ctx, -70, 30, 100, 16, 0.25); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, -150, 40, 50, 18, 0.25); ctx.fill()
+    ctx.restore()
+    # neck (yellowish white) + head
+    hx, hy = 80, -250 + 10 * look
+    ctx.set_source_rgba(*rgb((242, 226, 170))); ctx.move_to(20, -190); ctx.curve_to(40, -250, hx - 30, hy - 10, hx, hy); ctx.line_to(hx + 30, hy + 30); ctx.curve_to(90, -170, 80, -140, 50, -110); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, hx, hy, 46, 40); ctx.fill()
+    ctx.set_source_rgba(*rgb((242, 226, 170))); _ellipse(ctx, hx - 6, hy + 22, 34, 18); ctx.fill()
+    # bill: lower + upper (curved), casque on top
+    op = 0.35 * beak
+    ctx.save(); ctx.translate(hx + 30, hy + 8)
+    ctx.save(); ctx.rotate(op)
+    ctx.set_source_rgba(*rgb(pal["bill_d"])); ctx.move_to(0, 0); ctx.curve_to(60, 10, 140, 30, 190, 60); ctx.curve_to(130, 26, 60, 22, 0, 14); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    gb = cairo.LinearGradient(0, -40, 0, 10); gb.add_color_stop_rgba(0, *rgb(pal["bill"])); gb.add_color_stop_rgba(1, *rgb(pal["bill_d"]))
+    ctx.set_source(gb); ctx.move_to(-6, -30); ctx.curve_to(70, -40, 160, -10, 196, 58); ctx.curve_to(140, 10, 60, 4, -4, 6); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["casque"])); ctx.move_to(-10, -26); ctx.curve_to(10, -86, 110, -80, 130, -30); ctx.curve_to(90, -46, 40, -46, -10, -26); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.35); ctx.set_line_width(5); ctx.move_to(-6, -48); ctx.curve_to(30, -66, 80, -64, 110, -44); ctx.stroke()
+    if fruit:
+        ctx.set_source_rgba(0.85, 0.2, 0.3, 1); ctx.arc(196, 64, 18, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.6); ctx.arc(190, 58, 5, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    # eye
+    blink = 1.0 if (T % 3.7) > 0.12 else 0.15
+    ctx.set_source_rgba(*rgb(pal["skin"])); _ellipse(ctx, hx + 4, hy - 6, 16, 14 * blink); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"])); _ellipse(ctx, hx + 6, hy - 6, 10, 10 * blink); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 1); _ellipse(ctx, hx + 7, hy - 6, 5, 5 * blink); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(hx + 10, hy - 10, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+SEAHORSE = dict(body=(246, 170, 60), body_d=(206, 110, 40), belly=(255, 214, 140), ring=(170, 90, 30), fin=(255, 230, 170))
+
+def seahorse(ctx, x, y, s, T, a=1.0, flip=False, pal=SEAHORSE, pouch=0.0, push=0.0, sway=1.0):
+    """Seahorse, side view facing right; (x, y) = centre of the belly. pouch 0..1 swollen brood pouch; push 0..1 contraction pulse."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 10 * math.sin(T * 1.3) * sway); ctx.rotate(0.06 * math.sin(T * 0.9) * sway)
+    ctx.scale(-s if flip else s, s); ctx.push_group()
+    # spine curve: from head (top) down to tail tip (curl)
+    pts = []
+    for i in range(60):
+        u = i / 59
+        if u < 0.45:   # neck + belly: gentle S
+            v = u / 0.45
+            px = -10 + 55 * math.sin(v * math.pi * 0.9) - 25 * v
+            py = -170 + 300 * v
+        elif u < 0.72:  # tail going down
+            v = (u - 0.45) / 0.27
+            px = -20 + 10 * math.sin(v * math.pi)
+            py = 130 + 170 * v
+        else:          # tail curls forward and up
+            v = (u - 0.72) / 0.28
+            ang = math.pi + v * 4.2
+            R = 55 * (1 - 0.6 * v)
+            px = 35 + R * math.cos(ang)
+            py = 300 - R * math.sin(ang)
+        pts.append((px, py))
+    # width profile
+    def wid(u):
+        if u < 0.1: return 30
+        if u < 0.45: return 30 + 36 * math.sin((u - 0.1) / 0.35 * math.pi) * (1.0 + 0.5 * pouch)
+        return max(5, 26 * (1 - (u - 0.45) / 0.55) + 5)
+    body = pal["body"]
+    for i in range(len(pts) - 1, -1, -1):
+        u = i / 59; px, py = pts[i]; w = wid(u)
+        g = cairo.RadialGradient(px - w * 0.3, py - w * 0.3, 1, px, py, w)
+        g.add_color_stop_rgba(0, *rgb(mul(body, 1.15))); g.add_color_stop_rgba(1, *rgb(pal["body_d"]))
+        ctx.set_source(g); ctx.arc(px, py, w, 0, 2 * math.pi); ctx.fill()
+    # belly / pouch (front side)
+    pk = pouch * (1 + 0.08 * push * math.sin(T * 10))
+    ctx.set_source_rgba(*rgb(pal["belly"])); _ellipse(ctx, 36 + 22 * pk, 30 + 10 * pk, 26 + 30 * pk, 58 + 22 * pk, -0.1); ctx.fill()
+    # rings
+    ctx.set_source_rgba(*rgb(pal["ring"], 0.55)); ctx.set_line_width(4)
+    for i in range(6, 58, 4):
+        px, py = pts[i]; qx, qy = pts[i + 1]; ang = math.atan2(qy - py, qx - px) + math.pi / 2; w = wid(i / 59) * 0.95
+        ctx.move_to(px - w * math.cos(ang), py - w * math.sin(ang)); ctx.line_to(px + w * math.cos(ang), py + w * math.sin(ang)); ctx.stroke()
+    # dorsal fin (fluttering)
+    fx, fy = pts[22]
+    ctx.set_source_rgba(*rgb(pal["fin"], 0.85))
+    ctx.move_to(fx - 40, fy - 30)
+    for k in range(7):
+        ctx.line_to(fx - 70 - 14 * math.sin(T * 18 + k), fy - 30 + k * 12)
+    ctx.line_to(fx - 40, fy + 50); ctx.close_path(); ctx.fill()
+    # head: block + long snout to the right
+    hx, hy = pts[0]
+    ctx.set_source_rgba(*rgb(body)); _ellipse(ctx, hx + 14, hy - 4, 44, 32, 0.45); ctx.fill()
+    ctx.save(); ctx.translate(hx + 40, hy + 14); ctx.rotate(0.35)
+    ctx.set_source_rgba(*rgb(pal["body_d"])); rrect(ctx, 0, -8, 78, 18, 8); ctx.fill()
+    ctx.set_source_rgba(*rgb(body)); rrect(ctx, 0, -10, 74, 14, 7); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body_d"])); _ellipse(ctx, 76, -1, 8, 11); ctx.fill()
+    ctx.restore()
+    # coronet
+    ctx.set_source_rgba(*rgb(pal["body_d"]))
+    for k in range(4): ctx.move_to(hx - 18 + k * 14, hy - 36); ctx.line_to(hx - 12 + k * 14, hy - 62 - 6 * (k % 2)); ctx.line_to(hx - 4 + k * 14, hy - 38); ctx.close_path(); ctx.fill()
+    # eye
+    blink = 1.0 if (T % 3.3) > 0.12 else 0.15
+    ctx.set_source_rgba(1, 1, 1, 1); _ellipse(ctx, hx + 18, hy - 8, 15, 15 * blink); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.08, 0.05, 1); _ellipse(ctx, hx + 21, hy - 8, 9, 9 * blink); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(hx + 24, hy - 12, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+DARWIN_FROG = dict(top=(88, 120, 50), body=(130, 160, 70), belly=(40, 36, 34), stripe=(180, 196, 110), spot=(60, 84, 40))
+
+def tadpole(ctx, x, y, s, T, a=1.0, ang=0.0, col=(70, 60, 50), phase=0.0):
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+    ctx.set_source_rgba(*rgb(col, a)); _ellipse(ctx, 0, 0, 22, 16); ctx.fill()
+    ctx.set_line_width(8); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.move_to(-18, 0)
+    for k in range(1, 6): ctx.line_to(-18 - k * 10, 7 * math.sin(T * 12 + phase - k * 0.9) * k / 5)
+    ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, 0.9 * a); ctx.arc(10, -5, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+
+def egg_cluster(ctx, x, y, s, T, a=1.0, n=40, seed=3, col=(236, 228, 200), embryo=0.0):
+    """Teardrop eggs hanging from a rock ceiling point (x, y), drooping downwards."""
+    if a <= 0: return
+    r = random.Random(seed)
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    for i in range(n):
+        ex, ey = r.gauss(0, 46), abs(r.gauss(30, 26)); rot = r.uniform(-0.3, 0.3)
+        ctx.save(); ctx.translate(ex, ey); ctx.rotate(rot + 0.03 * math.sin(T * 2 + i))
+        ctx.set_source_rgba(*rgb(col, 0.9 * a)); _ellipse(ctx, 0, 14, 9, 17); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.5 * a); ctx.arc(-3, 8, 3, 0, 2 * math.pi); ctx.fill()
+        if embryo > 0: ctx.set_source_rgba(0.8, 0.4, 0.35, embryo * a); ctx.arc(0, 18, 5, 0, 2 * math.pi); ctx.fill()
+        ctx.restore()
+    ctx.restore()
+
+def rov(ctx, x, y, s, T, a=1.0, light=1.0, arm=0.0):
+    """Deep-sea robot submarine (ROV), facing left; light beam towards the left."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 6 * math.sin(T * 1.2)); ctx.scale(s, s)
+    if light > 0:
+        g = cairo.LinearGradient(-120, 0, -700, 0); g.add_color_stop_rgba(0, 1, 1, 0.85, 0.45 * light * a); g.add_color_stop_rgba(1, 1, 1, 0.85, 0)
+        ctx.set_source(g); ctx.move_to(-120, -30); ctx.line_to(-720, -220); ctx.line_to(-720, 260); ctx.line_to(-120, 30); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0.95, 0.75, 0.15, a); rrect(ctx, -130, -90, 260, 120, 18); ctx.fill()
+    ctx.set_source_rgba(0.25, 0.28, 0.32, a); rrect(ctx, -140, 30, 280, 60, 12); ctx.fill()
+    ctx.set_source_rgba(0.12, 0.14, 0.16, a)
+    for k in range(3): ctx.rectangle(-110 + k * 80, 40, 50, 40); ctx.fill()
+    ctx.set_source_rgba(0.6, 0.85, 1, a); ctx.arc(-110, -30, 22, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 0.8, a); ctx.arc(-128, 10, 12, 0, 2 * math.pi); ctx.fill()
+    if arm > 0:
+        ctx.set_source_rgba(0.6, 0.62, 0.66, a); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-100, 80); ctx.line_to(-100 - 120 * arm, 120); ctx.line_to(-100 - 220 * arm, 110); ctx.stroke()
+    ctx.set_source_rgba(0.9, 0.3, 0.2, a); font(ctx, 26, True); ctx.move_to(-40, -20); ctx.show_text("ROV")
+    ctx.set_source_rgba(0.1, 0.1, 0.12, a); ctx.set_line_width(4); ctx.move_to(0, -90); ctx.curve_to(10, -300, 60, -500, 40, -900); ctx.stroke()
+    ctx.restore()

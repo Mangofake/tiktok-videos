@@ -1,0 +1,838 @@
+{
+ "style": "ilustrado",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay una mamá",
+      "Hay una mamá"
+     ],
+     [
+      "que pasó",
+      "que pasó"
+     ],
+     [
+      "*4 años y medio",
+      "cuatro años y medio"
+     ],
+     [
+      "sin !comer…",
+      "sin comer..."
+     ]
+    ],
+    [
+     [
+      "solo para",
+      "solo para"
+     ],
+     [
+      "cuidar",
+      "cuidar"
+     ],
+     [
+      "a sus *hijos.",
+      "a sus hijos."
+     ]
+    ],
+    [
+     [
+      "Estos son",
+      "Estos son"
+     ],
+     [
+      "los *5 mejores",
+      "los cinco mejores"
+     ],
+     [
+      "*padres",
+      "padres"
+     ],
+     [
+      "del reino animal…",
+      "del reino animal..."
+     ]
+    ],
+    [
+     [
+      "y el número *1",
+      "y el número uno"
+     ],
+     [
+      "tiene el *récord",
+      "tiene el récord"
+     ],
+     [
+      "de todo el planeta.",
+      "de todo el planeta."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "calao",
+   "sentences": [
+    [
+     [
+      "Número *5:",
+      "Número cinco:"
+     ],
+     [
+      "el !cálao bicorne.",
+      "el cálao bicorne."
+     ]
+    ],
+    [
+     [
+      "Un ave enorme",
+      "Un ave enorme"
+     ],
+     [
+      "de *Asia,",
+      "de Asia,"
+     ],
+     [
+      "con un *casco",
+      "con un casco"
+     ],
+     [
+      "sobre el pico.",
+      "sobre el pico."
+     ]
+    ],
+    [
+     [
+      "Cuando va",
+      "Cuando va"
+     ],
+     [
+      "a poner *huevos,",
+      "a poner huevos,"
+     ],
+     [
+      "la hembra",
+      "la hembra"
+     ],
+     [
+      "se mete en el *hueco",
+      "se mete en el hueco"
+     ],
+     [
+      "de un árbol…",
+      "de un árbol..."
+     ]
+    ],
+    [
+     [
+      "y se *encierra",
+      "y se encierra"
+     ],
+     [
+      "ella misma.",
+      "ella misma."
+     ]
+    ],
+    [
+     [
+      "Tapa la entrada",
+      "Tapa la entrada"
+     ],
+     [
+      "con su propia *caca",
+      "con su propia caca"
+     ],
+     [
+      "y deja solo",
+      "y deja solo"
+     ],
+     [
+      "una *rendija.",
+      "una rendija."
+     ]
+    ],
+    [
+     [
+      "Por ahí,",
+      "Por ahí,"
+     ],
+     [
+      "el *papá",
+      "el papá"
+     ],
+     [
+      "le pasa *fruta",
+      "le pasa fruta"
+     ],
+     [
+      "día tras día.",
+      "día tras día."
+     ]
+    ],
+    [
+     [
+      "Adentro,",
+      "Adentro,"
+     ],
+     [
+      "ella cambia",
+      "ella cambia"
+     ],
+     [
+      "*todas sus plumas…",
+      "todas sus plumas..."
+     ],
+     [
+      "y no puede *volar.",
+      "y no puede volar."
+     ]
+    ],
+    [
+     [
+      "Así pueden pasar",
+      "Así pueden pasar"
+     ],
+     [
+      "unos *3 meses.",
+      "unos tres meses."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene",
+      "que lo que viene"
+     ],
+     [
+      "es más *raro.",
+      "es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "elefante",
+   "sentences": [
+    [
+     [
+      "Número *4:",
+      "Número cuatro:"
+     ],
+     [
+      "el !elefante africano.",
+      "el elefante africano."
+     ]
+    ],
+    [
+     [
+      "Su embarazo",
+      "Su embarazo"
+     ],
+     [
+      "dura *22 meses.",
+      "dura veintidós meses."
+     ]
+    ],
+    [
+     [
+      "Casi *dos años:",
+      "Casi dos años:"
+     ],
+     [
+      "el más largo",
+      "el más largo"
+     ],
+     [
+      "de los mamíferos",
+      "de los mamíferos"
+     ],
+     [
+      "*terrestres.",
+      "terrestres."
+     ]
+    ],
+    [
+     [
+      "La cría nace",
+      "La cría nace"
+     ],
+     [
+      "pesando unos",
+      "pesando unos"
+     ],
+     [
+      "*100 kilos.",
+      "cien kilos."
+     ]
+    ],
+    [
+     [
+      "Pero mamá",
+      "Pero mamá"
+     ],
+     [
+      "no la cría *sola.",
+      "no la cría sola."
+     ]
+    ],
+    [
+     [
+      "Las *hermanas,",
+      "Las hermanas,"
+     ],
+     [
+      "las *tías",
+      "las tías"
+     ],
+     [
+      "y las primas",
+      "y las primas"
+     ],
+     [
+      "la ayudan.",
+      "la ayudan."
+     ]
+    ],
+    [
+     [
+      "La guían,",
+      "La guían,"
+     ],
+     [
+      "la *protegen",
+      "la protegen"
+     ],
+     [
+      "y la *rescatan",
+      "y la rescatan"
+     ],
+     [
+      "si se atasca.",
+      "si se atasca."
+     ]
+    ],
+    [
+     [
+      "Y la cría",
+      "Y la cría"
+     ],
+     [
+      "toma leche",
+      "toma leche"
+     ],
+     [
+      "más de *2 años.",
+      "más de dos años."
+     ]
+    ],
+    [
+     [
+      "Pero en el siguiente,",
+      "Pero en el siguiente,"
+     ],
+     [
+      "el que carga",
+      "el que carga"
+     ],
+     [
+      "a los bebés…",
+      "a los bebés..."
+     ],
+     [
+      "es *papá.",
+      "es papá."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "rana",
+   "sentences": [
+    [
+     [
+      "Número *3:",
+      "Número tres:"
+     ],
+     [
+      "la !rana de Darwin.",
+      "la rana de Darwin."
+     ]
+    ],
+    [
+     [
+      "Mide unos",
+      "Mide unos"
+     ],
+     [
+      "*3 centímetros",
+      "tres centímetros"
+     ],
+     [
+      "y vive en los bosques",
+      "y vive en los bosques"
+     ],
+     [
+      "de *Chile y *Argentina.",
+      "de Chile y Argentina."
+     ]
+    ],
+    [
+     [
+      "La descubrió",
+      "La descubrió"
+     ],
+     [
+      "*Charles Darwin",
+      "Charles Darwin"
+     ],
+     [
+      "en su viaje",
+      "en su viaje"
+     ],
+     [
+      "en el *Beagle.",
+      "en el Beagle."
+     ]
+    ],
+    [
+     [
+      "El papá",
+      "El papá"
+     ],
+     [
+      "vigila los *huevos",
+      "vigila los huevos"
+     ],
+     [
+      "unas semanas…",
+      "unas semanas..."
+     ]
+    ],
+    [
+     [
+      "y cuando los bebés",
+      "y cuando los bebés"
+     ],
+     [
+      "empiezan a *moverse…",
+      "empiezan a moverse..."
+     ],
+     [
+      "se los *traga.",
+      "se los traga."
+     ]
+    ],
+    [
+     [
+      "Pero no se los come.",
+      "Pero no se los come."
+     ]
+    ],
+    [
+     [
+      "Los guarda",
+      "Los guarda"
+     ],
+     [
+      "en su *saco vocal,",
+      "en su saco vocal,"
+     ],
+     [
+      "la bolsa",
+      "la bolsa"
+     ],
+     [
+      "con la que *canta.",
+      "con la que canta."
+     ]
+    ],
+    [
+     [
+      "Ahí adentro,",
+      "Ahí adentro,"
+     ],
+     [
+      "los renacuajos",
+      "los renacuajos"
+     ],
+     [
+      "crecen unas",
+      "crecen unas"
+     ],
+     [
+      "*6 semanas…",
+      "seis semanas..."
+     ]
+    ],
+    [
+     [
+      "y un día",
+      "y un día"
+     ],
+     [
+      "salen *ranitas",
+      "salen ranitas"
+     ],
+     [
+      "por la boca",
+      "por la boca"
+     ],
+     [
+      "de papá.",
+      "de papá."
+     ]
+    ],
+    [
+     [
+      "Y el número *2",
+      "Y el número dos"
+     ],
+     [
+      "lleva esto",
+      "lleva esto"
+     ],
+     [
+      "todavía más *lejos.",
+      "todavía más lejos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "caballito",
+   "sentences": [
+    [
+     [
+      "Número *2:",
+      "Número dos:"
+     ],
+     [
+      "el !caballito de mar.",
+      "el caballito de mar."
+     ]
+    ],
+    [
+     [
+      "Aquí,",
+      "Aquí,"
+     ],
+     [
+      "el que queda",
+      "el que queda"
+     ],
+     [
+      "*embarazado",
+      "embarazado"
+     ],
+     [
+      "es el *macho.",
+      "es el macho."
+     ]
+    ],
+    [
+     [
+      "Primero",
+      "Primero"
+     ],
+     [
+      "bailan juntos,",
+      "bailan juntos,"
+     ],
+     [
+      "hasta *8 horas.",
+      "hasta ocho horas."
+     ]
+    ],
+    [
+     [
+      "Luego la hembra",
+      "Luego la hembra"
+     ],
+     [
+      "pone los *huevos",
+      "pone los huevos"
+     ],
+     [
+      "en una *bolsa",
+      "en una bolsa"
+     ],
+     [
+      "en la panza de él.",
+      "en la panza de él."
+     ]
+    ],
+    [
+     [
+      "Él los lleva",
+      "Él los lleva"
+     ],
+     [
+      "entre *10 y *25 días.",
+      "entre diez y veinticinco días."
+     ]
+    ],
+    [
+     [
+      "Hasta ajusta",
+      "Hasta ajusta"
+     ],
+     [
+      "la *sal del agua",
+      "la sal del agua"
+     ],
+     [
+      "dentro de la bolsa.",
+      "dentro de la bolsa."
+     ]
+    ],
+    [
+     [
+      "Y cuando llega",
+      "Y cuando llega"
+     ],
+     [
+      "el momento…",
+      "el momento..."
+     ],
+     [
+      "tiene *contracciones…",
+      "tiene contracciones..."
+     ]
+    ],
+    [
+     [
+      "y nacen",
+      "y nacen"
+     ],
+     [
+      "hasta *2.000 bebés.",
+      "hasta dos mil bebés."
+     ]
+    ],
+    [
+     [
+      "Pero nada",
+      "Pero nada"
+     ],
+     [
+      "se compara",
+      "se compara"
+     ],
+     [
+      "con la número *1.",
+      "con la número uno."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pulpo",
+   "sentences": [
+    [
+     [
+      "Número *1:",
+      "Número uno:"
+     ],
+     [
+      "un !pulpo",
+      "un pulpo"
+     ],
+     [
+      "de las profundidades.",
+      "de las profundidades."
+     ]
+    ],
+    [
+     [
+      "En *2007,",
+      "En dos mil siete,"
+     ],
+     [
+      "un robot submarino",
+      "un robot submarino"
+     ],
+     [
+      "bajó a *1.400 metros",
+      "bajó a mil cuatrocientos metros"
+     ],
+     [
+      "frente a *California.",
+      "frente a California."
+     ]
+    ],
+    [
+     [
+      "Y encontró",
+      "Y encontró"
+     ],
+     [
+      "a una mamá pulpo",
+      "a una mamá pulpo"
+     ],
+     [
+      "abrazada",
+      "abrazada"
+     ],
+     [
+      "a sus *huevos.",
+      "a sus huevos."
+     ]
+    ],
+    [
+     [
+      "Volvieron",
+      "Volvieron"
+     ],
+     [
+      "una y otra vez…",
+      "una y otra vez..."
+     ],
+     [
+      "y ella",
+      "y ella"
+     ],
+     [
+      "*seguía ahí.",
+      "seguía ahí."
+     ]
+    ],
+    [
+     [
+      "Nunca la vieron *comer.",
+      "Nunca la vieron comer."
+     ]
+    ],
+    [
+     [
+      "Le ofrecieron",
+      "Le ofrecieron"
+     ],
+     [
+      "un *cangrejo…",
+      "un cangrejo..."
+     ],
+     [
+      "y lo ignoró.",
+      "y lo ignoró."
+     ]
+    ],
+    [
+     [
+      "Se quedó",
+      "Se quedó"
+     ],
+     [
+      "*53 meses.",
+      "cincuenta y tres meses."
+     ]
+    ],
+    [
+     [
+      "Casi *4 años y medio.",
+      "Casi cuatro años y medio."
+     ]
+    ],
+    [
+     [
+      "Es el cuidado",
+      "Es el cuidado"
+     ],
+     [
+      "de huevos",
+      "de huevos"
+     ],
+     [
+      "más largo",
+      "más largo"
+     ],
+     [
+      "de *cualquier animal",
+      "de cualquier animal"
+     ],
+     [
+      "conocido.",
+      "conocido."
+     ]
+    ],
+    [
+     [
+      "Un pingüino emperador",
+      "Un pingüino emperador"
+     ],
+     [
+      "lo hace",
+      "lo hace"
+     ],
+     [
+      "*2 meses.",
+      "dos meses."
+     ]
+    ],
+    [
+     [
+      "Cuando sus crías",
+      "Cuando sus crías"
+     ],
+     [
+      "por fin nacieron,",
+      "por fin nacieron,"
+     ],
+     [
+      "eran como pulpos *adultos",
+      "eran como pulpos adultos"
+     ],
+     [
+      "en miniatura.",
+      "en miniatura."
+     ]
+    ],
+    [
+     [
+      "Y su mamá…",
+      "Y su mamá..."
+     ],
+     [
+      "ya no estaba.",
+      "ya no estaba."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió más?",
+      "¿Cuál te sorprendió más?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
