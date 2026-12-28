@@ -33,5 +33,8 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 
 ## Pre-scheduled slots (a run for one of these slots makes nothing; see GUIDE section 0, item 3)
 - 2026-12-28 10:00 · capibara (cartoon)
+- 2026-12-29 16:00 · ep23 (cartoon)
 
 ## Requested next (use these first, then delete the line)
+
+- ep23 · 2026-12-27 · 5 datos (single animal, little-known) · style cartoon · El tapir: fósil viviente (casi igual desde hace ~20 millones de años, parece un cerdo pero sus parientes son el caballo y el rinoceronte, ~225 kg y hasta 2,5 m, el mamífero terrestre más grande de la Amazonía, más que 3 personas); trompa = nariz + labio superior, prensil (ramas, hojas, frutas), gran nadador, se esconde bajo el agua del jaguar varios minutos, camina por el fondo como un hipopótamo, trompa como esnórquel; hace caca en el agua (la corriente se lleva el olor), Brasil (Mato Grosso, Biotropica 2019): 163 montones, ~130.000 semillas, jardinero del bosque; crías como sandía con patas (13 meses de gestación, rayas y manchas blancas de camuflaje, casi desaparecen a los 6 meses); en Japón el tapir se llama baku, como el espíritu que come pesadillas (leyenda llegada de China, hecho con piezas sobrantes, trompa de elefante y patas de tigre, "baku, ven a comerte mi sueño" 3 veces), tapir malayo blanco y negro como una galleta, hasta ~500 kg · 2:46 · scheduled 2026-12-29 16:00 (TikTok + YouTube Short via Buffer)
