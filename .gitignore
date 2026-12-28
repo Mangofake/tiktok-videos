@@ -10,3 +10,6 @@ episodes/*/c3d/*.tmp.mp4
 episodes/*/_*
 episodes/*/still_*.png
 episodes/*/toon/*.jpg
+episodes/*/voice.mp3
+episodes/*/mix.wav
+episodes/*/stem_*.wav
