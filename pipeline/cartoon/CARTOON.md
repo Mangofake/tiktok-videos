@@ -152,7 +152,7 @@ The cloud workspace (2 cores, no GPU) needs about 4 h for a 2:30 episode. the ow
 ## Posting
 - A new style or a first episode is a test: don't upload or add it to the rotation until the owner approves.
 - Once approved, post through Buffer to TikTok with `isAiGenerated: false`, at 10:00 or 16:00 Pacific, or the queue,
-  and as a YouTube Short at the same time (GUIDE.md 8b). Keep episodes under 3:00 (150–178 s) so they count as Shorts.
+  and as a YouTube Short (GUIDE.md 8b: a 10:00 cartoon is marked "YouTube pending (Windsor)" for the morning run; a 16:00 one goes on Buffer). Keep episodes under 3:00 (150–178 s) so they count as Shorts.
 - Never commit account IDs, the voice id, personal names or signed URLs to the public repo. Scan with grep before every commit.
 - Private items (like the dogo video) are never uploaded.
 

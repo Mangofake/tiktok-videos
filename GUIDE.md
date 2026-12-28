@@ -192,17 +192,26 @@ Video URL: `https://raw.githubusercontent.com/Mangofake/tiktok-videos/videos/epi
 - If the slot time has already passed (the run was delayed), schedule it for the next 10:00 or 16:00 slot instead and tell the owner.
 
 ## 8b. Also post it as a YouTube Short
-Buffer's free plan only allows ONE YouTube Short per 24 hours, so the two daily slots use different tools:
-- **10:00 slot → Buffer** (as below).
-- **16:00 slot → Windsor.ai, uploaded the NEXT night.** Windsor shares one YouTube API quota between all its users and
-  it is usually used up by the afternoon (it resets at midnight Pacific). So the 16:00 run does NOT upload to YouTube:
-  it ends its topics.md log line with `· YouTube pending (Windsor)`. A separate scheduled task runs at 00:07 Pacific,
-  uploads every pending episode with Windsor `youtube_upload_video` (video_url = raw GitHub URL of final.mp4, title ending
-  " #shorts", description = caption with #fyp → #shorts, 5–8 tags, category_id "15", made_for_kids false,
-  privacy_status "private", publish_at = 16:00 Pacific that same day), then changes the line to `· YouTube <video id> (16:00)`.
-  Result: each afternoon episode is on TikTok at 16:00 one day and on YouTube at 16:00 the next.
+Two free limits decide how each Short goes up:
+- Buffer (free plan) posts at most ONE YouTube Short per 24 hours.
+- Windsor.ai shares one YouTube API quota between all its users; it resets at midnight Pacific and is usually used up
+  by the afternoon. So Windsor uploads happen only in the early-morning run.
 
-Buffer (10:00 slot):
+The split:
+- **10:00 slot → Windsor.ai**, uploaded by the morning run (it starts ~05:45, right after the quota resets):
+  `youtube_upload_video` with the account id from the scheduled task, video_url = raw GitHub URL of the pushed
+  final.mp4, title = short hook title ending " #shorts", description = caption with #fyp → #shorts, 5–8 plain tags,
+  category_id "15", made_for_kids false, privacy_status "private", publish_at = 10:00 Pacific today (ISO 8601 with offset).
+  If the 10:00 episode was made earlier (a pre-scheduled cartoon), the morning run makes nothing new but still uploads it.
+- **16:00 slot → Buffer** (as below), same dueAt as TikTok. Before scheduling, check the YouTube channel's most recent
+  Buffer post (list_posts on the YouTube channel, sort dueAt desc): if it is due less than 24 h before today 16:00,
+  do NOT schedule it on Buffer; mark it pending instead.
+- **Pending:** any episode whose YouTube upload could not happen ends its topics.md log line with
+  `· YouTube pending (Windsor)`. The next morning run uploads every pending episode with Windsor as well, with
+  publish_at 13:00 Pacific (then 14:00, … if several), and changes the line to `· YouTube <video id>`.
+- If a Windsor upload fails (quota), keep the line pending and tell the owner; the next morning tries again.
+
+Buffer (16:00 slot):
 - YouTube channel ID: given in the scheduled task's instructions (not stored here). Reuse the same asset id from step 8.
 - `create_post` on the YouTube channel, schedulingType `automatic`, mode `customScheduled`, the **same `dueAt`** as the TikTok post.
 - metadata `{"youtube": {"type": "short", "title": "<short hook title, max ~70 chars> #shorts", "categoryId": "15",
