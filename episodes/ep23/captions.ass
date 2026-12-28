@@ -1,0 +1,216 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,4,2,60,60,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.09,0:00:01.28,Cap,,0,0,0,,este animal tiene
+Dialogue: 0,0:00:01.28,0:00:01.83,Cap,,0,0,0,,trompa
+Dialogue: 0,0:00:01.83,0:00:02.70,Cap,,0,0,0,,camina por el
+Dialogue: 0,0:00:02.70,0:00:03.49,Cap,,0,0,0,,fondo de los
+Dialogue: 0,0:00:03.49,0:00:03.88,Cap,,0,0,0,,ríos
+Dialogue: 0,0:00:03.88,0:00:04.52,Cap,,0,0,0,,y en japón
+Dialogue: 0,0:00:04.52,0:00:05.31,Cap,,0,0,0,,dicen que se
+Dialogue: 0,0:00:05.31,0:00:05.86,Cap,,0,0,0,,come tus
+Dialogue: 0,0:00:05.86,0:00:07.39,Cap,,0,0,0,,pesadillas
+Dialogue: 0,0:00:07.39,0:00:07.76,Cap,,0,0,0,,hoy te
+Dialogue: 0,0:00:07.76,0:00:08.94,Cap,,0,0,0,,cuento cinco datos
+Dialogue: 0,0:00:08.94,0:00:09.60,Cap,,0,0,0,,del tapir
+Dialogue: 0,0:00:09.60,0:00:09.82,Cap,,0,0,0,,y el
+Dialogue: 0,0:00:09.82,0:00:10.56,Cap,,0,0,0,,último es el
+Dialogue: 0,0:00:10.56,0:00:11.22,Cap,,0,0,0,,más loco de
+Dialogue: 0,0:00:11.22,0:00:12.86,Cap,,0,0,0,,todos
+Dialogue: 0,0:00:13.93,0:00:14.63,Cap,,0,0,0,,dato uno
+Dialogue: 0,0:00:14.63,0:00:15.42,Cap,,0,0,0,,el tapir es
+Dialogue: 0,0:00:15.42,0:00:16.04,Cap,,0,0,0,,un fósil
+Dialogue: 0,0:00:16.04,0:00:17.49,Cap,,0,0,0,,viviente
+Dialogue: 0,0:00:17.49,0:00:17.96,Cap,,0,0,0,,hace unos
+Dialogue: 0,0:00:17.96,0:00:18.79,Cap,,0,0,0,,veinte millones
+Dialogue: 0,0:00:18.79,0:00:19.26,Cap,,0,0,0,,de años ya
+Dialogue: 0,0:00:19.26,0:00:20.20,Cap,,0,0,0,,había tapires casi
+Dialogue: 0,0:00:20.20,0:00:20.85,Cap,,0,0,0,,iguales a los
+Dialogue: 0,0:00:20.85,0:00:21.78,Cap,,0,0,0,,de hoy
+Dialogue: 0,0:00:21.78,0:00:22.28,Cap,,0,0,0,,parece un
+Dialogue: 0,0:00:22.28,0:00:22.66,Cap,,0,0,0,,cerdo
+Dialogue: 0,0:00:22.66,0:00:23.10,Cap,,0,0,0,,pero sus
+Dialogue: 0,0:00:23.10,0:00:23.86,Cap,,0,0,0,,parientes más
+Dialogue: 0,0:00:23.86,0:00:24.68,Cap,,0,0,0,,cercanos son el
+Dialogue: 0,0:00:24.68,0:00:25.30,Cap,,0,0,0,,caballo y el
+Dialogue: 0,0:00:25.30,0:00:26.73,Cap,,0,0,0,,rinoceronte
+Dialogue: 0,0:00:26.73,0:00:26.95,Cap,,0,0,0,,y es
+Dialogue: 0,0:00:26.95,0:00:27.47,Cap,,0,0,0,,enorme
+Dialogue: 0,0:00:27.47,0:00:28.13,Cap,,0,0,0,,el tapir de
+Dialogue: 0,0:00:28.13,0:00:29.16,Cap,,0,0,0,,sudamérica pesa
+Dialogue: 0,0:00:29.16,0:00:30.19,Cap,,0,0,0,,unos doscientos
+Dialogue: 0,0:00:30.19,0:00:31.44,Cap,,0,0,0,,veinticinco kilos
+Dialogue: 0,0:00:31.44,0:00:32.17,Cap,,0,0,0,,y mide hasta
+Dialogue: 0,0:00:32.17,0:00:32.91,Cap,,0,0,0,,dos metros y
+Dialogue: 0,0:00:32.91,0:00:33.91,Cap,,0,0,0,,medio
+Dialogue: 0,0:00:33.91,0:00:34.19,Cap,,0,0,0,,es el
+Dialogue: 0,0:00:34.19,0:00:35.39,Cap,,0,0,0,,mamífero terrestre
+Dialogue: 0,0:00:35.39,0:00:36.16,Cap,,0,0,0,,más grande de
+Dialogue: 0,0:00:36.16,0:00:36.93,Cap,,0,0,0,,la amazonía
+Dialogue: 0,0:00:36.93,0:00:37.77,Cap,,0,0,0,,más pesado que
+Dialogue: 0,0:00:37.77,0:00:38.62,Cap,,0,0,0,,tres personas
+Dialogue: 0,0:00:38.62,0:00:39.99,Cap,,0,0,0,,juntas
+Dialogue: 0,0:00:39.99,0:00:40.52,Cap,,0,0,0,,si te está
+Dialogue: 0,0:00:40.52,0:00:41.13,Cap,,0,0,0,,gustando
+Dialogue: 0,0:00:41.13,0:00:41.66,Cap,,0,0,0,,sígueme
+Dialogue: 0,0:00:41.66,0:00:42.20,Cap,,0,0,0,,que lo que
+Dialogue: 0,0:00:42.20,0:00:42.67,Cap,,0,0,0,,viene es
+Dialogue: 0,0:00:42.67,0:00:44.87,Cap,,0,0,0,,todavía más raro
+Dialogue: 0,0:00:45.82,0:00:46.58,Cap,,0,0,0,,dato dos
+Dialogue: 0,0:00:46.58,0:00:47.53,Cap,,0,0,0,,su trompa no
+Dialogue: 0,0:00:47.53,0:00:48.39,Cap,,0,0,0,,es solo una
+Dialogue: 0,0:00:48.39,0:00:49.39,Cap,,0,0,0,,nariz
+Dialogue: 0,0:00:49.39,0:00:50.02,Cap,,0,0,0,,es la nariz
+Dialogue: 0,0:00:50.02,0:00:50.58,Cap,,0,0,0,,y el labio
+Dialogue: 0,0:00:50.58,0:00:51.13,Cap,,0,0,0,,de arriba
+Dialogue: 0,0:00:51.13,0:00:51.62,Cap,,0,0,0,,juntos
+Dialogue: 0,0:00:51.62,0:00:52.18,Cap,,0,0,0,,y se mueve
+Dialogue: 0,0:00:52.18,0:00:53.58,Cap,,0,0,0,,como una mano
+Dialogue: 0,0:00:53.58,0:00:54.04,Cap,,0,0,0,,con ella
+Dialogue: 0,0:00:54.04,0:00:54.83,Cap,,0,0,0,,agarra ramas
+Dialogue: 0,0:00:54.83,0:00:55.69,Cap,,0,0,0,,arranca hojas y
+Dialogue: 0,0:00:55.69,0:00:56.35,Cap,,0,0,0,,se lleva las
+Dialogue: 0,0:00:56.35,0:00:56.94,Cap,,0,0,0,,frutas a la
+Dialogue: 0,0:00:56.94,0:00:58.01,Cap,,0,0,0,,boca
+Dialogue: 0,0:00:58.01,0:00:58.39,Cap,,0,0,0,,y es un
+Dialogue: 0,0:00:58.39,0:01:00.20,Cap,,0,0,0,,nadador increíble
+Dialogue: 0,0:01:00.20,0:01:00.89,Cap,,0,0,0,,si aparece un
+Dialogue: 0,0:01:00.89,0:01:01.33,Cap,,0,0,0,,jaguar
+Dialogue: 0,0:01:01.33,0:01:01.83,Cap,,0,0,0,,se tira al
+Dialogue: 0,0:01:01.83,0:01:02.21,Cap,,0,0,0,,río y se
+Dialogue: 0,0:01:02.21,0:01:03.03,Cap,,0,0,0,,esconde bajo el
+Dialogue: 0,0:01:03.03,0:01:03.66,Cap,,0,0,0,,agua varios
+Dialogue: 0,0:01:03.66,0:01:04.62,Cap,,0,0,0,,minutos
+Dialogue: 0,0:01:04.62,0:01:05.28,Cap,,0,0,0,,incluso puede
+Dialogue: 0,0:01:05.28,0:01:05.94,Cap,,0,0,0,,caminar por el
+Dialogue: 0,0:01:05.94,0:01:06.27,Cap,,0,0,0,,fondo
+Dialogue: 0,0:01:06.27,0:01:06.60,Cap,,0,0,0,,como un
+Dialogue: 0,0:01:06.60,0:01:07.79,Cap,,0,0,0,,hipopótamo
+Dialogue: 0,0:01:07.79,0:01:08.55,Cap,,0,0,0,,y cuando nada
+Dialogue: 0,0:01:08.55,0:01:08.92,Cap,,0,0,0,,saca la
+Dialogue: 0,0:01:08.92,0:01:09.49,Cap,,0,0,0,,trompa y la
+Dialogue: 0,0:01:09.49,0:01:10.06,Cap,,0,0,0,,usa como un
+Dialogue: 0,0:01:10.06,0:01:11.89,Cap,,0,0,0,,esnórquel
+Dialogue: 0,0:01:12.12,0:01:12.72,Cap,,0,0,0,,ahora viene el
+Dialogue: 0,0:01:12.72,0:01:13.31,Cap,,0,0,0,,dato que nadie
+Dialogue: 0,0:01:13.31,0:01:15.26,Cap,,0,0,0,,quiere escuchar
+Dialogue: 0,0:01:16.07,0:01:16.82,Cap,,0,0,0,,dato tres
+Dialogue: 0,0:01:16.82,0:01:17.57,Cap,,0,0,0,,al tapir le
+Dialogue: 0,0:01:17.57,0:01:18.91,Cap,,0,0,0,,encanta hacer caca
+Dialogue: 0,0:01:18.91,0:01:20.13,Cap,,0,0,0,,en el agua
+Dialogue: 0,0:01:20.13,0:01:20.42,Cap,,0,0,0,,así la
+Dialogue: 0,0:01:20.42,0:01:21.34,Cap,,0,0,0,,corriente se lleva
+Dialogue: 0,0:01:21.34,0:01:21.74,Cap,,0,0,0,,su olor
+Dialogue: 0,0:01:21.74,0:01:21.97,Cap,,0,0,0,,y los
+Dialogue: 0,0:01:21.97,0:01:22.77,Cap,,0,0,0,,depredadores no
+Dialogue: 0,0:01:22.77,0:01:24.15,Cap,,0,0,0,,lo encuentran
+Dialogue: 0,0:01:24.15,0:01:24.92,Cap,,0,0,0,,pero su caca
+Dialogue: 0,0:01:24.92,0:01:25.22,Cap,,0,0,0,,es un
+Dialogue: 0,0:01:25.22,0:01:26.24,Cap,,0,0,0,,tesoro
+Dialogue: 0,0:01:26.24,0:01:26.86,Cap,,0,0,0,,en brasil
+Dialogue: 0,0:01:26.86,0:01:27.90,Cap,,0,0,0,,unos científicos
+Dialogue: 0,0:01:27.90,0:01:28.94,Cap,,0,0,0,,revisaron ciento
+Dialogue: 0,0:01:28.94,0:01:29.77,Cap,,0,0,0,,sesenta y tres
+Dialogue: 0,0:01:29.77,0:01:30.74,Cap,,0,0,0,,montones de caca
+Dialogue: 0,0:01:30.74,0:01:31.30,Cap,,0,0,0,,de tapir
+Dialogue: 0,0:01:31.30,0:01:32.41,Cap,,0,0,0,,y encontraron casi
+Dialogue: 0,0:01:32.41,0:01:33.31,Cap,,0,0,0,,ciento treinta
+Dialogue: 0,0:01:33.31,0:01:34.67,Cap,,0,0,0,,mil semillas
+Dialogue: 0,0:01:34.67,0:01:35.52,Cap,,0,0,0,,cada semilla puede
+Dialogue: 0,0:01:35.52,0:01:36.05,Cap,,0,0,0,,ser un árbol
+Dialogue: 0,0:01:36.05,0:01:36.89,Cap,,0,0,0,,nuevo
+Dialogue: 0,0:01:36.89,0:01:37.34,Cap,,0,0,0,,por eso le
+Dialogue: 0,0:01:37.34,0:01:37.74,Cap,,0,0,0,,dicen el
+Dialogue: 0,0:01:37.74,0:01:38.42,Cap,,0,0,0,,jardinero del
+Dialogue: 0,0:01:38.42,0:01:39.63,Cap,,0,0,0,,bosque
+Dialogue: 0,0:01:39.63,0:01:40.29,Cap,,0,0,0,,pero espera
+Dialogue: 0,0:01:40.29,0:01:40.59,Cap,,0,0,0,,que el
+Dialogue: 0,0:01:40.59,0:01:41.36,Cap,,0,0,0,,siguiente dato
+Dialogue: 0,0:01:41.36,0:01:41.78,Cap,,0,0,0,,es el más
+Dialogue: 0,0:01:41.78,0:01:43.40,Cap,,0,0,0,,tierno
+Dialogue: 0,0:01:44.41,0:01:45.24,Cap,,0,0,0,,dato cuatro
+Dialogue: 0,0:01:45.24,0:01:46.00,Cap,,0,0,0,,los bebés de
+Dialogue: 0,0:01:46.00,0:01:47.14,Cap,,0,0,0,,tapir parecen una
+Dialogue: 0,0:01:47.14,0:01:47.82,Cap,,0,0,0,,sandía con
+Dialogue: 0,0:01:47.82,0:01:48.82,Cap,,0,0,0,,patas
+Dialogue: 0,0:01:48.82,0:01:49.72,Cap,,0,0,0,,nacen después de
+Dialogue: 0,0:01:49.72,0:01:50.42,Cap,,0,0,0,,trece meses
+Dialogue: 0,0:01:50.42,0:01:51.00,Cap,,0,0,0,,con rayas y
+Dialogue: 0,0:01:51.00,0:01:51.90,Cap,,0,0,0,,manchas blancas
+Dialogue: 0,0:01:51.90,0:01:52.48,Cap,,0,0,0,,por todo el
+Dialogue: 0,0:01:52.48,0:01:53.60,Cap,,0,0,0,,cuerpo
+Dialogue: 0,0:01:53.60,0:01:53.89,Cap,,0,0,0,,así se
+Dialogue: 0,0:01:53.89,0:01:54.63,Cap,,0,0,0,,esconden entre
+Dialogue: 0,0:01:54.63,0:01:55.26,Cap,,0,0,0,,las sombras y
+Dialogue: 0,0:01:55.26,0:01:55.66,Cap,,0,0,0,,la luz de
+Dialogue: 0,0:01:55.66,0:01:56.62,Cap,,0,0,0,,la selva
+Dialogue: 0,0:01:56.62,0:01:57.14,Cap,,0,0,0,,a los seis
+Dialogue: 0,0:01:57.14,0:01:58.05,Cap,,0,0,0,,meses casi todas
+Dialogue: 0,0:01:58.05,0:01:58.57,Cap,,0,0,0,,las rayas
+Dialogue: 0,0:01:58.57,0:01:59.34,Cap,,0,0,0,,desaparecen
+Dialogue: 0,0:01:59.34,0:01:59.80,Cap,,0,0,0,,y el bebé
+Dialogue: 0,0:01:59.80,0:02:00.19,Cap,,0,0,0,,ya se ve
+Dialogue: 0,0:02:00.19,0:02:00.90,Cap,,0,0,0,,como un tapir
+Dialogue: 0,0:02:00.90,0:02:01.42,Cap,,0,0,0,,adulto en
+Dialogue: 0,0:02:01.42,0:02:03.27,Cap,,0,0,0,,miniatura
+Dialogue: 0,0:02:04.18,0:02:04.52,Cap,,0,0,0,,y el dato
+Dialogue: 0,0:02:04.52,0:02:04.81,Cap,,0,0,0,,cinco
+Dialogue: 0,0:02:04.81,0:02:05.30,Cap,,0,0,0,,el más loco
+Dialogue: 0,0:02:05.30,0:02:05.69,Cap,,0,0,0,,en japón
+Dialogue: 0,0:02:05.69,0:02:06.32,Cap,,0,0,0,,la palabra para
+Dialogue: 0,0:02:06.32,0:02:06.91,Cap,,0,0,0,,tapir es baku
+Dialogue: 0,0:02:06.91,0:02:07.25,Cap,,0,0,0,,el mismo
+Dialogue: 0,0:02:07.25,0:02:07.73,Cap,,0,0,0,,nombre de un
+Dialogue: 0,0:02:07.73,0:02:08.36,Cap,,0,0,0,,espíritu que se
+Dialogue: 0,0:02:08.36,0:02:08.71,Cap,,0,0,0,,come las
+Dialogue: 0,0:02:08.71,0:02:09.95,Cap,,0,0,0,,pesadillas
+Dialogue: 0,0:02:09.95,0:02:10.34,Cap,,0,0,0,,es un
+Dialogue: 0,0:02:10.34,0:02:11.30,Cap,,0,0,0,,monstruo de
+Dialogue: 0,0:02:11.30,0:02:12.74,Cap,,0,0,0,,leyenda que llegó
+Dialogue: 0,0:02:12.74,0:02:13.80,Cap,,0,0,0,,desde china
+Dialogue: 0,0:02:13.80,0:02:14.86,Cap,,0,0,0,,hecho con las
+Dialogue: 0,0:02:14.86,0:02:15.73,Cap,,0,0,0,,piezas que
+Dialogue: 0,0:02:15.73,0:02:16.59,Cap,,0,0,0,,sobraron
+Dialogue: 0,0:02:16.59,0:02:17.65,Cap,,0,0,0,,con trompa de
+Dialogue: 0,0:02:17.65,0:02:19.00,Cap,,0,0,0,,elefante y patas
+Dialogue: 0,0:02:19.00,0:02:20.40,Cap,,0,0,0,,de tigre
+Dialogue: 0,0:02:20.40,0:02:21.18,Cap,,0,0,0,,dicen que si
+Dialogue: 0,0:02:21.18,0:02:22.03,Cap,,0,0,0,,un niño tiene
+Dialogue: 0,0:02:22.03,0:02:23.03,Cap,,0,0,0,,una pesadilla
+Dialogue: 0,0:02:23.03,0:02:24.20,Cap,,0,0,0,,debe repetir tres
+Dialogue: 0,0:02:24.20,0:02:24.66,Cap,,0,0,0,,veces
+Dialogue: 0,0:02:24.66,0:02:25.05,Cap,,0,0,0,,baku
+Dialogue: 0,0:02:25.05,0:02:25.36,Cap,,0,0,0,,ven a
+Dialogue: 0,0:02:25.36,0:02:26.06,Cap,,0,0,0,,comerte mi
+Dialogue: 0,0:02:26.06,0:02:27.35,Cap,,0,0,0,,sueño
+Dialogue: 0,0:02:27.35,0:02:27.93,Cap,,0,0,0,,y el tapir
+Dialogue: 0,0:02:27.93,0:02:28.51,Cap,,0,0,0,,de asia es
+Dialogue: 0,0:02:28.51,0:02:29.01,Cap,,0,0,0,,blanco y
+Dialogue: 0,0:02:29.01,0:02:29.45,Cap,,0,0,0,,negro
+Dialogue: 0,0:02:29.45,0:02:29.96,Cap,,0,0,0,,como una
+Dialogue: 0,0:02:29.96,0:02:30.53,Cap,,0,0,0,,galleta
+Dialogue: 0,0:02:30.53,0:02:31.33,Cap,,0,0,0,,y puede pesar
+Dialogue: 0,0:02:31.33,0:02:32.42,Cap,,0,0,0,,hasta quinientos
+Dialogue: 0,0:02:32.42,0:02:33.38,Cap,,0,0,0,,kilos
+Dialogue: 0,0:02:33.38,0:02:34.09,Cap,,0,0,0,,un animal de
+Dialogue: 0,0:02:34.09,0:02:35.07,Cap,,0,0,0,,veinte millones
+Dialogue: 0,0:02:35.07,0:02:35.57,Cap,,0,0,0,,de años
+Dialogue: 0,0:02:35.57,0:02:36.56,Cap,,0,0,0,,convertido en el
+Dialogue: 0,0:02:36.56,0:02:37.48,Cap,,0,0,0,,guardián de tus
+Dialogue: 0,0:02:37.48,0:02:38.97,Cap,,0,0,0,,sueños
+Dialogue: 0,0:02:38.97,0:02:39.55,Cap,,0,0,0,,cuál dato te
+Dialogue: 0,0:02:39.55,0:02:40.72,Cap,,0,0,0,,sorprendió más
+Dialogue: 0,0:02:40.72,0:02:41.08,Cap,,0,0,0,,te leo en
+Dialogue: 0,0:02:41.08,0:02:42.24,Cap,,0,0,0,,los comentarios
+Dialogue: 0,0:02:42.24,0:02:43.08,Cap,,0,0,0,,sígueme para más
+Dialogue: 0,0:02:43.08,0:02:43.85,Cap,,0,0,0,,datos del reino
+Dialogue: 0,0:02:43.85,0:02:45.47,Cap,,0,0,0,,animal
