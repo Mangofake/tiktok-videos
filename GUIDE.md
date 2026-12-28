@@ -194,10 +194,13 @@ Video URL: `https://raw.githubusercontent.com/Mangofake/tiktok-videos/videos/epi
 ## 8b. Also post it as a YouTube Short
 Buffer's free plan only allows ONE YouTube Short per 24 hours, so the two daily slots use different tools:
 - **10:00 slot → Buffer** (as below).
-- **16:00 slot → Windsor.ai** `youtube_upload_video` (account id given in the scheduled task), with
-  video_url = the raw GitHub URL of final.mp4, the same title/description rules, category_id "15", made_for_kids false,
-  tags (5–8 plain words), privacy_status "private" and publish_at = the 16:00 slot (ISO 8601 with offset) so YouTube
-  publishes it at that time. If the run is already past 16:00, upload with privacy_status "public" and no publish_at.
+- **16:00 slot → Windsor.ai, uploaded the NEXT night.** Windsor shares one YouTube API quota between all its users and
+  it is usually used up by the afternoon (it resets at midnight Pacific). So the 16:00 run does NOT upload to YouTube:
+  it ends its topics.md log line with `· YouTube pending (Windsor)`. A separate scheduled task runs at 00:07 Pacific,
+  uploads every pending episode with Windsor `youtube_upload_video` (video_url = raw GitHub URL of final.mp4, title ending
+  " #shorts", description = caption with #fyp → #shorts, 5–8 tags, category_id "15", made_for_kids false,
+  privacy_status "private", publish_at = 16:00 Pacific that same day), then changes the line to `· YouTube <video id> (16:00)`.
+  Result: each afternoon episode is on TikTok at 16:00 one day and on YouTube at 16:00 the next.
 
 Buffer (10:00 slot):
 - YouTube channel ID: given in the scheduled task's instructions (not stored here). Reuse the same asset id from step 8.
