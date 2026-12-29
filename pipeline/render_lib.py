@@ -4970,3 +4970,93 @@ def rov(ctx, x, y, s, T, a=1.0, light=1.0, arm=0.0):
     ctx.set_source_rgba(0.9, 0.3, 0.2, a); font(ctx, 26, True); ctx.move_to(-40, -20); ctx.show_text("ROV")
     ctx.set_source_rgba(0.1, 0.1, 0.12, a); ctx.set_line_width(4); ctx.move_to(0, -90); ctx.curve_to(10, -300, 60, -500, 40, -900); ctx.stroke()
     ctx.restore()
+
+# ---------------------------------------------------------------- ep25: narwhal (+ tusk)
+NARWHAL = dict(back=(74, 84, 100), belly=(226, 230, 236), spot=(52, 60, 72), tusk=(244, 236, 214), tusk_d=(196, 182, 150))
+_NW_SPOTS = [(random.Random(25 + i).uniform(-330, 360), random.Random(91 + i).uniform(-100, 20), random.Random(7 + i).uniform(6, 15)) for i in range(70)]
+
+def narwhal_tusk(ctx, x0, y0, L, ang, a=1.0, pal=NARWHAL, nerves=0.0, T=0.0, w=22):
+    """Spiral tusk from (x0, y0), length L px, pointing at angle ang (radians, 0 = right). nerves 0..1 = glowing nerve lines."""
+    if a <= 0 or L <= 1: return (x0, y0)
+    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang)
+    ctx.move_to(0, -w / 2); ctx.line_to(L, -1.5); ctx.line_to(L, 1.5); ctx.line_to(0, w / 2); ctx.close_path()
+    g = cairo.LinearGradient(0, -w / 2, 0, w / 2)
+    g.add_color_stop_rgba(0, *rgb(mul(pal["tusk"], 1.04), a)); g.add_color_stop_rgba(0.5, *rgb(pal["tusk"], a)); g.add_color_stop_rgba(1, *rgb(pal["tusk_d"], a))
+    ctx.set_source(g); ctx.fill_preserve(); ctx.save(); ctx.clip()
+    ctx.set_source_rgba(*rgb(mul(pal["tusk_d"], 0.75), 0.75 * a)); ctx.set_line_width(max(1.5, w * 0.12))
+    step = max(10.0, w * 1.4); xx = 4.0
+    while xx < L:                       # left-hand spiral grooves
+        ww = w / 2 * (1 - xx / L) + 2
+        ctx.move_to(xx, ww); ctx.curve_to(xx + step * 0.3, ww * 0.3, xx + step * 0.5, -ww * 0.3, xx + step * 0.8, -ww); ctx.stroke()
+        xx += step
+    if nerves > 0:
+        r = random.Random(4)
+        for i in range(14):
+            yy = r.uniform(-w * 0.3, w * 0.3); ph = (T * 0.9 + r.random()) % 1
+            ctx.set_source_rgba(0.5, 0.95, 1, 0.8 * nerves * a); ctx.set_line_width(2)
+            ctx.move_to(0, yy)
+            for k in range(1, 9): ctx.line_to(L * k / 8, yy * (1 - k / 8) + 3 * math.sin(k * 2.1 + i))
+            ctx.stroke()
+            glow(ctx, L * ph, yy * (1 - ph), 16, (120, 240, 255), 0.9 * nerves * a)
+    ctx.restore(); ctx.new_path(); ctx.restore()
+    return (x0 + L * math.cos(ang), y0 + L * math.sin(ang))
+
+def narwhal(ctx, x, y, s, T, a=1.0, flip=False, pal=NARWHAL, tusk=1.0, tusk_ang=0.0, swim=1.0, nerves=0.0, mouth=0.0, ang=0.0, tusks=1):
+    """Narwhal swimming, facing right. (x, y) = body centre, body ~900*s long; tusk ~ 620*s*tusk long from the upper lip.
+    No dorsal fin (low ridge), round melon head, mottled back, pale belly, upturned flippers, wide flukes.
+    mouth 0..1 opens a small suction 'O'. Returns dict head/tip/mouth (screen coords)."""
+    res = {"head": (x, y), "tip": (x, y), "mouth": (x, y)}
+    if a <= 0: return res
+    bob = 10 * math.sin(T * 1.1) * swim
+    ctx.save(); ctx.translate(x, y + bob); ctx.rotate(ang); ctx.scale(-s if flip else s, s); ctx.push_group()
+    f = math.sin(T * 2.2) * swim
+    # flukes
+    ctx.set_source_rgba(*rgb(mul(pal["back"], 0.85)))
+    ctx.save(); ctx.translate(-455, 11 + 26 * f); ctx.rotate(0.25 * f)
+    ctx.move_to(0, 0); ctx.curve_to(-30, -40, -80, -86, -60, -104); ctx.curve_to(-30, -80, 6, -40, 16, 0)
+    ctx.curve_to(6, 40, -30, 80, -60, 104); ctx.curve_to(-80, 86, -30, 40, 0, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    def body():
+        ctx.move_to(-462, 2 + 26 * f); ctx.curve_to(-400, -10 + 14 * f, -340, -34, -260, -52)
+        ctx.curve_to(-120, -120, 160, -136, 320, -102)
+        ctx.curve_to(410, -84, 450, -46, 452, -6)          # round melon, no beak
+        ctx.curve_to(452, 30, 420, 52, 360, 70)
+        ctx.curve_to(250, 104, 80, 112, -60, 96)
+        ctx.curve_to(-160, 84, -230, 66, -260, 48)
+        ctx.curve_to(-340, 40, -400, 30 + 12 * f, -462, 20 + 26 * f); ctx.close_path()
+    g = cairo.LinearGradient(0, -130, 0, 110)
+    g.add_color_stop_rgba(0, *rgb(mul(pal["back"], 0.9))); g.add_color_stop_rgba(0.5, *rgb(mix(pal["back"], pal["belly"], 0.45))); g.add_color_stop_rgba(0.8, *rgb(pal["belly"])); g.add_color_stop_rgba(1, *rgb(pal["belly"]))
+    body(); ctx.set_source(g); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    for sx, sy, sr in _NW_SPOTS:          # mottling, denser on the back
+        ctx.set_source_rgba(*rgb(pal["spot"], 0.55 * (1 - (sy + 100) / 140)))
+        _ellipse(ctx, sx, sy, sr, sr * 0.7, 0.3); ctx.fill()
+    sh = cairo.LinearGradient(0, -130, 0, 110); sh.add_color_stop_rgba(0, 1, 1, 1, 0.14); sh.add_color_stop_rgba(0.5, 0, 0, 0, 0); sh.add_color_stop_rgba(1, 0, 0, 0, 0.18)
+    ctx.set_source(sh); ctx.paint(); ctx.restore()
+    # dorsal ridge (no fin)
+    ctx.set_source_rgba(*rgb(mul(pal["back"], 0.7), 0.8)); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-150, -100); ctx.curve_to(-90, -118, -30, -124, 20, -126); ctx.stroke()
+    # mouth + eye
+    ctx.set_source_rgba(0.15, 0.17, 0.2, 0.85); ctx.set_line_width(4)
+    ctx.move_to(445, 24); ctx.curve_to(420, 38, 395, 40, 372, 34); ctx.stroke()
+    if mouth > 0:
+        ctx.set_source_rgba(0.12, 0.05, 0.08, 1); _ellipse(ctx, 440, 26, 10 + 8 * mouth, 7 + 10 * mouth); ctx.fill()
+    ctx.set_source_rgba(0.03, 0.03, 0.05, 1); ctx.arc(352, -4, 9, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.85); ctx.arc(355, -7, 3, 0, 2 * math.pi); ctx.fill()
+    # flipper (upturned tips)
+    ctx.set_source_rgba(*rgb(mul(pal["back"], 0.8)))
+    ctx.save(); ctx.translate(250, 70); ctx.rotate(0.55 + 0.18 * math.sin(T * 1.6) * swim)
+    ctx.move_to(0, -10); ctx.curve_to(30, 20, 30, 60, 10, 76); ctx.curve_to(0, 60, -16, 20, -14, 0); ctx.close_path(); ctx.fill(); ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    # tusk drawn on top (unscaled group so the spiral stays crisp)
+    tip = (440, -10)
+    if tusk > 0:
+        tip = narwhal_tusk(ctx, 438, -10, 620 * tusk, tusk_ang, a=a, pal=pal, nerves=nerves, T=T, w=30)
+        if tusks > 1: narwhal_tusk(ctx, 432, 4, 560 * tusk, tusk_ang + 0.06, a=a * 0.9, pal=pal, T=T, w=22)
+    ctx.restore()
+    sx = -s if flip else s
+    def P(px, py):
+        ca, sa = math.cos(ang), math.sin(ang)
+        qx, qy = px * sx, py * s
+        return (x + qx * ca - qy * sa, y + bob + qx * sa + qy * ca)
+    res["head"] = P(400, -10); res["tip"] = P(*tip); res["mouth"] = P(440, 26)
+    return res

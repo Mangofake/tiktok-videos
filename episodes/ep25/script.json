@@ -1,0 +1,590 @@
+{
+ "style": "neon",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Este animal tiene un *cuerno",
+      "Este animal tiene un cuerno"
+     ],
+     [
+      "de *3 metros…",
+      "de tres metros..."
+     ]
+    ],
+    [
+     [
+      "y en realidad",
+      "y en realidad"
+     ],
+     [
+      "es un !diente.",
+      "es un diente."
+     ]
+    ],
+    [
+     [
+      "Y el último dato",
+      "Y el último dato"
+     ],
+     [
+      "engañó a *reyes",
+      "engañó a reyes"
+     ],
+     [
+      "durante siglos.",
+      "durante siglos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato1",
+   "sentences": [
+    [
+     [
+      "Dato número *uno:",
+      "Dato número uno:"
+     ],
+     [
+      "el colmillo.",
+      "el colmillo."
+     ]
+    ],
+    [
+     [
+      "El narval es una *ballena",
+      "El narval es una ballena"
+     ],
+     [
+      "del *Ártico.",
+      "del Ártico."
+     ]
+    ],
+    [
+     [
+      "Los machos miden",
+      "Los machos miden"
+     ],
+     [
+      "unos *5 metros",
+      "unos cinco metros"
+     ],
+     [
+      "y pesan hasta *1,5 toneladas.",
+      "y pesan hasta una tonelada y media."
+     ]
+    ],
+    [
+     [
+      "Y de su cabeza",
+      "Y de su cabeza"
+     ],
+     [
+      "sale una espada",
+      "sale una espada"
+     ],
+     [
+      "de hasta !3 metros.",
+      "de hasta tres metros."
+     ]
+    ],
+    [
+     [
+      "Pero no es un cuerno:",
+      "Pero no es un cuerno:"
+     ],
+     [
+      "es su diente *izquierdo,",
+      "es su diente izquierdo,"
+     ],
+     [
+      "que atraviesa el *labio.",
+      "que atraviesa el labio."
+     ]
+    ],
+    [
+     [
+      "Crece girando",
+      "Crece girando"
+     ],
+     [
+      "en *espiral,",
+      "en espiral,"
+     ],
+     [
+      "siempre hacia el mismo lado.",
+      "siempre hacia el mismo lado."
+     ]
+    ],
+    [
+     [
+      "Es casi tan alto",
+      "Es casi tan alto"
+     ],
+     [
+      "como un aro de *básquet.",
+      "como un aro de básquet."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene es más raro.",
+      "que lo que viene es más raro."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato2",
+   "sentences": [
+    [
+     [
+      "Dato número *dos:",
+      "Dato número dos:"
+     ],
+     [
+      "una boca *sin dientes.",
+      "una boca sin dientes."
+     ]
+    ],
+    [
+     [
+      "Aparte del colmillo,",
+      "Aparte del colmillo,"
+     ],
+     [
+      "no tiene dientes",
+      "no tiene dientes"
+     ],
+     [
+      "en la *boca.",
+      "en la boca."
+     ]
+    ],
+    [
+     [
+      "Entonces, ¿cómo come?",
+      "Entonces, ¿cómo come?"
+     ]
+    ],
+    [
+     [
+      "Como una !aspiradora.",
+      "Como una aspiradora."
+     ]
+    ],
+    [
+     [
+      "Hace un *vacío",
+      "Hace un vacío"
+     ],
+     [
+      "con la boca",
+      "con la boca"
+     ],
+     [
+      "y chupa a su *presa.",
+      "y chupa a su presa."
+     ]
+    ],
+    [
+     [
+      "Come peces planos,",
+      "Come peces planos,"
+     ],
+     [
+      "*bacalao,",
+      "bacalao,"
+     ],
+     [
+      "*calamares",
+      "calamares"
+     ],
+     [
+      "y camarones.",
+      "y camarones."
+     ]
+    ],
+    [
+     [
+      "Pero para encontrarlos,",
+      "Pero para encontrarlos,"
+     ],
+     [
+      "tiene que bajar",
+      "tiene que bajar"
+     ],
+     [
+      "*muy profundo.",
+      "muy profundo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato3",
+   "sentences": [
+    [
+     [
+      "Dato número *tres:",
+      "Dato número tres:"
+     ],
+     [
+      "un buzo *extremo.",
+      "un buzo extremo."
+     ]
+    ],
+    [
+     [
+      "Baja a más de",
+      "Baja a más de"
+     ],
+     [
+      "!1.500 metros.",
+      "mil quinientos metros."
+     ]
+    ],
+    [
+     [
+      "Es como apilar",
+      "Es como apilar"
+     ],
+     [
+      "más de *3 Empire State.",
+      "más de tres Empire State."
+     ]
+    ],
+    [
+     [
+      "Cada viaje",
+      "Cada viaje"
+     ],
+     [
+      "dura unos *25 minutos,",
+      "dura unos veinticinco minutos,"
+     ],
+     [
+      "ida y vuelta.",
+      "ida y vuelta."
+     ]
+    ],
+    [
+     [
+      "En invierno",
+      "En invierno"
+     ],
+     [
+      "baja a más de *800 metros",
+      "baja a más de ochocientos metros"
+     ],
+     [
+      "hasta *25 veces",
+      "hasta veinticinco veces"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Y todo bajo el *hielo:",
+      "Y todo bajo el hielo:"
+     ],
+     [
+      "menos del *3 %",
+      "menos del tres por ciento"
+     ],
+     [
+      "del mar",
+      "del mar"
+     ],
+     [
+      "queda abierto para *respirar.",
+      "queda abierto para respirar."
+     ]
+    ],
+    [
+     [
+      "Y el número cuatro",
+      "Y el número cuatro"
+     ],
+     [
+      "cambia lo que creíamos",
+      "cambia lo que creíamos"
+     ],
+     [
+      "del *colmillo.",
+      "del colmillo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato4",
+   "sentences": [
+    [
+     [
+      "Dato número *cuatro:",
+      "Dato número cuatro:"
+     ],
+     [
+      "el colmillo *siente.",
+      "el colmillo siente."
+     ]
+    ],
+    [
+     [
+      "Puede tener hasta",
+      "Puede tener hasta"
+     ],
+     [
+      "!10 millones",
+      "diez millones"
+     ],
+     [
+      "de terminaciones *nerviosas.",
+      "de terminaciones nerviosas."
+     ]
+    ],
+    [
+     [
+      "Un estudio de *2014",
+      "Un estudio de dos mil catorce"
+     ],
+     [
+      "sugiere que sirve",
+      "sugiere que sirve"
+     ],
+     [
+      "para *sentir el agua:",
+      "para sentir el agua:"
+     ],
+     [
+      "si es *salada o dulce.",
+      "si es salada o dulce."
+     ]
+    ],
+    [
+     [
+      "Y en *2017,",
+      "Y en dos mil diecisiete,"
+     ],
+     [
+      "un *dron",
+      "un dron"
+     ],
+     [
+      "en el Ártico de *Canadá",
+      "en el Ártico de Canadá"
+     ],
+     [
+      "grabó algo *increíble:",
+      "grabó algo increíble:"
+     ]
+    ],
+    [
+     [
+      "narvales usando el colmillo",
+      "narvales usando el colmillo"
+     ],
+     [
+      "para *golpear peces",
+      "para golpear peces"
+     ],
+     [
+      "y dejarlos *aturdidos.",
+      "y dejarlos aturdidos."
+     ]
+    ],
+    [
+     [
+      "Primero el golpe,",
+      "Primero el golpe,"
+     ],
+     [
+      "y después",
+      "y después"
+     ],
+     [
+      "se los comen de un *sorbo.",
+      "se los comen de un sorbo."
+     ]
+    ],
+    [
+     [
+      "Pero lo más loco",
+      "Pero lo más loco"
+     ],
+     [
+      "es lo que hicieron",
+      "es lo que hicieron"
+     ],
+     [
+      "los *humanos",
+      "los humanos"
+     ],
+     [
+      "con ese colmillo.",
+      "con ese colmillo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "dato5",
+   "sentences": [
+    [
+     [
+      "Dato número *cinco:",
+      "Dato número cinco:"
+     ],
+     [
+      "el cuerno de !unicornio.",
+      "el cuerno de unicornio."
+     ]
+    ],
+    [
+     [
+      "En la Edad Media,",
+      "En la Edad Media,"
+     ],
+     [
+      "los *vikingos",
+      "los vikingos"
+     ],
+     [
+      "vendían estos colmillos",
+      "vendían estos colmillos"
+     ],
+     [
+      "en *Europa…",
+      "en Europa..."
+     ]
+    ],
+    [
+     [
+      "y nunca decían",
+      "y nunca decían"
+     ],
+     [
+      "de dónde *venían.",
+      "de dónde venían."
+     ]
+    ],
+    [
+     [
+      "La gente creía",
+      "La gente creía"
+     ],
+     [
+      "que eran cuernos",
+      "que eran cuernos"
+     ],
+     [
+      "de *unicornio",
+      "de unicornio"
+     ],
+     [
+      "y que curaban *venenos.",
+      "y que curaban venenos."
+     ]
+    ],
+    [
+     [
+      "Llegaron a valer",
+      "Llegaron a valer"
+     ],
+     [
+      "*muchas veces su peso",
+      "muchas veces su peso"
+     ],
+     [
+      "en *oro.",
+      "en oro."
+     ]
+    ],
+    [
+     [
+      "Se dice que",
+      "Se dice que"
+     ],
+     [
+      "la reina *Isabel I",
+      "la reina Isabel primera"
+     ],
+     [
+      "de Inglaterra",
+      "de Inglaterra"
+     ],
+     [
+      "pagó *10.000 libras",
+      "pagó diez mil libras"
+     ],
+     [
+      "por uno:",
+      "por uno:"
+     ],
+     [
+      "el precio de un *castillo.",
+      "el precio de un castillo."
+     ]
+    ],
+    [
+     [
+      "Y el *trono",
+      "Y el trono"
+     ],
+     [
+      "de los reyes de *Dinamarca",
+      "de los reyes de Dinamarca"
+     ],
+     [
+      "tiene patas de colmillo",
+      "tiene patas de colmillo"
+     ],
+     [
+      "de *narval.",
+      "de narval."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió más?",
+      "¿Cuál te sorprendió más?"
+     ],
+     [
+      "Te leo en los *comentarios.",
+      "Te leo en los comentarios."
+     ]
+    ],
+    [
+     [
+      "Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más *datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
