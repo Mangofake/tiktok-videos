@@ -1,0 +1,202 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,4,2,60,60,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:01.10,Cap,,0,0,0,,este animal no
+Dialogue: 0,0:00:01.10,0:00:01.89,Cap,,0,0,0,,tiene ni un
+Dialogue: 0,0:00:01.89,0:00:02.85,Cap,,0,0,0,,solo diente
+Dialogue: 0,0:00:02.85,0:00:03.46,Cap,,0,0,0,,y aun así
+Dialogue: 0,0:00:03.46,0:00:04.42,Cap,,0,0,0,,se come hasta
+Dialogue: 0,0:00:04.42,0:00:05.30,Cap,,0,0,0,,treinta mil
+Dialogue: 0,0:00:05.30,0:00:06.35,Cap,,0,0,0,,hormigas en un
+Dialogue: 0,0:00:06.35,0:00:07.43,Cap,,0,0,0,,día
+Dialogue: 0,0:00:07.43,0:00:07.81,Cap,,0,0,0,,hoy te
+Dialogue: 0,0:00:07.81,0:00:09.01,Cap,,0,0,0,,cuento cinco datos
+Dialogue: 0,0:00:09.01,0:00:09.46,Cap,,0,0,0,,del oso
+Dialogue: 0,0:00:09.46,0:00:10.82,Cap,,0,0,0,,hormiguero gigante
+Dialogue: 0,0:00:10.82,0:00:11.05,Cap,,0,0,0,,y el
+Dialogue: 0,0:00:11.05,0:00:11.80,Cap,,0,0,0,,último es el
+Dialogue: 0,0:00:11.80,0:00:12.48,Cap,,0,0,0,,más loco de
+Dialogue: 0,0:00:12.48,0:00:14.13,Cap,,0,0,0,,todos
+Dialogue: 0,0:00:14.79,0:00:15.57,Cap,,0,0,0,,dato uno
+Dialogue: 0,0:00:15.57,0:00:16.55,Cap,,0,0,0,,su lengua es
+Dialogue: 0,0:00:16.55,0:00:18.12,Cap,,0,0,0,,una máquina
+Dialogue: 0,0:00:18.12,0:00:18.75,Cap,,0,0,0,,mide hasta
+Dialogue: 0,0:00:18.75,0:00:20.07,Cap,,0,0,0,,sesenta centímetros
+Dialogue: 0,0:00:20.07,0:00:20.77,Cap,,0,0,0,,el doble que
+Dialogue: 0,0:00:20.77,0:00:21.47,Cap,,0,0,0,,una regla de
+Dialogue: 0,0:00:21.47,0:00:22.81,Cap,,0,0,0,,la escuela
+Dialogue: 0,0:00:22.81,0:00:23.34,Cap,,0,0,0,,y la mete
+Dialogue: 0,0:00:23.34,0:00:23.88,Cap,,0,0,0,,y la saca
+Dialogue: 0,0:00:23.88,0:00:24.71,Cap,,0,0,0,,hasta ciento
+Dialogue: 0,0:00:24.71,0:00:25.78,Cap,,0,0,0,,cincuenta veces
+Dialogue: 0,0:00:25.78,0:00:26.54,Cap,,0,0,0,,por minuto
+Dialogue: 0,0:00:26.54,0:00:27.15,Cap,,0,0,0,,más de dos
+Dialogue: 0,0:00:27.15,0:00:27.76,Cap,,0,0,0,,veces por
+Dialogue: 0,0:00:27.76,0:00:29.10,Cap,,0,0,0,,segundo
+Dialogue: 0,0:00:29.10,0:00:29.98,Cap,,0,0,0,,está cubierta de
+Dialogue: 0,0:00:29.98,0:00:30.73,Cap,,0,0,0,,una saliva muy
+Dialogue: 0,0:00:30.73,0:00:31.29,Cap,,0,0,0,,pegajosa
+Dialogue: 0,0:00:31.29,0:00:31.85,Cap,,0,0,0,,así que las
+Dialogue: 0,0:00:31.85,0:00:32.48,Cap,,0,0,0,,hormigas se
+Dialogue: 0,0:00:32.48,0:00:34.00,Cap,,0,0,0,,quedan atrapadas
+Dialogue: 0,0:00:34.00,0:00:34.67,Cap,,0,0,0,,pero en cada
+Dialogue: 0,0:00:34.67,0:00:35.81,Cap,,0,0,0,,hormiguero se queda
+Dialogue: 0,0:00:35.81,0:00:36.35,Cap,,0,0,0,,apenas un
+Dialogue: 0,0:00:36.35,0:00:36.82,Cap,,0,0,0,,minuto
+Dialogue: 0,0:00:36.82,0:00:37.16,Cap,,0,0,0,,y se va
+Dialogue: 0,0:00:37.16,0:00:38.79,Cap,,0,0,0,,al siguiente
+Dialogue: 0,0:00:38.79,0:00:39.35,Cap,,0,0,0,,si te está
+Dialogue: 0,0:00:39.35,0:00:39.98,Cap,,0,0,0,,gustando
+Dialogue: 0,0:00:39.98,0:00:40.55,Cap,,0,0,0,,sígueme
+Dialogue: 0,0:00:40.55,0:00:41.11,Cap,,0,0,0,,que lo que
+Dialogue: 0,0:00:41.11,0:00:41.60,Cap,,0,0,0,,viene es
+Dialogue: 0,0:00:41.60,0:00:43.85,Cap,,0,0,0,,todavía más raro
+Dialogue: 0,0:00:44.63,0:00:45.35,Cap,,0,0,0,,dato dos
+Dialogue: 0,0:00:45.35,0:00:45.80,Cap,,0,0,0,,el oso
+Dialogue: 0,0:00:45.80,0:00:46.89,Cap,,0,0,0,,hormiguero no
+Dialogue: 0,0:00:46.89,0:00:48.11,Cap,,0,0,0,,mastica
+Dialogue: 0,0:00:48.11,0:00:48.62,Cap,,0,0,0,,no tiene
+Dialogue: 0,0:00:48.62,0:00:49.20,Cap,,0,0,0,,dientes
+Dialogue: 0,0:00:49.20,0:00:49.71,Cap,,0,0,0,,y su boca
+Dialogue: 0,0:00:49.71,0:00:50.00,Cap,,0,0,0,,es un
+Dialogue: 0,0:00:50.00,0:00:50.95,Cap,,0,0,0,,tubito que casi
+Dialogue: 0,0:00:50.95,0:00:52.30,Cap,,0,0,0,,no se abre
+Dialogue: 0,0:00:52.30,0:00:52.95,Cap,,0,0,0,,entonces
+Dialogue: 0,0:00:52.95,0:00:53.97,Cap,,0,0,0,,cómo tritura la
+Dialogue: 0,0:00:53.97,0:00:54.48,Cap,,0,0,0,,comida
+Dialogue: 0,0:00:54.48,0:00:55.57,Cap,,0,0,0,,su estómago tiene
+Dialogue: 0,0:00:55.57,0:00:56.59,Cap,,0,0,0,,pliegues duros
+Dialogue: 0,0:00:56.59,0:00:57.17,Cap,,0,0,0,,como el de
+Dialogue: 0,0:00:57.17,0:00:58.42,Cap,,0,0,0,,un pájaro
+Dialogue: 0,0:00:58.42,0:00:59.00,Cap,,0,0,0,,se traga un
+Dialogue: 0,0:00:59.00,0:00:59.38,Cap,,0,0,0,,poco de
+Dialogue: 0,0:00:59.38,0:00:59.77,Cap,,0,0,0,,arena
+Dialogue: 0,0:00:59.77,0:01:00.29,Cap,,0,0,0,,y la arena
+Dialogue: 0,0:01:00.29,0:01:00.80,Cap,,0,0,0,,muele las
+Dialogue: 0,0:01:00.80,0:01:01.51,Cap,,0,0,0,,hormigas por
+Dialogue: 0,0:01:01.51,0:01:02.65,Cap,,0,0,0,,dentro
+Dialogue: 0,0:01:02.65,0:01:03.01,Cap,,0,0,0,,y para
+Dialogue: 0,0:01:03.01,0:01:04.07,Cap,,0,0,0,,encontrarlas usa
+Dialogue: 0,0:01:04.07,0:01:04.64,Cap,,0,0,0,,la nariz
+Dialogue: 0,0:01:04.64,0:01:05.28,Cap,,0,0,0,,huele unas
+Dialogue: 0,0:01:05.28,0:01:06.21,Cap,,0,0,0,,cuarenta veces
+Dialogue: 0,0:01:06.21,0:01:07.64,Cap,,0,0,0,,mejor que tú
+Dialogue: 0,0:01:07.64,0:01:08.32,Cap,,0,0,0,,pero espera
+Dialogue: 0,0:01:08.32,0:01:08.64,Cap,,0,0,0,,que el
+Dialogue: 0,0:01:08.64,0:01:09.44,Cap,,0,0,0,,siguiente dato
+Dialogue: 0,0:01:09.44,0:01:11.39,Cap,,0,0,0,,es peligroso
+Dialogue: 0,0:01:12.07,0:01:12.82,Cap,,0,0,0,,dato tres
+Dialogue: 0,0:01:12.82,0:01:13.99,Cap,,0,0,0,,sus garras miden
+Dialogue: 0,0:01:13.99,0:01:14.75,Cap,,0,0,0,,hasta diez
+Dialogue: 0,0:01:14.75,0:01:16.25,Cap,,0,0,0,,centímetros
+Dialogue: 0,0:01:16.25,0:01:16.64,Cap,,0,0,0,,son tan
+Dialogue: 0,0:01:16.64,0:01:17.23,Cap,,0,0,0,,largas que
+Dialogue: 0,0:01:17.23,0:01:18.08,Cap,,0,0,0,,camina apoyado
+Dialogue: 0,0:01:18.08,0:01:18.41,Cap,,0,0,0,,en los
+Dialogue: 0,0:01:18.41,0:01:19.00,Cap,,0,0,0,,nudillos
+Dialogue: 0,0:01:19.00,0:01:19.39,Cap,,0,0,0,,para no
+Dialogue: 0,0:01:19.39,0:01:20.57,Cap,,0,0,0,,gastarlas
+Dialogue: 0,0:01:20.57,0:01:21.33,Cap,,0,0,0,,con ellas abre
+Dialogue: 0,0:01:21.33,0:01:22.09,Cap,,0,0,0,,hormigueros y
+Dialogue: 0,0:01:22.09,0:01:23.04,Cap,,0,0,0,,termiteros duros
+Dialogue: 0,0:01:23.04,0:01:23.49,Cap,,0,0,0,,como una
+Dialogue: 0,0:01:23.49,0:01:24.42,Cap,,0,0,0,,piedra
+Dialogue: 0,0:01:24.42,0:01:24.76,Cap,,0,0,0,,y si lo
+Dialogue: 0,0:01:24.76,0:01:25.23,Cap,,0,0,0,,ataca un
+Dialogue: 0,0:01:25.23,0:01:25.70,Cap,,0,0,0,,jaguar
+Dialogue: 0,0:01:25.70,0:01:26.24,Cap,,0,0,0,,se para en
+Dialogue: 0,0:01:26.24,0:01:26.84,Cap,,0,0,0,,dos patas y
+Dialogue: 0,0:01:26.84,0:01:27.32,Cap,,0,0,0,,abre los
+Dialogue: 0,0:01:27.32,0:01:28.12,Cap,,0,0,0,,brazos como un
+Dialogue: 0,0:01:28.12,0:01:29.40,Cap,,0,0,0,,boxeador
+Dialogue: 0,0:01:29.40,0:01:29.86,Cap,,0,0,0,,con esas
+Dialogue: 0,0:01:29.86,0:01:30.32,Cap,,0,0,0,,garras
+Dialogue: 0,0:01:30.32,0:01:30.78,Cap,,0,0,0,,hasta un
+Dialogue: 0,0:01:30.78,0:01:31.30,Cap,,0,0,0,,jaguar lo
+Dialogue: 0,0:01:31.30,0:01:31.89,Cap,,0,0,0,,piensa dos
+Dialogue: 0,0:01:31.89,0:01:33.01,Cap,,0,0,0,,veces
+Dialogue: 0,0:01:33.01,0:01:33.75,Cap,,0,0,0,,ahora viene el
+Dialogue: 0,0:01:33.75,0:01:34.19,Cap,,0,0,0,,dato más
+Dialogue: 0,0:01:34.19,0:01:35.82,Cap,,0,0,0,,tierno
+Dialogue: 0,0:01:36.51,0:01:37.39,Cap,,0,0,0,,dato cuatro
+Dialogue: 0,0:01:37.39,0:01:38.28,Cap,,0,0,0,,el bebé viaja
+Dialogue: 0,0:01:38.28,0:01:38.60,Cap,,0,0,0,,en la
+Dialogue: 0,0:01:38.60,0:01:39.48,Cap,,0,0,0,,espalda de su
+Dialogue: 0,0:01:39.48,0:01:39.89,Cap,,0,0,0,,mamá
+Dialogue: 0,0:01:39.89,0:01:41.34,Cap,,0,0,0,,hasta un año
+Dialogue: 0,0:01:41.34,0:01:41.88,Cap,,0,0,0,,y fíjate en
+Dialogue: 0,0:01:41.88,0:01:42.66,Cap,,0,0,0,,la franja negra
+Dialogue: 0,0:01:42.66,0:01:43.20,Cap,,0,0,0,,y blanca de
+Dialogue: 0,0:01:43.20,0:01:44.14,Cap,,0,0,0,,su lomo
+Dialogue: 0,0:01:44.14,0:01:44.79,Cap,,0,0,0,,la del bebé
+Dialogue: 0,0:01:44.79,0:01:45.52,Cap,,0,0,0,,queda justo
+Dialogue: 0,0:01:45.52,0:01:46.25,Cap,,0,0,0,,encima de la
+Dialogue: 0,0:01:46.25,0:01:46.90,Cap,,0,0,0,,de su mamá
+Dialogue: 0,0:01:46.90,0:01:47.41,Cap,,0,0,0,,y los dos
+Dialogue: 0,0:01:47.41,0:01:48.35,Cap,,0,0,0,,parecen un solo
+Dialogue: 0,0:01:48.35,0:01:49.40,Cap,,0,0,0,,animal
+Dialogue: 0,0:01:49.40,0:01:49.84,Cap,,0,0,0,,así es más
+Dialogue: 0,0:01:49.84,0:01:50.51,Cap,,0,0,0,,difícil que un
+Dialogue: 0,0:01:50.51,0:01:52.58,Cap,,0,0,0,,depredador lo vea
+Dialogue: 0,0:01:53.20,0:01:53.79,Cap,,0,0,0,,y el dato
+Dialogue: 0,0:01:53.79,0:01:54.30,Cap,,0,0,0,,cinco
+Dialogue: 0,0:01:54.30,0:01:55.15,Cap,,0,0,0,,el más loco
+Dialogue: 0,0:01:55.15,0:01:55.57,Cap,,0,0,0,,el oso
+Dialogue: 0,0:01:55.57,0:01:56.76,Cap,,0,0,0,,hormiguero es un
+Dialogue: 0,0:01:56.76,0:01:58.61,Cap,,0,0,0,,animal casi frío
+Dialogue: 0,0:01:58.61,0:01:59.39,Cap,,0,0,0,,su cuerpo está
+Dialogue: 0,0:01:59.39,0:01:59.71,Cap,,0,0,0,,a unos
+Dialogue: 0,0:01:59.71,0:02:00.49,Cap,,0,0,0,,treinta y tres
+Dialogue: 0,0:02:00.49,0:02:00.95,Cap,,0,0,0,,grados
+Dialogue: 0,0:02:00.95,0:02:01.47,Cap,,0,0,0,,de los más
+Dialogue: 0,0:02:01.47,0:02:02.31,Cap,,0,0,0,,bajos entre los
+Dialogue: 0,0:02:02.31,0:02:03.46,Cap,,0,0,0,,mamíferos
+Dialogue: 0,0:02:03.46,0:02:04.06,Cap,,0,0,0,,el tuyo está
+Dialogue: 0,0:02:04.06,0:02:04.36,Cap,,0,0,0,,a unos
+Dialogue: 0,0:02:04.36,0:02:05.07,Cap,,0,0,0,,treinta y seis
+Dialogue: 0,0:02:05.07,0:02:05.61,Cap,,0,0,0,,o treinta y
+Dialogue: 0,0:02:05.61,0:02:06.63,Cap,,0,0,0,,siete
+Dialogue: 0,0:02:06.63,0:02:07.05,Cap,,0,0,0,,por eso
+Dialogue: 0,0:02:07.05,0:02:07.97,Cap,,0,0,0,,ahorra energía
+Dialogue: 0,0:02:07.97,0:02:08.39,Cap,,0,0,0,,todo el
+Dialogue: 0,0:02:08.39,0:02:08.88,Cap,,0,0,0,,tiempo
+Dialogue: 0,0:02:08.88,0:02:09.31,Cap,,0,0,0,,y puede
+Dialogue: 0,0:02:09.31,0:02:10.08,Cap,,0,0,0,,dormir hasta
+Dialogue: 0,0:02:10.08,0:02:11.00,Cap,,0,0,0,,quince horas al
+Dialogue: 0,0:02:11.00,0:02:11.91,Cap,,0,0,0,,día
+Dialogue: 0,0:02:11.91,0:02:12.50,Cap,,0,0,0,,en brasil
+Dialogue: 0,0:02:12.50,0:02:13.48,Cap,,0,0,0,,unos científicos
+Dialogue: 0,0:02:13.48,0:02:14.46,Cap,,0,0,0,,lo observaron más
+Dialogue: 0,0:02:14.46,0:02:15.24,Cap,,0,0,0,,de doscientas
+Dialogue: 0,0:02:15.24,0:02:16.58,Cap,,0,0,0,,sesenta horas
+Dialogue: 0,0:02:16.58,0:02:17.41,Cap,,0,0,0,,y descubrieron
+Dialogue: 0,0:02:17.41,0:02:17.92,Cap,,0,0,0,,que en las
+Dialogue: 0,0:02:17.92,0:02:18.75,Cap,,0,0,0,,noches frías se
+Dialogue: 0,0:02:18.75,0:02:19.32,Cap,,0,0,0,,tapa con su
+Dialogue: 0,0:02:19.32,0:02:20.02,Cap,,0,0,0,,cola peluda
+Dialogue: 0,0:02:20.02,0:02:20.72,Cap,,0,0,0,,como si fuera
+Dialogue: 0,0:02:20.72,0:02:22.08,Cap,,0,0,0,,una cobija
+Dialogue: 0,0:02:22.08,0:02:22.92,Cap,,0,0,0,,un animal sin
+Dialogue: 0,0:02:22.92,0:02:23.53,Cap,,0,0,0,,dientes
+Dialogue: 0,0:02:23.53,0:02:23.99,Cap,,0,0,0,,con una
+Dialogue: 0,0:02:23.99,0:02:24.60,Cap,,0,0,0,,lengua de
+Dialogue: 0,0:02:24.60,0:02:26.05,Cap,,0,0,0,,sesenta centímetros
+Dialogue: 0,0:02:26.05,0:02:26.74,Cap,,0,0,0,,que duerme
+Dialogue: 0,0:02:26.74,0:02:27.58,Cap,,0,0,0,,tapado con su
+Dialogue: 0,0:02:27.58,0:02:29.19,Cap,,0,0,0,,propia cola
+Dialogue: 0,0:02:29.19,0:02:29.77,Cap,,0,0,0,,cuál dato te
+Dialogue: 0,0:02:29.77,0:02:30.90,Cap,,0,0,0,,sorprendió más
+Dialogue: 0,0:02:30.90,0:02:31.25,Cap,,0,0,0,,te leo en
+Dialogue: 0,0:02:31.25,0:02:32.39,Cap,,0,0,0,,los comentarios
+Dialogue: 0,0:02:32.39,0:02:33.28,Cap,,0,0,0,,sígueme para más
+Dialogue: 0,0:02:33.28,0:02:34.11,Cap,,0,0,0,,datos del reino
+Dialogue: 0,0:02:34.11,0:02:35.76,Cap,,0,0,0,,animal
