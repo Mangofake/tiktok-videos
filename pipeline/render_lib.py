@@ -5249,3 +5249,103 @@ def sleep_clock(ctx, x, y, R, hours, a=1.0, col=(110, 150, 255), awake=(255, 210
         ctx.move_to(x + r0 * math.cos(aa), y + r0 * math.sin(aa)); ctx.line_to(x + R * math.cos(aa), y + R * math.sin(aa)); ctx.stroke()
     ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(8); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.stroke()
     ctx.set_source_rgba(1, 1, 1, a); ctx.arc(x, y, 10, 0, 2 * math.pi); ctx.fill()
+
+# ------------------------------------------------------------------ hippopotamus (ep27)
+HIPPO = dict(body=(132, 116, 140), body_d=(88, 74, 98), belly=(206, 150, 156), muzzle=(196, 146, 150),
+             mouth=(214, 92, 112), tooth=(250, 244, 228), ear_in=(220, 130, 140))
+
+def hippo(ctx, x, y, s, T, a=1.0, walk=0.0, gape=0.0, sweat=0.0, sleep=0.0, flip=False, pal=HIPPO, breathe=1.0):
+    """Common hippopotamus, side view facing right, feet at (x, y). ~640*s long, ~380*s tall.
+    walk 0..1 leg cycle; gape 0..1 opens the huge mouth (shows the lower canines); sweat 0..1 red-orange
+    'blood sweat' sheen + drops; sleep 0..1 closes the eyes. Returns abs points: head, mouth, eye, nostril, back."""
+    if a <= 0: return {}
+    sx = -s if flip else s
+    def P(px, py): return (x + sx * px, y + s * py)
+    ctx.save(); ctx.translate(x, y); ctx.scale(sx, s); ctx.push_group()
+    ph = T * 3.0 * walk
+    bob = -5 * abs(math.sin(ph)) * walk + 3 * math.sin(T * 1.6) * breathe * (1 - walk)
+    def legd(lx, k, near):
+        sw = 22 * math.sin(ph + k) * walk
+        c = pal["body"] if near else mul(pal["body_d"], 0.92)
+        ctx.set_source_rgba(*rgb(c)); rrect(ctx, lx - 42 + sw * 0.3, -170 + bob, 84, 170 - 6 * max(0, math.sin(ph + k)) * walk, 26); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(c, 0.75)))
+        for t_ in (-24, 0, 24): _ellipse(ctx, lx + sw * 0.3 + t_, -8, 12, 9); ctx.fill()
+    legd(-200, math.pi, False); legd(90, 0, False)
+    ctx.translate(0, bob)
+    # tail
+    ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-285, -240); ctx.curve_to(-305, -215, -300 + 6 * math.sin(T * 3), -190, -298 + 10 * math.sin(T * 3), -170); ctx.stroke()
+    # body
+    g = cairo.LinearGradient(0, -350, 0, -80)
+    g.add_color_stop_rgba(0, *rgb(mul(pal["body"], 1.12))); g.add_color_stop_rgba(0.7, *rgb(pal["body"])); g.add_color_stop_rgba(1, *rgb(pal["body_d"]))
+    ctx.set_source(g)
+    ctx.move_to(-295, -215); ctx.curve_to(-300, -320, -170, -352, -30, -345); ctx.curve_to(90, -340, 170, -320, 210, -260)
+    ctx.line_to(215, -150); ctx.curve_to(150, -90, 30, -85, -100, -88); ctx.curve_to(-230, -92, -290, -130, -295, -215); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["belly"], 0.45)); _ellipse(ctx, -40, -125, 190, 26); ctx.fill()
+    # skin folds on the neck
+    ctx.set_source_rgba(*rgb(pal["body_d"], 0.6)); ctx.set_line_width(5)
+    for k in range(3): ctx.move_to(150 + k * 14, -300 + k * 8); ctx.curve_to(165 + k * 14, -250, 160 + k * 14, -200, 150 + k * 14, -165); ctx.stroke()
+    ctx.translate(0, -bob)
+    legd(-160, 0, True); legd(130, math.pi, True)
+    ctx.translate(0, bob)
+    # ---- head (hinge at the back of the jaw)
+    ctx.save(); ctx.translate(200, -215)
+    gp = clamp(gape); up = -0.9 * gp; dn = 0.25 * gp
+    if gp > 0.02:   # mouth cavity between the jaws (behind both jaws)
+        ctx.set_source_rgba(*rgb(mul(pal["mouth"], 0.5)))
+        ux, uy = 235 * math.cos(up), 235 * math.sin(up); lx_, ly_ = 230 * math.cos(dn), 230 * math.sin(dn) + 8
+        ctx.move_to(-10, 10); ctx.line_to(ux, uy); ctx.curve_to(ux + 30, (uy + ly_) / 2, lx_ + 30, (uy + ly_) / 2 + 40, lx_, ly_); ctx.close_path(); ctx.fill()
+    # lower jaw
+    ctx.save(); ctx.rotate(dn)
+    ctx.set_source_rgba(*rgb(pal["muzzle"])); _ellipse(ctx, 130, 38, 112, 44); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 60, 30, 80, 42); ctx.fill()
+    if gp > 0.02:
+        ctx.set_source_rgba(*rgb(pal["mouth"])); _ellipse(ctx, 130, 8, 105, 18); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(pal["mouth"], 1.15))); _ellipse(ctx, 120, 6, 60, 10); ctx.fill()   # tongue
+        ctx.set_source_rgba(*rgb(pal["tooth"]))
+        for tx_, h_ in ((205, 95), (172, 80)):     # lower canines (tusks)
+            ctx.move_to(tx_ - 14, 8); ctx.curve_to(tx_ - 16, -h_ * 0.5, tx_ - 4, -h_ * 0.9, tx_ + 6, -h_); ctx.curve_to(tx_ + 8, -h_ * 0.5, tx_ + 12, -10, tx_ + 12, 8); ctx.close_path(); ctx.fill()
+        for tx_ in (228, 240): rrect(ctx, tx_ - 6, -22, 12, 30, 5); ctx.fill()   # incisors
+    ctx.restore()
+    # upper head
+    ctx.save(); ctx.rotate(up)
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 40, -50, 95, 72); ctx.fill()
+    gm = cairo.LinearGradient(0, -100, 0, 20); gm.add_color_stop_rgba(0, *rgb(mul(pal["muzzle"], 0.92))); gm.add_color_stop_rgba(1, *rgb(pal["muzzle"]))
+    ctx.set_source(gm); _ellipse(ctx, 160, -32, 108, 60); ctx.fill()
+    if gp > 0.02:
+        ctx.set_source_rgba(*rgb(pal["mouth"])); _ellipse(ctx, 150, 12, 100, 14); ctx.fill()
+        ctx.set_source_rgba(*rgb(pal["tooth"]))
+        ctx.move_to(200, 18); ctx.line_to(212, 52); ctx.line_to(222, 18); ctx.close_path(); ctx.fill()
+    # whisker dots, nostril, ear, eye
+    ctx.set_source_rgba(*rgb(mul(pal["muzzle"], 0.7)))
+    for k in range(6): ctx.arc(200 + (k % 3) * 18, -10 + (k // 3) * 14, 3, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(mul(pal["muzzle"], 0.55))); _ellipse(ctx, 240, -84, 14, 7, -0.3); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 70, -112, 34, 26); ctx.fill()      # eye bump
+    ctx.set_source_rgba(*rgb(pal["body_d"])); _ellipse(ctx, -10, -124, 16, 24, -0.4); ctx.fill()   # ear
+    ctx.set_source_rgba(*rgb(pal["ear_in"])); _ellipse(ctx, -8, -122, 7, 14, -0.4); ctx.fill()
+    if sleep > 0.5:
+        ctx.set_source_rgba(0.1, 0.07, 0.1, 1); ctx.set_line_width(5); ctx.new_path(); ctx.arc(76, -118, 12, 0.2, math.pi - 0.2); ctx.stroke()
+    else:
+        ctx.set_source_rgba(0.08, 0.06, 0.08, 1); ctx.arc(76, -118, 11, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(80, -122, 4, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.restore()
+    # blood sweat
+    if sweat > 0:
+        ctx.save(); ctx.translate(0, 0)
+        gs = cairo.LinearGradient(0, -350, 0, -90)
+        gs.add_color_stop_rgba(0, 0.95, 0.35, 0.15, 0.55 * sweat); gs.add_color_stop_rgba(1, 0.85, 0.15, 0.12, 0.25 * sweat)
+        ctx.set_source(gs); ctx.set_operator(cairo.OPERATOR_ATOP)
+        ctx.rectangle(-340, -640, 1000, 650); ctx.fill()
+        ctx.restore()
+        r = random.Random(27)
+        for i in range(16):
+            dx = r.uniform(-260, 190); dy = r.uniform(-330, -140)
+            q = (T * 0.25 + r.random()) % 1
+            ctx.set_source_rgba(0.95, 0.25 + 0.2 * r.random(), 0.12, 0.85 * sweat * (1 - q * 0.6))
+            ctx.move_to(dx, dy + q * 40 - 12); ctx.curve_to(dx + 8, dy + q * 40, dx + 8, dy + q * 40 + 12, dx, dy + q * 40 + 12)
+            ctx.curve_to(dx - 8, dy + q * 40 + 12, dx - 8, dy + q * 40, dx, dy + q * 40 - 12); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+    hx, hy = 200, -215 + bob
+    return dict(head=P(hx + 120, hy - 40), mouth=P(hx + 200, hy), eye=P(hx + 76, hy - 118), nostril=P(hx + 240, hy - 84),
+                back=P(-30, -345 + bob), body=P(-40, -220 + bob))
