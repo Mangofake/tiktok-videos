@@ -5060,3 +5060,192 @@ def narwhal(ctx, x, y, s, T, a=1.0, flip=False, pal=NARWHAL, tusk=1.0, tusk_ang=
         return (x + qx * ca - qy * sa, y + bob + qx * sa + qy * ca)
     res["head"] = P(400, -10); res["tip"] = P(*tip); res["mouth"] = P(440, 26)
     return res
+
+# ---------------------------------------------------------------- ep26: sleep records (roosting bat, chinstrap penguin, frigatebird, zzz, sleep clock)
+LBAT = dict(fur=(140, 96, 60), fur_d=(96, 62, 38), wing=(70, 50, 44), wing_d=(44, 30, 28), ear=(80, 56, 46), face=(70, 48, 38))
+
+def roosting_bat(ctx, x, y, s, T, a=1.0, sleep=1.0, wrap=1.0, pal=LBAT, phase=0.0):
+    """Little brown bat hanging upside down from its feet at (x, y) (the roost line). ~260*s tall.
+    sleep 0..1 closes the eyes (and slows the breathing sway); wrap 0..1 folds the wings around the body (0 = half open)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(s, 1e-3), max(s, 1e-3)); ctx.push_group()
+    sw = 0.05 * math.sin(T * (1.2 if sleep > 0.5 else 2.4) + phase)
+    ctx.rotate(sw)
+    br = 1 + 0.03 * math.sin(T * 2.2 + phase)
+    # toes / claws gripping the roost
+    ctx.set_source_rgba(*rgb(pal["wing_d"])); ctx.set_line_width(7); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for fx in (-14, 14):
+        ctx.move_to(fx, 40); ctx.line_to(fx, 8); ctx.curve_to(fx, -4, fx + 10, -6, fx + 12, 2); ctx.stroke()
+    # body (fur), head at the bottom
+    g = cairo.LinearGradient(0, 30, 0, 230); g.add_color_stop_rgba(0, *rgb(pal["fur_d"])); g.add_color_stop_rgba(1, *rgb(pal["fur"]))
+    ctx.set_source(g); _ellipse(ctx, 0, 120, 56 * br, 92); ctx.fill()
+    # wings: folded cloak around the body, or half open
+    op = 1 - wrap
+    for sd in (-1, 1):
+        ctx.save(); ctx.scale(sd, 1)
+        gw = cairo.LinearGradient(0, 30, 120, 200); gw.add_color_stop_rgba(0, *rgb(pal["wing"])); gw.add_color_stop_rgba(1, *rgb(pal["wing_d"]))
+        ctx.set_source(gw)
+        ctx.move_to(10, 36); ctx.curve_to(70 + 90 * op, 30 - 20 * op, 80 + 120 * op, 120, 60 + 110 * op, 200 + 10 * op)
+        ctx.curve_to(50 + 60 * op, 190, 30 + 40 * op, 214, 20, 200); ctx.curve_to(30, 140, 30, 80, 10, 36); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*rgb(mul(pal["wing_d"], 0.7), 0.7)); ctx.set_line_width(4)
+        ctx.move_to(14, 40); ctx.curve_to(60 + 80 * op, 60, 70 + 100 * op, 130, 60 + 110 * op, 198); ctx.stroke()
+        ctx.restore()
+    # head (upside down): ears point down
+    hy = 222
+    ctx.set_source_rgba(*rgb(pal["ear"]))
+    for sd in (-1, 1):
+        ctx.move_to(sd * 14, hy + 20); ctx.line_to(sd * 34, hy + 66); ctx.line_to(sd * 40, hy + 14); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["fur"])); _ellipse(ctx, 0, hy, 40, 36); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["face"])); _ellipse(ctx, 0, hy - 18, 20, 16); ctx.fill()
+    ctx.set_source_rgba(0.1, 0.06, 0.05, 1); _ellipse(ctx, 0, hy - 26, 6, 4); ctx.fill()
+    for ex in (-15, 15):
+        if sleep > 0.5:
+            ctx.set_source_rgba(0.08, 0.05, 0.04, 1); ctx.set_line_width(4)
+            ctx.arc(ex, hy - 2, 7, math.pi * 1.1, math.pi * 1.9); ctx.stroke()
+        else:
+            ctx.set_source_rgba(0.05, 0.03, 0.03, 1); ctx.arc(ex, hy - 2, 7, 0, 2 * math.pi); ctx.fill()
+            ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(ex + 2, hy - 5, 2.4, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+CHIN = dict(back=(30, 32, 40), back_hi=(66, 70, 86), belly=(250, 250, 248), belly_d=(206, 210, 218), face=(252, 252, 250),
+            strap=(24, 24, 30), beak=(26, 26, 30), foot=(236, 150, 160), eye=(150, 70, 40))
+
+def chinstrap_penguin(ctx, x, y, s, T, a=1.0, flip=False, waddle=0.0, look=0.0, nod=0.0, sleep=0.0, flap=0.0, phase=0.0,
+                      egg=0.0, pal=CHIN):
+    """Chinstrap penguin, side view facing right (flip=True faces left). (x, y) = feet; ~300*s tall.
+    White face with the thin black 'chin strap'. sleep 0..1 closes the eye; nod 0..1 drops the head forward (microsleep);
+    egg 0..1 shows an egg between the feet (stone nest)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ctx.rotate(waddle * 0.08 * math.sin(T * 7 + phase))
+    ctx.translate(0, -(2 * math.sin(T * 2 + phase) * (1 - waddle) + waddle * 5 * abs(math.sin(T * 7 + phase))))
+    if egg > 0:
+        ctx.set_source_rgba(1, 1, 0.97, egg); _ellipse(ctx, 70, -24, 26, 21); ctx.fill()
+        ctx.set_source_rgba(0.6, 0.6, 0.66, egg); ctx.set_line_width(2); _ellipse(ctx, 70, -24, 26, 21); ctx.stroke()
+    for k, fx in enumerate((-24, 24)):
+        lift = waddle * max(0, math.sin(T * 7 + phase + k * math.pi)) * 8
+        ctx.set_source_rgba(*rgb(pal["foot"])); _ellipse(ctx, fx + 18, -5 - lift, 32, 9); ctx.fill()
+    def body():
+        ctx.move_to(-14, 0); ctx.curve_to(-115, -8, -112, -170, -70, -235)
+        ctx.curve_to(-40, -270, 50, -268, 62, -232); ctx.curve_to(96, -170, 98, -30, 30, 0); ctx.close_path()
+    g = cairo.LinearGradient(-115, 0, 95, 0); g.add_color_stop_rgba(0, *rgb(pal["back"])); g.add_color_stop_rgba(1, *rgb(pal["back_hi"]))
+    body(); ctx.set_source(g); ctx.fill()
+    ctx.save(); body(); ctx.clip()
+    gb = cairo.LinearGradient(0, -240, 0, 0); gb.add_color_stop_rgba(0, *rgb(pal["belly"])); gb.add_color_stop_rgba(1, *rgb(pal["belly_d"]))
+    ctx.set_source(gb); ctx.move_to(-46, 0); ctx.curve_to(-56, -90, -30, -200, 24, -228); ctx.curve_to(80, -220, 110, -150, 110, 0); ctx.close_path(); ctx.fill_preserve()
+    ctx.clip(); scales(ctx, -30, -200, 110, -16, 11, pal["belly_d"], a=0.35); ctx.restore()
+    fa = -0.2 - 0.9 * flap + 0.05 * math.sin(T * 3 + phase)
+    ctx.save(); ctx.translate(-30, -190); ctx.rotate(fa)
+    ctx.set_source_rgba(*rgb(mul(pal["back"], 0.85))); ctx.move_to(0, 0); ctx.curve_to(-32, 30, -30, 110, -14, 146); ctx.curve_to(2, 110, 20, 46, 16, 0); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # head (nods forward when dozing)
+    ctx.save(); ctx.translate(14, -262); ctx.rotate(0.12 * look + 0.45 * nod)
+    ctx.set_source_rgba(*rgb(pal["back"])); _ellipse(ctx, 0, 0, 54, 48); ctx.fill()
+    ctx.save(); _ellipse(ctx, 0, 0, 54, 48); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["face"])); ctx.move_to(-60, -2); ctx.curve_to(-20, -16, 30, -18, 70, -12); ctx.line_to(70, 60); ctx.line_to(-60, 60); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    ctx.set_source_rgba(*rgb(pal["face"])); ctx.move_to(-40, 20); ctx.curve_to(-30, 60, 30, 70, 58, 30); ctx.line_to(60, 70); ctx.line_to(-40, 70); ctx.close_path(); ctx.fill()
+    # the chin strap: thin black line from behind the eye, under the chin
+    ctx.set_source_rgba(*rgb(pal["strap"])); ctx.set_line_width(5); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-38, -4); ctx.curve_to(-30, 30, 10, 42, 44, 26); ctx.stroke()
+    # short black beak
+    ctx.set_source_rgba(*rgb(pal["beak"])); ctx.move_to(44, -10); ctx.curve_to(70, -12, 88, -4, 96, 4); ctx.curve_to(80, 6, 60, 8, 44, 6); ctx.close_path(); ctx.fill()
+    # eye
+    if sleep > 0.5:
+        ctx.set_source_rgba(0.1, 0.1, 0.12, 1); ctx.set_line_width(4); ctx.arc(20, -10, 8, 0.1 * math.pi, 0.9 * math.pi); ctx.stroke()
+    else:
+        ctx.set_source_rgba(1, 1, 1, 1); ctx.arc(20, -12, 10, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(*rgb(pal["eye"])); ctx.arc(22, -12, 7, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 1); ctx.arc(23, -12, 3.5, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.95); ctx.arc(25, -15, 2.2, 0, 2 * math.pi); ctx.fill()
+    ctx.restore()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+FRIGATE = dict(body=(30, 30, 38), body_hi=(70, 72, 90), wing=(24, 24, 32), wing_hi=(60, 62, 80), chest=(245, 245, 240),
+               bill=(150, 156, 168), pouch=(220, 40, 50), eye=(20, 20, 24), ring=(220, 110, 140))
+
+def frigatebird(ctx, x, y, s, T, a=1.0, flip=False, flap=0.3, ang=0.0, sleep=0.0, half=0.0, pouch=0.0, female=True, pal=FRIGATE, phase=0.0):
+    """Great frigatebird soaring, seen from below/side, flying right (flip=True flies left). (x, y) = body centre.
+    Long narrow angled wings (~1000*s span), deeply forked tail, long hooked bill. flap 0..1 wing beat amount (soaring ~0.2);
+    sleep 0..1 closes the eye; half 0..1 glows half of a small brain over the head (one hemisphere asleep);
+    pouch 0..1 male red throat pouch inflated; female=True white chest + pink eye ring."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y + 8 * math.sin(T * 1.3 + phase)); ctx.scale(-s if flip else s, s); ctx.rotate(ang + 0.04 * math.sin(T * 0.9 + phase))
+    ctx.push_group()
+    beat = math.sin(T * 5 + phase) * flap
+    def wing(sd):
+        # sd=-1 far wing (up on screen), +1 near wing (down); folded 'M' shape: arm forward, hand swept back
+        k = 1 - 0.35 * beat * sd
+        wx, wy = 70, sd * 210 * k                   # wrist (forward)
+        tx, ty = -150, sd * 520 * k                 # tip (swept back)
+        ctx.move_to(40, sd * 18)
+        ctx.curve_to(70, sd * 90 * k, 80, sd * 160 * k, wx, wy)
+        ctx.curve_to(20, sd * 320 * k, -60, sd * 440 * k, tx, ty)
+        ctx.curve_to(-110, sd * 420 * k, -60, sd * 300 * k, -40, sd * 230 * k)
+        ctx.curve_to(-50, sd * 150 * k, -40, sd * 70 * k, -40, sd * 16); ctx.close_path()
+        g = cairo.LinearGradient(0, 0, 0, sd * 520); g.add_color_stop_rgba(0, *rgb(pal["wing_hi"] if sd > 0 else pal["wing"])); g.add_color_stop_rgba(1, *rgb(pal["wing"]))
+        ctx.set_source(g); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.08); ctx.set_line_width(3)
+        for j in range(5):
+            f = 0.3 + j * 0.13
+            ctx.move_to(lerp(40, tx, f) + 30, lerp(sd * 18, ty, f)); ctx.line_to(lerp(40, tx, f) - 20, lerp(sd * 18, ty, f) * 0.92); ctx.stroke()
+    wing(-1)
+    # forked tail
+    ctx.set_source_rgba(*rgb(pal["body"]))
+    ctx.move_to(-110, -8); ctx.line_to(-330, -70 - 10 * math.sin(T * 2 + phase)); ctx.line_to(-300, -40); ctx.line_to(-130, 0)
+    ctx.line_to(-300, 40); ctx.line_to(-330, 70 + 10 * math.sin(T * 2 + phase)); ctx.line_to(-110, 8); ctx.close_path(); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -40, 0, 40); g.add_color_stop_rgba(0, *rgb(pal["body_hi"])); g.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(g); _ellipse(ctx, -10, 0, 135, 40); ctx.fill()
+    if female:
+        ctx.set_source_rgba(*rgb(pal["chest"])); _ellipse(ctx, 40, 10, 60, 26, -0.1); ctx.fill()
+    wing(1)
+    # head + neck
+    ctx.set_source_rgba(*rgb(pal["body"])); _ellipse(ctx, 140, -6, 46, 34); ctx.fill()
+    if pouch > 0:
+        ctx.set_source_rgba(*rgb(pal["pouch"], pouch)); _ellipse(ctx, 130, 34, 40 * pouch + 10, 34 * pouch + 6); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.3 * pouch); _ellipse(ctx, 118, 24, 12 * pouch, 8 * pouch); ctx.fill()
+    # long hooked bill
+    ctx.set_source_rgba(*rgb(pal["bill"])); ctx.move_to(170, -16); ctx.curve_to(230, -18, 290, -14, 318, -6)
+    ctx.curve_to(332, -2, 330, 14, 318, 16); ctx.curve_to(318, 6, 312, 2, 300, 2); ctx.curve_to(260, 4, 210, 8, 172, 8); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.3); ctx.set_line_width(2); ctx.move_to(176, -2); ctx.line_to(300, -2); ctx.stroke()
+    # eye
+    if female: ctx.set_source_rgba(*rgb(pal["ring"])); ctx.arc(150, -14, 12, 0, 2 * math.pi); ctx.fill()
+    if sleep > 0.5:
+        ctx.set_source_rgba(0.9, 0.9, 0.95, 1); ctx.set_line_width(3.5); ctx.arc(150, -16, 7, 0.1 * math.pi, 0.9 * math.pi); ctx.stroke()
+    else:
+        ctx.set_source_rgba(*rgb(pal["eye"])); ctx.arc(150, -14, 7, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(152, -17, 2.4, 0, 2 * math.pi); ctx.fill()
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    if half > 0:   # small brain above the head: one hemisphere asleep (blue), the other awake (gold)
+        ctx.save(); ctx.translate(140, -120)
+        for sd, col in ((-1, (110, 150, 255)), (1, (255, 200, 80))):
+            glow(ctx, sd * 26, 0, 70, col, 0.35 * half)
+            ctx.set_source_rgba(*rgb(col, half)); ctx.move_to(0, -34); ctx.curve_to(sd * 60, -40, sd * 66, 30, 0, 30); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(0, 0, 0, 0.4 * half); ctx.set_line_width(3); ctx.move_to(0, -34); ctx.line_to(0, 30); ctx.stroke()
+        ctx.restore()
+    ctx.restore()
+
+def zzz(ctx, x, y, T, a=1.0, s=1.0, col=(255, 255, 255), phase=0.0):
+    """Three floating 'Z' letters rising from (x, y) (sleep cue)."""
+    if a <= 0: return
+    for k in range(3):
+        ph = (T * 0.45 + k / 3 + phase) % 1.0
+        al = a * math.sin(math.pi * ph)
+        if al <= 0: continue
+        font(ctx, int((34 + 26 * ph) * s), True)
+        ctx.set_source_rgba(*rgb(col, al)); ctx.move_to(x + 70 * ph * s + 10 * math.sin(T * 2 + k), y - 150 * ph * s); ctx.show_text("Z")
+
+def sleep_clock(ctx, x, y, R, hours, a=1.0, col=(110, 150, 255), awake=(255, 210, 90), label=True):
+    """24-hour clock face: the asleep part (hours, 0..24) filled in col, the rest in awake colour; moon/sun icons."""
+    if a <= 0: return
+    ctx.set_source_rgba(0.06, 0.07, 0.14, 0.9 * a); ctx.arc(x, y, R + 14, 0, 2 * math.pi); ctx.fill()
+    ctx.set_source_rgba(*rgb(awake, 0.85 * a)); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.fill()
+    if hours > 0:
+        ctx.set_source_rgba(*rgb(col, a)); ctx.move_to(x, y); ctx.arc(x, y, R, -math.pi / 2, -math.pi / 2 + 2 * math.pi * min(hours, 24) / 24); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.8 * a); ctx.set_line_width(4)
+    for i in range(24):
+        aa = -math.pi / 2 + i * math.pi / 12; r0 = R - (22 if i % 6 == 0 else 10)
+        ctx.move_to(x + r0 * math.cos(aa), y + r0 * math.sin(aa)); ctx.line_to(x + R * math.cos(aa), y + R * math.sin(aa)); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(8); ctx.arc(x, y, R, 0, 2 * math.pi); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.arc(x, y, 10, 0, 2 * math.pi); ctx.fill()

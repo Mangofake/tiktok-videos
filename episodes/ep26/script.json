@@ -1,0 +1,866 @@
+{
+ "style": "ilustrado",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un *ave",
+      "Hay un ave"
+     ],
+     [
+      "que puede *dormir…",
+      "que puede dormir..."
+     ],
+     [
+      "mientras !vuela.",
+      "mientras vuela."
+     ]
+    ],
+    [
+     [
+      "Estos son",
+      "Estos son"
+     ],
+     [
+      "los *5 récords",
+      "los cinco récords"
+     ],
+     [
+      "más locos",
+      "más locos"
+     ],
+     [
+      "del *sueño animal…",
+      "del sueño animal..."
+     ],
+     [
+      "y el número *1",
+      "y el número uno"
+     ],
+     [
+      "parece *imposible.",
+      "parece imposible."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "murcielago",
+   "sentences": [
+    [
+     [
+      "Número *5:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el !murciélago marrón.",
+      "el murciélago marrón."
+     ]
+    ],
+    [
+     [
+      "Duerme casi",
+      "Duerme casi"
+     ],
+     [
+      "*20 horas",
+      "veinte horas"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Es el mamífero",
+      "Es el mamífero"
+     ],
+     [
+      "que *más duerme",
+      "que más duerme"
+     ],
+     [
+      "del planeta.",
+      "del planeta."
+     ]
+    ],
+    [
+     [
+      "Imagínate:",
+      "Imagínate:"
+     ],
+     [
+      "despiertas",
+      "despiertas"
+     ],
+     [
+      "al *atardecer,",
+      "al atardecer,"
+     ],
+     [
+      "sales a *cazar",
+      "sales a cazar"
+     ],
+     [
+      "unas *4 horas…",
+      "unas cuatro horas..."
+     ],
+     [
+      "y otra vez",
+      "y otra vez"
+     ],
+     [
+      "a *dormir.",
+      "a dormir."
+     ]
+    ],
+    [
+     [
+      "En ese rato,",
+      "En ese rato,"
+     ],
+     [
+      "puede comer",
+      "puede comer"
+     ],
+     [
+      "hasta *1.000 insectos",
+      "hasta mil insectos"
+     ],
+     [
+      "en *una hora.",
+      "en una hora."
+     ]
+    ],
+    [
+     [
+      "Y duerme",
+      "Y duerme"
+     ],
+     [
+      "colgado",
+      "colgado"
+     ],
+     [
+      "*boca abajo,",
+      "boca abajo,"
+     ],
+     [
+      "agarrado",
+      "agarrado"
+     ],
+     [
+      "con las *patas.",
+      "con las patas."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que el siguiente",
+      "que el siguiente"
+     ],
+     [
+      "casi *no duerme.",
+      "casi no duerme."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "elefante",
+   "sentences": [
+    [
+     [
+      "Número *4:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el !elefante africano.",
+      "el elefante africano."
+     ]
+    ],
+    [
+     [
+      "En *2017,",
+      "En dos mil diecisiete,"
+     ],
+     [
+      "unos científicos",
+      "unos científicos"
+     ],
+     [
+      "le pusieron *sensores",
+      "le pusieron sensores"
+     ],
+     [
+      "a *2 elefantas",
+      "a dos elefantas"
+     ],
+     [
+      "en *Botsuana.",
+      "en Botsuana."
+     ]
+    ],
+    [
+     [
+      "¿El resultado?",
+      "¿El resultado?"
+     ]
+    ],
+    [
+     [
+      "Dormían",
+      "Dormían"
+     ],
+     [
+      "solo *2 horas",
+      "solo dos horas"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Es el mamífero",
+      "Es el mamífero"
+     ],
+     [
+      "que *menos duerme",
+      "que menos duerme"
+     ],
+     [
+      "jamás medido.",
+      "jamás medido."
+     ]
+    ],
+    [
+     [
+      "Menos que",
+      "Menos que"
+     ],
+     [
+      "un *caballo,",
+      "un caballo,"
+     ],
+     [
+      "que duerme",
+      "que duerme"
+     ],
+     [
+      "casi *3 horas.",
+      "casi tres horas."
+     ]
+    ],
+    [
+     [
+      "Y muchas veces",
+      "Y muchas veces"
+     ],
+     [
+      "dormían",
+      "dormían"
+     ],
+     [
+      "*de pie.",
+      "de pie."
+     ]
+    ],
+    [
+     [
+      "Se acostaban",
+      "Se acostaban"
+     ],
+     [
+      "solo cada",
+      "solo cada"
+     ],
+     [
+      "*3 o 4 días.",
+      "tres o cuatro días."
+     ]
+    ],
+    [
+     [
+      "Una de ellas",
+      "Una de ellas"
+     ],
+     [
+      "pasó *46 horas",
+      "pasó cuarenta y seis horas"
+     ],
+     [
+      "sin dormir…",
+      "sin dormir..."
+     ],
+     [
+      "casi *2 días",
+      "casi dos días"
+     ],
+     [
+      "seguidos.",
+      "seguidos."
+     ]
+    ],
+    [
+     [
+      "Pero el siguiente",
+      "Pero el siguiente"
+     ],
+     [
+      "duerme",
+      "duerme"
+     ],
+     [
+      "en una posición",
+      "en una posición"
+     ],
+     [
+      "todavía más *rara.",
+      "todavía más rara."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cachalote",
+   "sentences": [
+    [
+     [
+      "Número *3:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "el !cachalote.",
+      "el cachalote."
+     ]
+    ],
+    [
+     [
+      "Duerme",
+      "Duerme"
+     ],
+     [
+      "*de pie…",
+      "de pie..."
+     ],
+     [
+      "en medio",
+      "en medio"
+     ],
+     [
+      "del *océano.",
+      "del océano."
+     ]
+    ],
+    [
+     [
+      "Se queda",
+      "Se queda"
+     ],
+     [
+      "*vertical,",
+      "vertical,"
+     ],
+     [
+      "con la cabeza",
+      "con la cabeza"
+     ],
+     [
+      "cerca de la *superficie…",
+      "cerca de la superficie..."
+     ],
+     [
+      "como *troncos gigantes",
+      "como troncos gigantes"
+     ],
+     [
+      "flotando.",
+      "flotando."
+     ]
+    ],
+    [
+     [
+      "Cada siesta",
+      "Cada siesta"
+     ],
+     [
+      "dura unos",
+      "dura unos"
+     ],
+     [
+      "*10 a 15",
+      "diez a quince"
+     ],
+     [
+      "*minutos.",
+      "minutos."
+     ]
+    ],
+    [
+     [
+      "En *2008,",
+      "En dos mil ocho,"
+     ],
+     [
+      "un barco",
+      "un barco"
+     ],
+     [
+      "se acercó",
+      "se acercó"
+     ],
+     [
+      "a un grupo *dormido…",
+      "a un grupo dormido..."
+     ],
+     [
+      "y algunos",
+      "y algunos"
+     ],
+     [
+      "*ni se movieron…",
+      "ni se movieron..."
+     ],
+     [
+      "hasta que el barco",
+      "hasta que el barco"
+     ],
+     [
+      "*tocó a uno",
+      "tocó a uno"
+     ],
+     [
+      "sin querer.",
+      "sin querer."
+     ]
+    ],
+    [
+     [
+      "En total,",
+      "En total,"
+     ],
+     [
+      "duerme apenas",
+      "duerme apenas"
+     ],
+     [
+      "un *7 %",
+      "un siete por ciento"
+     ],
+     [
+      "de su tiempo.",
+      "de su tiempo."
+     ]
+    ],
+    [
+     [
+      "Y el número *2",
+      "Y el número dos"
+     ],
+     [
+      "toma *miles",
+      "toma miles"
+     ],
+     [
+      "de siestas",
+      "de siestas"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "pinguino",
+   "sentences": [
+    [
+     [
+      "Número *2:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !pingüino barbijo.",
+      "el pingüino barbijo."
+     ]
+    ],
+    [
+     [
+      "Vive en la *Antártida",
+      "Vive en la Antártida"
+     ],
+     [
+      "y tiene",
+      "y tiene"
+     ],
+     [
+      "una *línea negra",
+      "una línea negra"
+     ],
+     [
+      "bajo la cara,",
+      "bajo la cara,"
+     ],
+     [
+      "como la correa",
+      "como la correa"
+     ],
+     [
+      "de un *casco.",
+      "de un casco."
+     ]
+    ],
+    [
+     [
+      "En *2023,",
+      "En dos mil veintitrés,"
+     ],
+     [
+      "científicos",
+      "científicos"
+     ],
+     [
+      "midieron",
+      "midieron"
+     ],
+     [
+      "su *cerebro",
+      "su cerebro"
+     ],
+     [
+      "en la isla",
+      "en la isla"
+     ],
+     [
+      "*Rey Jorge.",
+      "Rey Jorge."
+     ]
+    ],
+    [
+     [
+      "Descubrieron",
+      "Descubrieron"
+     ],
+     [
+      "que toma",
+      "que toma"
+     ],
+     [
+      "más de",
+      "más de"
+     ],
+     [
+      "*10.000 siestas",
+      "diez mil siestas"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "Cada una",
+      "Cada una"
+     ],
+     [
+      "dura unos",
+      "dura unos"
+     ],
+     [
+      "*4 segundos.",
+      "cuatro segundos."
+     ]
+    ],
+    [
+     [
+      "Pero sumadas,",
+      "Pero sumadas,"
+     ],
+     [
+      "dan más de",
+      "dan más de"
+     ],
+     [
+      "*11 horas",
+      "once horas"
+     ],
+     [
+      "de *sueño.",
+      "de sueño."
+     ]
+    ],
+    [
+     [
+      "¿Por qué?",
+      "¿Por qué?"
+     ],
+     [
+      "Tiene que",
+      "Tiene que"
+     ],
+     [
+      "cuidar",
+      "cuidar"
+     ],
+     [
+      "sus *huevos",
+      "sus huevos"
+     ],
+     [
+      "de unas aves",
+      "de unas aves"
+     ],
+     [
+      "llamadas *págalos…",
+      "llamadas págalos..."
+     ],
+     [
+      "y no puede",
+      "y no puede"
+     ],
+     [
+      "bajar la *guardia.",
+      "bajar la guardia."
+     ]
+    ],
+    [
+     [
+      "Pero el número *1…",
+      "Pero el número uno..."
+     ],
+     [
+      "duerme",
+      "duerme"
+     ],
+     [
+      "en el *aire.",
+      "en el aire."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "fragata",
+   "sentences": [
+    [
+     [
+      "Número *1:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "el !ave fragata.",
+      "el ave fragata."
+     ]
+    ],
+    [
+     [
+      "Sus alas",
+      "Sus alas"
+     ],
+     [
+      "miden más de",
+      "miden más de"
+     ],
+     [
+      "*2 metros,",
+      "dos metros,"
+     ],
+     [
+      "pero sus plumas",
+      "pero sus plumas"
+     ],
+     [
+      "*no son impermeables…",
+      "no son impermeables..."
+     ],
+     [
+      "así que no puede",
+      "así que no puede"
+     ],
+     [
+      "*posarse en el mar.",
+      "posarse en el mar."
+     ]
+    ],
+    [
+     [
+      "Por eso",
+      "Por eso"
+     ],
+     [
+      "vuela",
+      "vuela"
+     ],
+     [
+      "sobre el océano",
+      "sobre el océano"
+     ],
+     [
+      "hasta *10 días",
+      "hasta diez días"
+     ],
+     [
+      "y *3.000 kilómetros",
+      "y tres mil kilómetros"
+     ],
+     [
+      "sin aterrizar.",
+      "sin aterrizar."
+     ]
+    ],
+    [
+     [
+      "En *2016,",
+      "En dos mil dieciséis,"
+     ],
+     [
+      "en las islas *Galápagos,",
+      "en las islas Galápagos,"
+     ],
+     [
+      "le midieron",
+      "le midieron"
+     ],
+     [
+      "el *cerebro",
+      "el cerebro"
+     ],
+     [
+      "en pleno vuelo.",
+      "en pleno vuelo."
+     ]
+    ],
+    [
+     [
+      "Y sí:",
+      "Y sí:"
+     ],
+     [
+      "duerme *volando.",
+      "duerme volando."
+     ]
+    ],
+    [
+     [
+      "Hace siestas",
+      "Hace siestas"
+     ],
+     [
+      "de unos",
+      "de unos"
+     ],
+     [
+      "*12 segundos,",
+      "doce segundos,"
+     ],
+     [
+      "muchas veces",
+      "muchas veces"
+     ],
+     [
+      "con *medio cerebro",
+      "con medio cerebro"
+     ],
+     [
+      "dormido…",
+      "dormido..."
+     ],
+     [
+      "y la otra mitad",
+      "y la otra mitad"
+     ],
+     [
+      "*alerta.",
+      "alerta."
+     ]
+    ],
+    [
+     [
+      "En total,",
+      "En total,"
+     ],
+     [
+      "solo unos",
+      "solo unos"
+     ],
+     [
+      "*42 minutos",
+      "cuarenta y dos minutos"
+     ],
+     [
+      "al día.",
+      "al día."
+     ]
+    ],
+    [
+     [
+      "En tierra,",
+      "En tierra,"
+     ],
+     [
+      "duerme más de",
+      "duerme más de"
+     ],
+     [
+      "*12 horas.",
+      "doce horas."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió más?",
+      "¿Cuál te sorprendió más?"
+     ],
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
