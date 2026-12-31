@@ -5349,3 +5349,243 @@ def hippo(ctx, x, y, s, T, a=1.0, walk=0.0, gape=0.0, sweat=0.0, sleep=0.0, flip
     hx, hy = 200, -215 + bob
     return dict(head=P(hx + 120, hy - 40), mouth=P(hx + 200, hy), eye=P(hx + 76, hy - 118), nostril=P(hx + 240, hy - 84),
                 back=P(-30, -345 + bob), body=P(-40, -220 + bob))
+
+# ---------------------------------------------------------------- ep30 (ilustrado): los 5 animales más fuertes
+CROC = dict(top=(70, 96, 52), body=(104, 130, 70), belly=(214, 206, 150), dark=(44, 62, 36), scute=(56, 78, 42),
+            mouth=(214, 110, 110), tooth=(250, 246, 230), eye=(232, 196, 60))
+
+def crocodile(ctx, x, y, s, T, a=1.0, flip=False, pal=CROC, gape=0.0, walk=0.0, swim=0.0):
+    """Saltwater crocodile, side view facing right, belly line at y (legs reach y+40*s). ~900*s long.
+    gape 0..1 opens the jaws (pivot near the eye); swim 1 = legs tucked, tail sways more."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 4 * walk
+    def legs(far):
+        for lx, k in ((-170, 0), (150, pi)):
+            c = pal["dark"] if far else pal["body"]
+            sw = 22 * sin(ph + k + (pi / 2 if far else 0)) * walk
+            ctx.save(); ctx.translate(lx + (18 if far else 0), -10)
+            ctx.set_source_rgba(*rgb(c))
+            if swim > 0.5:
+                ctx.rotate(1.1); rrect(ctx, -14, -10, 70, 26, 12); ctx.fill()
+            else:
+                ctx.move_to(-22, 0); ctx.line_to(22, 0); ctx.line_to(16 + sw, 40); ctx.line_to(-18 + sw, 40); ctx.close_path(); ctx.fill()
+                for t_ in (-14, 0, 14): ctx.arc(sw + t_, 42, 9, 0, 2 * pi); ctx.fill()
+            ctx.restore()
+    legs(True)
+    # tail
+    tsw = (0.06 + 0.12 * swim) * sin(T * 2.4)
+    pts = [(-300 - 60 * i, -40 + 6 * i + 120 * tsw * i * i / 9) for i in range(7)]
+    ctx.set_source_rgba(*rgb(pal["body"]))
+    ctx.move_to(-280, -90)
+    for i, (px, py) in enumerate(pts): ctx.line_to(px, py - 50 * (1 - i / 6))
+    for i, (px, py) in reversed(list(enumerate(pts))): ctx.line_to(px, py + 30 * (1 - i / 6) + 2)
+    ctx.line_to(-280, 0); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["scute"]))
+    for i, (px, py) in enumerate(pts[:-1]):
+        h_ = 26 * (1 - i / 6)
+        ctx.move_to(px - 22, py - 50 * (1 - i / 6) + 4); ctx.line_to(px - 8, py - 50 * (1 - i / 6) - h_); ctx.line_to(px + 8, py - 50 * (1 - i / 6) + 4); ctx.close_path(); ctx.fill()
+    # body
+    g = cairo.LinearGradient(0, -130, 0, 10); g.add_color_stop_rgba(0, *rgb(pal["top"])); g.add_color_stop_rgba(0.7, *rgb(pal["body"])); g.add_color_stop_rgba(1, *rgb(pal["belly"]))
+    ctx.set_source(g)
+    ctx.move_to(-300, -90); ctx.curve_to(-200, -140, 120, -140, 230, -100); ctx.line_to(250, -10)
+    ctx.curve_to(100, 14, -200, 14, -300, 0); ctx.close_path(); ctx.fill()
+    ctx.save(); ctx.move_to(-300, -90); ctx.curve_to(-200, -140, 120, -140, 230, -100); ctx.line_to(250, -10); ctx.curve_to(100, 14, -200, 14, -300, 0); ctx.close_path(); ctx.clip()
+    scales(ctx, -320, -130, 260, 0, 16, pal["dark"], a=0.35)
+    ctx.restore()
+    ctx.set_source_rgba(*rgb(pal["scute"]))
+    for i in range(11):
+        bx = -270 + i * 48
+        ctx.move_to(bx - 16, -118 + abs(i - 5) * 2); ctx.line_to(bx, -146 + abs(i - 5) * 2); ctx.line_to(bx + 16, -118 + abs(i - 5) * 2); ctx.close_path(); ctx.fill()
+    # head: skull top + upper jaw (rotates up), lower jaw (rotates down)
+    hx, hy = 230, -70
+    ang = 0.55 * clamp(gape)
+    # lower jaw
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang * 0.45)
+    ctx.set_source_rgba(*rgb(pal["mouth"])); ctx.move_to(0, -6); ctx.line_to(330, 0); ctx.line_to(330, 16); ctx.line_to(0, 30); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["tooth"]))
+    for i in range(10): bx = 30 + i * 30; ctx.move_to(bx, 2); ctx.line_to(bx + 7, -16 - (6 if i in (2, 7) else 0)); ctx.line_to(bx + 14, 2); ctx.close_path(); ctx.fill()
+    lg = cairo.LinearGradient(0, 0, 0, 50); lg.add_color_stop_rgba(0, *rgb(pal["body"])); lg.add_color_stop_rgba(1, *rgb(pal["belly"]))
+    ctx.set_source(lg); ctx.move_to(-20, 6); ctx.line_to(340, 6); ctx.curve_to(352, 10, 352, 30, 330, 34); ctx.curve_to(200, 46, 60, 56, -20, 60); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # upper jaw + skull
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-ang * 0.55)
+    ctx.set_source_rgba(*rgb(pal["mouth"])); ctx.move_to(0, -10); ctx.line_to(340, -4); ctx.line_to(340, 6); ctx.line_to(0, 10); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["tooth"]))
+    for i in range(11): bx = 20 + i * 29; ctx.move_to(bx, 2); ctx.line_to(bx + 7, 20 + (8 if i in (3, 8) else 0)); ctx.line_to(bx + 14, 2); ctx.close_path(); ctx.fill()
+    ug = cairo.LinearGradient(0, -70, 0, 4); ug.add_color_stop_rgba(0, *rgb(pal["top"])); ug.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(ug)
+    ctx.move_to(-30, -60); ctx.curve_to(40, -80, 120, -50, 200, -40); ctx.curve_to(290, -34, 350, -40, 362, -18)
+    ctx.curve_to(368, -4, 356, 4, 340, 4); ctx.line_to(-30, 6); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["dark"], 0.6))
+    for i in range(7): ctx.arc(110 + i * 34, -30 + 3 * sin(i), 5, 0, 2 * pi); ctx.fill()
+    ctx.arc(350, -26, 8, 0, 2 * pi); ctx.fill()
+    # eye bump
+    ctx.set_source_rgba(*rgb(pal["top"])); _ellipse(ctx, 40, -72, 34, 24); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"])); _ellipse(ctx, 46, -74, 16, 13); ctx.fill()
+    ctx.set_source_rgba(0.05, 0.05, 0.03, 1); _ellipse(ctx, 47, -74, 4, 11); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(52, -79, 3.5, 0, 2 * pi); ctx.fill()
+    ctx.restore()
+    if swim < 0.5: legs(False)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+WANT = dict(body=(214, 120, 40), body_d=(156, 76, 24), hi=(250, 180, 90), leg=(170, 92, 30), eye=(30, 20, 16), pad=(255, 230, 140))
+
+def weaver_ant(ctx, x, y, s, T, a=1.0, flip=False, pal=WANT, walk=1.0, upside=False, hold=0.0, pads=0.0):
+    """Big storybook weaver ant, side view facing right, feet at y. ~420*s long.
+    upside=True draws it hanging under a ceiling at y (feet up). hold 0..1 = jaws clamp a block (drawn by caller at mandibles).
+    pads 0..1 highlights the sticky foot pads (glow)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, -s if upside else s); ctx.push_group()
+    ph = T * 9 * walk
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    def leg(hx, k, far, reach):
+        sw = 0.35 * sin(ph + k) * walk
+        c = mul(pal["leg"], 0.7) if far else pal["leg"]
+        kx, ky = hx + reach * 0.55 + 30 * sw, -150
+        fx, fy = hx + reach + 50 * sw, 0
+        ctx.set_source_rgba(*rgb(c)); ctx.set_line_width(14 if not far else 11)
+        ctx.move_to(hx, -95); ctx.line_to(kx, ky); ctx.line_to(fx, fy - 4); ctx.stroke()
+        if pads > 0:
+            glow(ctx, fx, fy, 30, pal["pad"], 0.7 * pads)
+        ctx.set_source_rgba(*rgb(pal["pad"] if pads > 0 else c)); _ellipse(ctx, fx + 6, fy - 4, 12, 7); ctx.fill()
+    for i, (hx, k, r) in enumerate(((-20, 0, -110), (10, 2.1, 30), (40, 4.2, 140))): leg(hx, k + 1.0, True, r * 0.9)
+    # gaster (abdomen)
+    g = cairo.RadialGradient(-150, -150, 10, -140, -120, 110); g.add_color_stop_rgba(0, *rgb(pal["hi"])); g.add_color_stop_rgba(1, *rgb(pal["body_d"]))
+    ctx.set_source(g); _ellipse(ctx, -150, -120, 100, 66, -0.25); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["body_d"], 0.6)); ctx.set_line_width(4)
+    for k in range(3): ctx.new_path(); ctx.arc(-150, -120, 40 + k * 22, -0.9, 0.9); ctx.stroke()
+    # petiole + thorax
+    ctx.set_source_rgba(*rgb(pal["body_d"])); _ellipse(ctx, -55, -110, 18, 20); ctx.fill()
+    g2 = cairo.LinearGradient(0, -160, 0, -80); g2.add_color_stop_rgba(0, *rgb(pal["hi"])); g2.add_color_stop_rgba(1, *rgb(pal["body"]))
+    ctx.set_source(g2); _ellipse(ctx, 10, -112, 62, 30, -0.15); ctx.fill()
+    # head
+    ctx.set_source(g2); _ellipse(ctx, 110, -130, 50, 42); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["eye"])); _ellipse(ctx, 124, -144, 15, 13); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(129, -149, 5, 0, 2 * pi); ctx.fill()
+    # antennae
+    ctx.set_source_rgba(*rgb(pal["body_d"])); ctx.set_line_width(7)
+    for k, (dx, dy) in enumerate(((60, -60), (40, -85))):
+        wv = 8 * sin(T * 5 + k)
+        ctx.move_to(130, -165); ctx.line_to(150 + dx * 0.4, -230 + wv); ctx.line_to(150 + dx, -215 + dy * 0.3 + wv); ctx.stroke()
+    # mandibles
+    op = 0.35 * (1 - hold)
+    ctx.set_source_rgba(*rgb(pal["body_d"]))
+    for sd in (-1, 1):
+        ctx.save(); ctx.translate(150, -112); ctx.rotate(sd * op)
+        ctx.move_to(0, -6 * sd); ctx.curve_to(30, -14 * sd, 50, -4 * sd, 58, 6 * sd); ctx.line_to(40, 2 * sd); ctx.curve_to(30, 0, 14, 4 * sd, 0, 8 * sd); ctx.close_path(); ctx.fill()
+        ctx.restore()
+    for i, (hx, k, r) in enumerate(((-20, 0, -120), (10, 2.1, 30), (40, 4.2, 150))): leg(hx, k, False, r)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+BEETLE = dict(shell=(44, 40, 52), shell_hi=(110, 104, 140), sheen=(150, 200, 255), leg=(30, 28, 36), horn=(36, 32, 42))
+
+def dung_beetle(ctx, x, y, s, T, a=1.0, flip=False, pal=BEETLE, walk=1.0, horns=True, push=0.0, strain=0.0):
+    """Horned dung beetle (Onthophagus taurus), side view facing right, feet at y. ~300*s long.
+    push 0..1 lowers the head (head-down shove); strain adds a shake."""
+    if a <= 0: return
+    sh = 3 * sin(T * 40) * strain
+    ctx.save(); ctx.translate(x + sh, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 10 * walk
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    def leg(hx, k, far, reach):
+        sw = 0.35 * sin(ph + k) * walk
+        c = mul(pal["leg"], 0.6) if far else pal["leg"]
+        ctx.set_source_rgba(*rgb(c)); ctx.set_line_width(12)
+        ctx.move_to(hx, -50); ctx.line_to(hx + reach * 0.5 + 20 * sw, -30); ctx.line_to(hx + reach + 30 * sw, 0); ctx.stroke()
+        ctx.set_line_width(5)
+        for sp in (0.3, 0.6): ctx.move_to(hx + reach * sp + 20 * sw, -30 + 30 * sp); ctx.line_to(hx + reach * sp + 20 * sw + 8, -30 + 30 * sp - 10); ctx.stroke()
+    for hx, k, r in ((-50, 1, -70), (0, 3, 20), (40, 5, 90)): leg(hx, k, True, r)
+    # elytra (dome)
+    g = cairo.RadialGradient(-30, -120, 10, -10, -70, 160); g.add_color_stop_rgba(0, *rgb(pal["shell_hi"])); g.add_color_stop_rgba(1, *rgb(pal["shell"]))
+    ctx.set_source(g)
+    ctx.move_to(-130, -40); ctx.curve_to(-130, -150, 60, -160, 80, -60); ctx.line_to(80, -36); ctx.curve_to(20, -26, -100, -26, -130, -40); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["sheen"], 0.35)); ctx.set_line_width(8); ctx.new_path(); ctx.arc(-30, -50, 80, pi + 0.5, pi + 1.6); ctx.stroke()
+    ctx.set_source_rgba(0, 0, 0, 0.35); ctx.set_line_width(3)
+    for k in range(4): ctx.new_path(); ctx.arc(-25, -36, 40 + k * 20, pi + 0.25, 2 * pi - 0.5); ctx.stroke()
+    # pronotum + head
+    hd = 0.35 * push
+    ctx.save(); ctx.translate(80, -60); ctx.rotate(hd)
+    ctx.set_source(g); _ellipse(ctx, 20, 0, 46, 36); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["shell"])); _ellipse(ctx, 70, 12, 30, 20); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(70, 4, 5, 0, 2 * pi); ctx.fill(); ctx.set_source_rgba(0, 0, 0, 1); ctx.arc(71, 4, 2.5, 0, 2 * pi); ctx.fill()
+    if horns:
+        ctx.set_source_rgba(*rgb(pal["horn"]))
+        for k, off in enumerate((0, 10)):
+            ctx.move_to(56 + off, -2); ctx.curve_to(40 + off, -60, 0 + off, -90, -40 + off, -92); ctx.curve_to(-6 + off, -78, 30 + off, -50, 74 + off, 4); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    for hx, k, r in ((-60, 0, -80), (-5, 2, 25), (45, 4, 100)): leg(hx, k, False, r)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def dung_ball(ctx, x, y, r, T, a=1.0, roll=0.0):
+    if a <= 0: return
+    g = cairo.RadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.add_color_stop_rgba(0, 0.6, 0.45, 0.3, a); g.add_color_stop_rgba(1, 0.3, 0.2, 0.12, a)
+    ctx.set_source(g); ctx.arc(x, y, r, 0, 2 * pi); ctx.fill()
+    rr = random.Random(9); ctx.set_source_rgba(0.22, 0.15, 0.08, 0.7 * a); ctx.set_line_width(max(2, r * 0.04))
+    for i in range(10):
+        an = rr.uniform(0, 2 * pi) + roll; d = rr.uniform(0.2, 0.8) * r
+        ctx.move_to(x + d * cos(an), y + d * sin(an)); ctx.line_to(x + d * cos(an) + r * 0.2 * cos(an + 1.3), y + d * sin(an) + r * 0.2 * sin(an + 1.3)); ctx.stroke()
+
+MITE = dict(body=(150, 70, 40), body_hi=(220, 130, 80), leg=(120, 60, 36), claw=(250, 220, 170), hair=(90, 40, 24))
+
+def moss_mite(ctx, x, y, s, T, a=1.0, flip=False, pal=MITE, walk=1.0, grip=0.0):
+    """Oribatid moss mite (Archegozetes), side view facing right, feet at y, round armoured body, 8 legs, long bristles.
+    ~320*s long. grip 0..1 makes the claws glow and clench."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.push_group()
+    ph = T * 8 * walk
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    def leg(hx, k, far, reach):
+        sw = 0.3 * sin(ph + k) * walk
+        c = mul(pal["leg"], 0.65) if far else pal["leg"]
+        kx, ky = hx + reach * 0.45 + 18 * sw, -120
+        fx, fy = hx + reach + 30 * sw, -4
+        ctx.set_source_rgba(*rgb(c)); ctx.set_line_width(13)
+        ctx.move_to(hx, -70); ctx.line_to(kx, ky); ctx.line_to(fx, fy); ctx.stroke()
+        ctx.set_line_width(3)
+        for q in (0.3, 0.7):
+            px, py = lerp(kx, fx, q), lerp(ky, fy, q); ctx.move_to(px, py); ctx.line_to(px + 18, py - 14); ctx.stroke()
+        if grip > 0 and not far: glow(ctx, fx, fy, 30, (255, 210, 120), 0.8 * grip)
+        ctx.set_source_rgba(*rgb(pal["claw"])); ctx.set_line_width(5)
+        ctx.new_path(); ctx.arc(fx + 6, fy, 9, pi * 0.9, pi * (1.9 + 0.3 * grip)); ctx.stroke()
+    for hx, k, r in ((-70, 0, -110), (-30, 1.6, -40), (20, 3.2, 40), (60, 4.8, 120)): leg(hx, k + 0.8, True, r * 0.9)
+    # body
+    g = cairo.RadialGradient(-30, -150, 10, -10, -100, 150); g.add_color_stop_rgba(0, *rgb(pal["body_hi"])); g.add_color_stop_rgba(1, *rgb(mul(pal["body"], 0.7)))
+    ctx.set_source(g); _ellipse(ctx, -20, -100, 120, 82); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.35); _ellipse(ctx, -50, -150, 40, 16, -0.3); ctx.fill()
+    # bristles
+    ctx.set_source_rgba(*rgb(pal["hair"])); ctx.set_line_width(3)
+    for i in range(9):
+        an = pi + 0.3 + i * 0.3; bx, by = -20 + 118 * cos(an), -100 + 80 * sin(an)
+        wv = 0.1 * sin(T * 3 + i)
+        ctx.move_to(bx, by); ctx.line_to(bx + 60 * cos(an + wv), by + 60 * sin(an + wv)); ctx.stroke()
+    # head (prodorsum)
+    ctx.set_source(g); _ellipse(ctx, 105, -86, 42, 34); ctx.fill()
+    ctx.set_source_rgba(*rgb(pal["hair"])); ctx.set_line_width(4)
+    ctx.move_to(130, -110); ctx.curve_to(170, -150, 190, -150, 200, -130); ctx.stroke()
+    ctx.set_source_rgba(0.1, 0.05, 0.03, 1); ctx.arc(122, -96, 7, 0, 2 * pi); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.arc(124, -99, 2.5, 0, 2 * pi); ctx.fill()
+    for hx, k, r in ((-80, 0, -120), (-35, 1.6, -45), (15, 3.2, 45), (55, 4.8, 130)): leg(hx, k, False, r)
+    ctx.pop_group_to_source(); ctx.paint_with_alpha(a); ctx.restore()
+
+def log_prop(ctx, x, y, L, r, a=1.0, ang=0.0):
+    """Wooden log centred at (x, y), length L, radius r, rotated ang."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang)
+    g = cairo.LinearGradient(0, -r, 0, r); g.add_color_stop_rgba(0, 0.62, 0.42, 0.24, a); g.add_color_stop_rgba(1, 0.36, 0.22, 0.12, a)
+    ctx.set_source(g); rrect(ctx, -L / 2, -r, L, 2 * r, r * 0.4); ctx.fill()
+    ctx.set_source_rgba(0.28, 0.16, 0.08, 0.6 * a); ctx.set_line_width(4)
+    for k in range(4): yy = -r * 0.6 + k * r * 0.4; ctx.move_to(-L / 2 + 20, yy); ctx.line_to(L / 2 - 30, yy + 4); ctx.stroke()
+    ctx.set_source_rgba(0.85, 0.68, 0.45, a); _ellipse(ctx, L / 2, 0, r * 0.45, r); ctx.fill()
+    ctx.set_source_rgba(0.6, 0.42, 0.24, a); ctx.set_line_width(3)
+    for k in (0.3, 0.6): ctx.new_path(); _ellipse(ctx, L / 2, 0, r * 0.45 * k, r * k); ctx.stroke()
+    ctx.restore()
+
+def weight_block(ctx, x, y, w, h, label="", a=1.0, col=(90, 96, 110)):
+    """Gym-style weight block with a label, top-centre at (x, y)."""
+    if a <= 0: return
+    g = cairo.LinearGradient(0, y, 0, y + h); g.add_color_stop_rgba(0, *rgb(mul(col, 1.4), a)); g.add_color_stop_rgba(1, *rgb(mul(col, 0.7), a))
+    ctx.set_source(g); rrect(ctx, x - w / 2, y, w, h, 10); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.35 * a); ctx.set_line_width(4); rrect(ctx, x - w / 2, y, w, h, 10); ctx.stroke()
+    if label:
+        font(ctx, max(18, h * 0.38), True); ctx.set_source_rgba(1, 1, 1, a); ctx.move_to(x - tw(ctx, label) / 2, y + h * 0.64); ctx.show_text(label)

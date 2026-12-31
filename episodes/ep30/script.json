@@ -1,0 +1,758 @@
+{
+ "style": "ilustrado",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Hay un animal",
+      "Hay un animal"
+     ],
+     [
+      "que mide *1 milímetro…",
+      "que mide un milímetro..."
+     ],
+     [
+      "y aguanta *más de 1.000 veces",
+      "y aguanta más de mil veces"
+     ],
+     [
+      "su !peso.",
+      "su peso."
+     ]
+    ],
+    [
+     [
+      "Estos son",
+      "Estos son"
+     ],
+     [
+      "los *5 animales",
+      "los cinco animales"
+     ],
+     [
+      "más *fuertes",
+      "más fuertes"
+     ],
+     [
+      "del planeta…",
+      "del planeta..."
+     ],
+     [
+      "y el número *1",
+      "y el número uno"
+     ],
+     [
+      "casi *no se ve.",
+      "casi no se ve."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "elefante",
+   "sentences": [
+    [
+     [
+      "Número *5:",
+      "Número cinco:"
+     ]
+    ],
+    [
+     [
+      "el !elefante africano.",
+      "el elefante africano."
+     ]
+    ],
+    [
+     [
+      "Es el animal",
+      "Es el animal"
+     ],
+     [
+      "*terrestre más grande",
+      "terrestre más grande"
+     ],
+     [
+      "del mundo.",
+      "del mundo."
+     ]
+    ],
+    [
+     [
+      "Y su *trompa",
+      "Y su trompa"
+     ],
+     [
+      "es una máquina",
+      "es una máquina"
+     ],
+     [
+      "de *fuerza.",
+      "de fuerza."
+     ]
+    ],
+    [
+     [
+      "Tiene unos",
+      "Tiene unos"
+     ],
+     [
+      "*40.000 músculos…",
+      "cuarenta mil músculos..."
+     ],
+     [
+      "y *ni un hueso.",
+      "y ni un hueso."
+     ]
+    ],
+    [
+     [
+      "Tu cuerpo entero",
+      "Tu cuerpo entero"
+     ],
+     [
+      "tiene unos *600.",
+      "tiene unos seiscientos."
+     ]
+    ],
+    [
+     [
+      "Con ella",
+      "Con ella"
+     ],
+     [
+      "levanta *troncos",
+      "levanta troncos"
+     ],
+     [
+      "de más de *300 kilos.",
+      "de más de trescientos kilos."
+     ]
+    ],
+    [
+     [
+      "Es como cargar",
+      "Es como cargar"
+     ],
+     [
+      "a *4 personas adultas.",
+      "a cuatro personas adultas."
+     ]
+    ],
+    [
+     [
+      "Pero también",
+      "Pero también"
+     ],
+     [
+      "es *delicada:",
+      "es delicada:"
+     ]
+    ],
+    [
+     [
+      "en un experimento,",
+      "en un experimento,"
+     ],
+     [
+      "un elefante levantó",
+      "un elefante levantó"
+     ],
+     [
+      "una *tostada fina",
+      "una tostada fina"
+     ],
+     [
+      "*sin romperla.",
+      "sin romperla."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que el siguiente",
+      "que el siguiente"
+     ],
+     [
+      "muerde *como nadie.",
+      "muerde como nadie."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "cocodrilo",
+   "sentences": [
+    [
+     [
+      "Número *4:",
+      "Número cuatro:"
+     ]
+    ],
+    [
+     [
+      "el !cocodrilo",
+      "el cocodrilo"
+     ],
+     [
+      "de agua salada.",
+      "de agua salada."
+     ]
+    ],
+    [
+     [
+      "Es el *reptil",
+      "Es el reptil"
+     ],
+     [
+      "más grande del planeta:",
+      "más grande del planeta:"
+     ],
+     [
+      "más de *5 metros.",
+      "más de cinco metros."
+     ]
+    ],
+    [
+     [
+      "En *2012,",
+      "En dos mil doce,"
+     ],
+     [
+      "unos científicos",
+      "unos científicos"
+     ],
+     [
+      "midieron la *mordida",
+      "midieron la mordida"
+     ],
+     [
+      "de cocodrilos y caimanes.",
+      "de cocodrilos y caimanes."
+     ]
+    ],
+    [
+     [
+      "Les pusieron",
+      "Les pusieron"
+     ],
+     [
+      "una barra con *sensores",
+      "una barra con sensores"
+     ],
+     [
+      "entre los dientes…",
+      "entre los dientes..."
+     ]
+    ],
+    [
+     [
+      "y este mordió",
+      "y este mordió"
+     ],
+     [
+      "con unos *1.680 kilos",
+      "con unos mil seiscientos ochenta kilos"
+     ],
+     [
+      "de fuerza.",
+      "de fuerza."
+     ]
+    ],
+    [
+     [
+      "Es la mordida",
+      "Es la mordida"
+     ],
+     [
+      "*más fuerte",
+      "más fuerte"
+     ],
+     [
+      "jamás medida",
+      "jamás medida"
+     ],
+     [
+      "en un animal vivo.",
+      "en un animal vivo."
+     ]
+    ],
+    [
+     [
+      "La tuya,",
+      "La tuya,"
+     ],
+     [
+      "comiendo carne,",
+      "comiendo carne,"
+     ],
+     [
+      "no llega",
+      "no llega"
+     ],
+     [
+      "ni a *100 kilos.",
+      "ni a cien kilos."
+     ]
+    ],
+    [
+     [
+      "Es como tener",
+      "Es como tener"
+     ],
+     [
+      "el peso de un *auto",
+      "el peso de un auto"
+     ],
+     [
+      "entre los dientes.",
+      "entre los dientes."
+     ]
+    ],
+    [
+     [
+      "Pero los *3 que faltan",
+      "Pero los tres que faltan"
+     ],
+     [
+      "caben en",
+      "caben en"
+     ],
+     [
+      "la punta de tu *dedo.",
+      "la punta de tu dedo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "hormiga",
+   "sentences": [
+    [
+     [
+      "Número *3:",
+      "Número tres:"
+     ]
+    ],
+    [
+     [
+      "la !hormiga tejedora",
+      "la hormiga tejedora"
+     ],
+     [
+      "asiática.",
+      "asiática."
+     ]
+    ],
+    [
+     [
+      "Un científico",
+      "Un científico"
+     ],
+     [
+      "de *Cambridge",
+      "de Cambridge"
+     ],
+     [
+      "la fotografió",
+      "la fotografió"
+     ],
+     [
+      "colgada de un vidrio,",
+      "colgada de un vidrio,"
+     ],
+     [
+      "*boca abajo…",
+      "boca abajo..."
+     ]
+    ],
+    [
+     [
+      "sosteniendo",
+      "sosteniendo"
+     ],
+     [
+      "con la boca",
+      "con la boca"
+     ],
+     [
+      "*100 veces su peso.",
+      "cien veces su peso."
+     ]
+    ],
+    [
+     [
+      "Imagínate",
+      "Imagínate"
+     ],
+     [
+      "colgar del *techo",
+      "colgar del techo"
+     ],
+     [
+      "mordiendo",
+      "mordiendo"
+     ],
+     [
+      "un *elefante.",
+      "un elefante."
+     ]
+    ],
+    [
+     [
+      "¿El truco?",
+      "¿El truco?"
+     ]
+    ],
+    [
+     [
+      "Sus patas",
+      "Sus patas"
+     ],
+     [
+      "tienen *almohadillas",
+      "tienen almohadillas"
+     ],
+     [
+      "*pegajosas",
+      "pegajosas"
+     ],
+     [
+      "que se agarran",
+      "que se agarran"
+     ],
+     [
+      "a casi todo.",
+      "a casi todo."
+     ]
+    ],
+    [
+     [
+      "Pero el número *2",
+      "Pero el número dos"
+     ],
+     [
+      "hace que *100 veces",
+      "hace que cien veces"
+     ],
+     [
+      "parezca *nada.",
+      "parezca nada."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "escarabajo",
+   "sentences": [
+    [
+     [
+      "Número *2:",
+      "Número dos:"
+     ]
+    ],
+    [
+     [
+      "el !escarabajo pelotero",
+      "el escarabajo pelotero"
+     ],
+     [
+      "con cuernos.",
+      "con cuernos."
+     ]
+    ],
+    [
+     [
+      "Mide más o menos",
+      "Mide más o menos"
+     ],
+     [
+      "*1 centímetro…",
+      "un centímetro..."
+     ]
+    ],
+    [
+     [
+      "y puede tirar",
+      "y puede tirar"
+     ],
+     [
+      "de *1.141 veces",
+      "de mil ciento cuarenta y una veces"
+     ],
+     [
+      "su propio peso.",
+      "su propio peso."
+     ]
+    ],
+    [
+     [
+      "Para una persona",
+      "Para una persona"
+     ],
+     [
+      "de *70 kilos,",
+      "de setenta kilos,"
+     ],
+     [
+      "sería arrastrar",
+      "sería arrastrar"
+     ],
+     [
+      "*6 autobuses",
+      "seis autobuses"
+     ],
+     [
+      "de dos pisos",
+      "de dos pisos"
+     ],
+     [
+      "llenos de gente.",
+      "llenos de gente."
+     ]
+    ],
+    [
+     [
+      "¿Para qué",
+      "¿Para qué"
+     ],
+     [
+      "tanta fuerza?",
+      "tanta fuerza?"
+     ]
+    ],
+    [
+     [
+      "Los machos",
+      "Los machos"
+     ],
+     [
+      "*pelean",
+      "pelean"
+     ],
+     [
+      "dentro de *túneles",
+      "dentro de túneles"
+     ],
+     [
+      "bajo el excremento,",
+      "bajo el excremento,"
+     ],
+     [
+      "empujándose",
+      "empujándose"
+     ],
+     [
+      "con los *cuernos.",
+      "con los cuernos."
+     ]
+    ],
+    [
+     [
+      "El que empuja *más fuerte,",
+      "El que empuja más fuerte,"
+     ],
+     [
+      "se queda",
+      "se queda"
+     ],
+     [
+      "con la *hembra.",
+      "con la hembra."
+     ]
+    ],
+    [
+     [
+      "Es el *insecto",
+      "Es el insecto"
+     ],
+     [
+      "más fuerte del mundo…",
+      "más fuerte del mundo..."
+     ],
+     [
+      "pero el número *1",
+      "pero el número uno"
+     ],
+     [
+      "ni siquiera",
+      "ni siquiera"
+     ],
+     [
+      "es un *insecto.",
+      "es un insecto."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "acaro",
+   "sentences": [
+    [
+     [
+      "Número *1:",
+      "Número uno:"
+     ]
+    ],
+    [
+     [
+      "un !ácaro",
+      "un ácaro"
+     ],
+     [
+      "del *musgo.",
+      "del musgo."
+     ]
+    ],
+    [
+     [
+      "Mide *1 milímetro:",
+      "Mide un milímetro:"
+     ],
+     [
+      "como la cabeza",
+      "como la cabeza"
+     ],
+     [
+      "de un *alfiler.",
+      "de un alfiler."
+     ]
+    ],
+    [
+     [
+      "En *2007,",
+      "En dos mil siete,"
+     ],
+     [
+      "unos científicos",
+      "unos científicos"
+     ],
+     [
+      "midieron la fuerza",
+      "midieron la fuerza"
+     ],
+     [
+      "de sus *garras.",
+      "de sus garras."
+     ]
+    ],
+    [
+     [
+      "Aguanta una fuerza",
+      "Aguanta una fuerza"
+     ],
+     [
+      "de *1.180 veces",
+      "de mil ciento ochenta veces"
+     ],
+     [
+      "su propio peso.",
+      "su propio peso."
+     ]
+    ],
+    [
+     [
+      "Es unas *5 veces más",
+      "Es unas cinco veces más"
+     ],
+     [
+      "de lo esperado",
+      "de lo esperado"
+     ],
+     [
+      "para un animal",
+      "para un animal"
+     ],
+     [
+      "de su tamaño.",
+      "de su tamaño."
+     ]
+    ],
+    [
+     [
+      "Si tú tuvieras",
+      "Si tú tuvieras"
+     ],
+     [
+      "esa fuerza,",
+      "esa fuerza,"
+     ],
+     [
+      "podrías sostener",
+      "podrías sostener"
+     ],
+     [
+      "*más de 80 toneladas…",
+      "más de ochenta toneladas..."
+     ],
+     [
+      "como *más de 10 elefantes.",
+      "como más de diez elefantes."
+     ]
+    ],
+    [
+     [
+      "Por eso",
+      "Por eso"
+     ],
+     [
+      "lo llaman",
+      "lo llaman"
+     ],
+     [
+      "el animal *más fuerte",
+      "el animal más fuerte"
+     ],
+     [
+      "del mundo",
+      "del mundo"
+     ],
+     [
+      "para su *tamaño.",
+      "para su tamaño."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te sorprendió *más?",
+      "¿Cuál te sorprendió más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los *comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}
