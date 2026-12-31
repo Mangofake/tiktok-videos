@@ -43,8 +43,11 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 
 - ep28 · 2026-12-30 · 5 datos (single animal, famous) · style cartoon · El oso hormiguero gigante: sin dientes, hasta 30.000 hormigas al día; lengua de hasta 60 cm (el doble que una regla), entra y sale hasta 150 veces por minuto, saliva pegajosa, ~1 minuto por hormiguero y se va al siguiente; no mastica (boca en tubito), estómago con pliegues duros como el de un pájaro que muele con arena, olfato ~40× el humano; garras de hasta 10 cm, camina sobre los nudillos, abre termiteros duros, ante un jaguar se para en dos patas y abre los brazos; la cría viaja en la espalda de la madre hasta un año, su franja coincide con la de la madre (parecen un solo animal); temperatura ~33 °C (de las más bajas entre mamíferos) vs 36–37 °C humano, duerme hasta 15 h, estudio en el Cerrado de Brasil (+260 h): se tapa con la cola como una cobija · 2:36 (voice slowed 5% + pauses) · scheduled 2026-12-31 10:00 (TikTok) · YouTube pending (Windsor)
 
+- ep29 · 2026-12-30 · 5 datos (single animal, famous) · style cartoon · El armadillo (de nueve bandas): armadura de placas de hueso en la piel cubiertas de escamas duras como las de un cocodrilo, «armadillo» = pequeño armado (español, 1571), casi siempre 9 bandas que lo dejan doblarse como un acordeón; no se hace bolita: de 21 especies solo las 2 de tres bandas se cierran en una bola (cabeza y cola encajan como una puerta), el tatú bola de Brasil fue la mascota del Mundial 2014; cruza ríos caminando por el fondo (aguanta ~6 min la respiración, clava las garras en el barro) o se traga aire, infla estómago e intestinos y flota; asustado salta casi 1 m hacia arriba (más que una mesa), sorprende a los depredadores; huele insectos a 20 cm bajo tierra y cava rapidísimo; siempre cuatrillizos idénticos de un solo óvulo que se divide en 4 (mismo sexo), el embrión espera 3–4 meses, nacen con caparazón blandito como cuero, a los 2 meses buscan comida solos · 2:37 · scheduled 2027-01-01 16:00 (TikTok; YouTube Short via Buffer failed: automatic YouTube publishing not available on Buffer Free plan) · YouTube pending (Windsor)
+
 ## Pre-scheduled slots (a run for one of these slots makes nothing; see GUIDE section 0, item 3)
 - 2026-12-31 10:00 · ep28 (cartoon)
+- 2027-01-01 16:00 · ep29 (cartoon)
 
 ## Requested next (use these first, then delete the line)
 
