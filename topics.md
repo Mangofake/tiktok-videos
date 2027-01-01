@@ -51,4 +51,5 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 - 2027-01-01 16:00 · ep29 (cartoon)
 
 ## Requested next (use these first, then delete the line)
+- el burro (5 datos, single animal) · requested by the owner for the next episode
 
