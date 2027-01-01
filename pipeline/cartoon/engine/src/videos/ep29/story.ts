@@ -3,6 +3,7 @@
 // hard cuts, every hold pushes in 0.15-0.35 %/f (0.6 %/f on punch words), 4-5 deg rolls on emphasis beats, impact
 // kicks that flip sign every frame and decay over 7 f, no hand-held float. Places: river (llanos), Japan zoo, town, Rome.
 import WORDS from "./words.json";
+import { enhance, whipBlur, Move } from "../../kit/cine";
 
 export const FPS = 30;
 export const TOTAL = Math.round((WORDS as { duration: number }).duration * FPS);
@@ -35,10 +36,12 @@ export type ShotDef = { id: number; a: number; b: number; light: Light; place: P
 const B = [0, 79, 181, 252, 332, 448, 581, 733, 828, 1005, 1099, 1236, 1379, 1523, 1661, 1809, 1950, 2031, 2215, 2303, 2460, 2583, 2713,
   2827, 2969, 3084, 3202, 3368, 3484, 3702, 3840, 3960, 4120, 4221, 4354, 4522, TOTAL];
 const d = "day", g = "golden";
-const PL: [Place, Light][] = B.slice(0, -1).map((_, i) => ["river", d]);
+// light variety (remaster): golden hour for the hook, dato 3 and the outro; day elsewhere
+const GOLD = new Set([1, 2, 3, 18, 19, 34, 35, 36]);
+const PL: [Place, Light][] = B.slice(0, -1).map((_, i) => ["river", GOLD.has(i + 1) ? g : d]);
 export const SHOTS: ShotDef[] = PL.map(([place, light], i) => ({ id: i + 1, a: B[i], b: B[i + 1], light, place }));
 /** crossfades (frames) at place / time-of-day changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = {};
+export const XFADE: Record<number, number> = { 18: 10, 20: 10, 34: 12 };
 export const FLASH_AT = 181;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -175,8 +178,22 @@ export const kickAt = (t: number) => {
   }
   return a;
 };
+// ---------------- cinematography (kit/cine.ts): drone establishers, orbits, low hero angles, dolly zooms, whip pans
+export const MOVES: Record<number, Move> = {
+  1: { crane: 2.4 }, 2: { sweep: 30 }, 3: { low: true }, 4: { sweep: -26 }, 5: { vertigo: 1.6 }, 6: { low: true },
+  7: { shake: 0.5, roll: 3 }, 8: { sweep: 34 }, 9: { roll: 4 }, 10: { sweep: 20, whipOut: 1 }, 11: { whipIn: 1, low: true }, 12: { vertigo: 1.5 },
+  13: { low: true, sweep: -15 }, 14: { crane: 1.5 }, 15: { sweep: 30 }, 16: { whipOut: -1 }, 17: { whipIn: -1, sweep: 20 }, 18: { low: true },
+  19: { roll: -4 }, 20: { crane: 1.6 }, 21: { sweep: -30 }, 22: { shake: 0.4 }, 23: { vertigo: 1.45 }, 24: { crane: 2.0 },
+  25: { sweep: 24, shake: 0.3 }, 26: { low: true }, 27: { sweep: -24 }, 28: { whipOut: 1 }, 29: { whipIn: 1, sweep: 18 }, 30: { vertigo: 1.5 },
+  31: { sweep: 30 }, 32: { low: true }, 33: { roll: 4 }, 34: { sweep: -20 }, 35: { crane: 1.4 }, 36: { sweep: 25 },
+};
+export const whipAt = (f: number) => whipBlur(f, SHOTS, MOVES);
+export const IMPACTS = KICKS.map(([t]) => Math.round(t * FPS));
+const DATOS = [1, 2, 3, 4, 5].map((n) => { try { return W("dato", n); } catch { return -1; } }).filter((x) => x >= 0);
+export const BARS: [number, number][] = [[0, FLASH_AT], ...DATOS.map((x): [number, number] => [x - 40, x + 30])];
 export const camAt = (id: number, f: number): Cam => {
-  const c = run(CAMS[id], f), a = kickAt(f / FPS);
+  const s0 = SHOTS[id - 1];
+  const c = enhance(run(CAMS[id], f), f, s0.a, s0.b, MOVES[id]) as Cam, a = kickAt(f / FPS);
   if (!a) return c;
   const d: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]];
   const L = Math.hypot(...d), h = Math.hypot(d[0], d[2]) || 1;

@@ -19,7 +19,8 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
+import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt, whipAt, IMPACTS, BARS } from "./story";
+import { CineFX } from "../../kit/CineFX";
 
 export const EP29_FRAMES = TOTAL;
 
@@ -110,8 +111,12 @@ export const Ep29Short: React.FC = () => {
   const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [1, 0.75, 0.45, 0.2][f - FLASH_AT] : 0;
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
-      {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
+      <svg width={0} height={0} style={{ position: "absolute" }}><filter id="whipblur"><feGaussianBlur stdDeviation={`${60 * whipAt(f)} 0`} /></filter></svg>
+      <AbsoluteFill style={whipAt(f) > 0.02 ? { filter: "url(#whipblur)" } : undefined}>
+        {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
+      </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      <CineFX f={f} spec={{ bars: BARS, impacts: IMPACTS, whip: whipAt, leak: (fr) => (SHOTS.find((s) => fr >= s.a && fr < s.b)?.light === "golden" ? 1 : 0) }} />
       <Overlay />
     </AbsoluteFill>
   );

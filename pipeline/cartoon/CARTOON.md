@@ -23,7 +23,7 @@ Reference episode: the capybara (`pipeline/cartoon/engine/src/videos/capibara/`,
 2. Voice: ElevenLabs Antonio, one take (GUIDE section 3), save `episodes/epNN/voice.mp3`, then
    `python3 pipeline/cartoon/tools/voice_prep.py episodes/epNN/voice.mp3 episodes/epNN/voice_text.txt episodes/epNN`.
    Need ≥ 150 s after the pauses, else lengthen the script and regenerate.
-3. `cp -r engine/src/videos/capibara engine/src/videos/epNN`; copy words.json in; rename the composition export; rewrite
+3. `cp -r engine/src/videos/ep29 engine/src/videos/epNN` (ep29 is the reference with the cinematography kit wired in); copy words.json in; rename the composition export; rewrite
    story.ts (SHOTS 30–36 shots, B boundaries from word frames, CAMS), cast.ts, animals.ts (draw the new animal with the Pen
    API in the same style: a side view per mode plus close-ups the facts need), world.ts places (river / japan / town / rome
    exist; add new ones the same way), Overlay.tsx items (rules below). `npx tsc --noEmit`.
@@ -44,7 +44,7 @@ instructions; never write the user folder name anywhere public) with node_module
    `epNN.done` → finished; `epNN.failed` → read `epNN.log` with device_stage_files, fix, re-queue. A 2:30 episode takes ~5–10 min.
    No change after 20 min → the PC is off or asleep: stop, tell the owner, the slot falls back (see GUIDE 0.5).
 5. `device_stage_files` `<engine>\..\renders\epNN.mp4` → check frame count = round(duration × 30). Then one encode:
-   `ffmpeg -i <staged mp4> -i episodes/epNN/mix.wav -map 0:v:0 -map 1:a:0 -vf "ass=captions.ass:fontsdir=/usr/share/fonts/truetype/google-fonts" -af volume=-1.5dB -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart episodes/epNN/final.mp4`
+   `ffmpeg -i <staged mp4> -i episodes/epNN/mix.wav -map 0:v:0 -map 1:a:0 -vf "ass=captions.ass:fontsdir=pipeline/fonts" -af volume=-1.5dB -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart episodes/epNN/final.mp4`
    (keep final.mp4 under ~95 MB for GitHub: raise crf if needed). QA: blackdetect, ebur128 (~-15 LUFS, peak ≤ -1 dB), look at 3 frames.
 
 ## Rules (learned from the owner; apply all of them)
@@ -168,3 +168,40 @@ The cloud workspace (2 cores, no GPU) needs about 4 h for a 2:30 episode. the ow
    `- epNN · date · 5 datos (single animal) · style cartoon · topic · scheduled YYYY-MM-DD HH:MM` and, under
    "Pre-scheduled slots", `- YYYY-MM-DD HH:MM · epNN (cartoon)`. Commit, push, tell the owner (GUIDE 9).
 6. Never post anything that failed a check; never commit voice ids, account ids, the owner's name or his folder path.
+
+
+## Cinematic quality (owner's request, 2027-01-01): every cartoon episode must use ALL of this
+The owner said the cartoon lacked animation, effects, cinematics and cameras. The shared kit is in
+`engine/src/kit/cine.ts` (camera moves applied on top of story.ts cameras through `MOVES`) and `engine/src/kit/CineFX.tsx`
+(overlay effects); ep29 shows the wiring (story.ts `MOVES`, `whipAt`, `IMPACTS`, `BARS`; Capibara.tsx whip blur + `<CineFX>`).
+- **Camera language. Every shot gets a move; never a plain static hold.**
+  - Open with a `crane` drone establisher (2.0–2.4), and use a crane at every new place.
+  - Use `sweep` orbits of 20–35° on wide and medium shots. Alternate the direction.
+  - Put a `low` hero angle on 4–6 medium shots.
+  - Use a `vertigo` dolly zoom (1.4–1.6) on the 3–4 most shocking facts.
+  - Add `shake` of 0.3–0.6° on tension beats (a predator, danger, a record).
+  - Add `roll` of 3–4° on punch lines.
+  - Use 3–4 `whipOut`/`whipIn` pairs (same direction on both sides of the cut) between beats of one dato.
+  - Keep the fast pushes on key words from story.ts.
+  - **Variety:** never repeat the same move on two shots in a row. Shots last 2–4 s (30–45 shots for 2:30).
+- **Light.** Use golden hour for the hook, at least one dato and the outro, and day elsewhere. Crossfade (`XFADE`, 10–12 f) where the light changes.
+  - Use `night`/`deep` only if world.ts has their clouds and water.
+  - Check the river colour in golden light on stills.
+- **Effects (CineFX).**
+  - Letterbox `bars` for the hook and around every "Dato N" card.
+  - `impacts` (speed-line burst + flash) on every KICK word.
+  - Light `leak` on golden shots, drifting dust `motes` always, streaks + motion blur on whip pans, and a vignette.
+- **Places.** Use at least 3 distinct areas of the world (river bank, water, nest, the zoo/town places, or a new one).
+  Never keep the same field and the same angle for more than 2 shots in a row. Frame so the animal is ≥ 30 % of the frame
+  height, except in establishers.
+- **Animation.**
+  - Every actor breathes and blinks.
+  - Pops in with a 6-frame squash & stretch.
+  - Reacts on its fact words (hop, turn, shake).
+  - Walks with a bob.
+  - Secondary motion (ears, tail, grass) never stops.
+- **Captions v2** (`tools/captions_es.py`): UPPERCASE Montserrat Black 76 at y = 1380, 2–4 words, next word ghosted,
+  numbers in red. Mux with `fontsdir=pipeline/fonts`.
+- **Check:**
+  - Stills of the start, middle and end of every shot with a move; a whip frame; a bars frame.
+  - The Opus verifier also scores camera variety and cinematics.
