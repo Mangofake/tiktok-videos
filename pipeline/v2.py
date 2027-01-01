@@ -308,20 +308,25 @@ def ell(c, x, y, rx, ry, rot=0.0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(rx, ry); c.new_sub_path(); c.arc(0, 0, 1, 0, 6.283); c.restore()
 
 def tube(c, pts, w):
-    """Round-capped tube along a polyline as a closed path (so vshade can shade it)."""
+    """Round-capped tube along a polyline as a closed path (so vshade can shade it). Always wound like ell()/arc
+    (positive shoelace area) so tubes and ellipses overlapping in one vshade path merge instead of punching holes."""
     import numpy as np
     P = np.array(pts, float); n = len(P); L = []; R = []
     for i in range(n):
         a = P[max(i - 1, 0)]; b = P[min(i + 1, n - 1)]; d = b - a; d /= (np.hypot(*d) + 1e-9); nx, ny = -d[1], d[0]
         ww = w[i] if hasattr(w, "__len__") else w
         L.append(P[i] + np.array([nx, ny]) * ww / 2); R.append(P[i] - np.array([nx, ny]) * ww / 2)
-    c.new_sub_path(); c.move_to(*L[0])
-    for p in L[1:]: c.line_to(*p)
+    poly = list(L)
     w1 = w[-1] if hasattr(w, "__len__") else w; d = P[-1] - P[-2]; ang = math.atan2(d[1], d[0])
-    c.arc(P[-1][0], P[-1][1], w1 / 2, ang - math.pi / 2, ang + math.pi / 2)
-    for p in R[::-1]: c.line_to(*p)
+    poly += [(P[-1][0] + w1 / 2 * math.cos(ang - math.pi / 2 + math.pi * k / 10), P[-1][1] + w1 / 2 * math.sin(ang - math.pi / 2 + math.pi * k / 10)) for k in range(11)]
+    poly += R[::-1]
     w0 = w[0] if hasattr(w, "__len__") else w; d = P[1] - P[0]; ang = math.atan2(d[1], d[0])
-    c.arc(P[0][0], P[0][1], w0 / 2, ang + math.pi / 2, ang + 3 * math.pi / 2); c.close_path()
+    poly += [(P[0][0] + w0 / 2 * math.cos(ang + math.pi / 2 + math.pi * k / 10), P[0][1] + w0 / 2 * math.sin(ang + math.pi / 2 + math.pi * k / 10)) for k in range(11)]
+    area = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
+    if area < 0: poly = poly[::-1]
+    c.new_sub_path(); c.move_to(*poly[0])
+    for q in poly[1:]: c.line_to(*q)
+    c.close_path()
 
 # ------------------------------------------------------------------ camera moves measured in the reference
 def cam_moves(ctx, t, keys, cx=W / 2, cy=960):
@@ -464,3 +469,219 @@ def globe2(ctx, x, y, R, T, lon0=0.0, lat0=20.0, a=1.0, land=(236, 214, 160), la
             ctx.set_source_rgb(1, 0.85, 0.8); ctx.arc(px - 3, py - 3, 4, 0, 6.283); ctx.fill()
             return px, py
     return None
+
+# ------------------------------------------------------------------ donkey drawn with vshade (ep31)
+GND = 190   # donkey drawing y of the hooves (everything is shifted up by this)
+DONKEY = dict(base=(150, 146, 156), dark=(102, 98, 112), dots=(86, 82, 98), hi=(214, 212, 222), pale=(236, 232, 226),
+              pale_d=(196, 190, 186), mane=(58, 52, 60), hoof=(48, 42, 44), ear_in=(226, 196, 196), eye=(26, 20, 22), nose=(70, 60, 64))
+def donkey(ctx, x, y, s, T, flip=False, pal=DONKEY, walk=0.0, head=0.0, ear_l=0.0, ear_r=0.0, bray=0.0, rear=0.0,
+           blink=True, wet=0.0, pack=0.0, xray=0.0, tail=1.0, a=1.0, breathe=1.0, look=0.0):
+    """Side view facing right, (x, y) = point on the ground under the belly; ~700*s long, ~660*s tall (ears up).
+    head: 0 level .. 1 lowered to drink. ear_l / ear_r: -1 back .. 1 forward swivel (far / near ear).
+    bray: 0..1 mouth open + head up. rear: 0..1 stands on the hind legs, front hooves striking. wet: 0..1 soaked coat.
+    pack: 0..1 saddle bags. xray: 0..1 bones see-through."""
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    if a < 1: ctx.push_group()
+    base, dark, dots = pal["base"], pal["dark"], pal["dots"]
+    if wet > 0:
+        base = tuple(int(lerp(c, d, wet)) for c, d in zip(base, (104, 104, 118)))
+        dark = tuple(int(lerp(c, d, wet)) for c, d in zip(dark, (66, 66, 82)))
+        dots = tuple(int(lerp(c, d, wet)) for c, d in zip(dots, (56, 56, 74)))
+    if xray > 0:
+        base = tuple(int(lerp(c, d, xray)) for c, d in zip(base, (60, 150, 210)))
+        dark = tuple(int(lerp(c, d, xray)) for c, d in zip(dark, (30, 100, 170)))
+        dots = tuple(int(lerp(c, d, xray)) for c, d in zip(dots, (24, 84, 150)))
+    # rearing: rotate everything around the hind hooves
+    ctx.translate(0, -GND)
+    ra = -0.62 * ease(rear)
+    ctx.translate(-160, GND); ctx.rotate(ra); ctx.translate(160, -GND)
+    br = 1 + 0.012 * breathe * math.sin(T * 2.2)
+    def leg(c, hx, hy, ph, front, lift=0.0):
+        sw = walk * 0.38 * math.sin(T * 7 + ph)
+        if front and rear > 0:
+            sw = sw * (1 - rear) + rear * (0.9 + 0.5 * math.sin(T * 9 + ph))
+            lift = rear
+        L1, L2 = 125, 125
+        kx, ky = hx + L1 * math.sin(sw), hy + L1 * math.cos(sw)
+        b2 = sw - (1.3 * lift if front else 0) - (max(0, -math.sin(T * 7 + ph)) * 0.5 * walk if not front else max(0, math.sin(T * 7 + ph)) * 0.6 * walk)
+        fx, fy = kx + L2 * math.sin(b2), ky + L2 * math.cos(b2)
+        tube(c, [(hx, hy), (kx, ky), (fx, fy)], [62, 40, 34])
+        return fx, fy, b2
+    hooves = []
+    def legs(c, far):
+        hooves.clear()
+        if far:
+            hooves.append(leg(c, 130, GND - 255, 1.6, True)); hooves.append(leg(c, -175, GND - 255, 4.7, False))
+        else:
+            hooves.append(leg(c, 165, GND - 245, 0.0, True)); hooves.append(leg(c, -140, GND - 245, 3.1, False))
+    def hoof_draw(col):
+        for (fx, fy, b2) in hooves:
+            ctx.save(); ctx.translate(fx, fy); ctx.rotate(-b2); ctx.set_source_rgb(*rgb(col)[:3]); rrect(ctx, -22, -6, 44, 30, 8); ctx.fill(); ctx.restore()
+    # far legs
+    vshade(ctx, lambda c: legs(c, True), mul(base, 0.8), mul(dark, 0.78), off=8, cell=9); hoof_draw(mul(pal["hoof"], 0.8))
+    # far ear (behind the head) drawn with the head group below
+    # tail
+    tw_ = 0.25 * math.sin(T * 2.5) * tail
+    tp = [(-300, -160), (-325 + 10 * tw_, -100), (-335 + 30 * tw_, -30), (-330 + 50 * tw_, 20)]
+    vshade(ctx, lambda c: tube(c, tp, [22, 18, 14, 12]), base, dark, off=6, cell=8)
+    ctx.set_source_rgb(*rgb(pal["mane"])[:3]); ell(ctx, tp[-1][0] + 4, tp[-1][1] + 34, 22, 48, 0.2 * tw_); ctx.fill()
+    # body
+    def body(c):
+        ell(c, -10, -150, 240 * br, 118 * br)
+        ell(c, -200, -160, 110, 110)
+        ell(c, 150, -150, 118, 116)
+    hls = [(-60, -245, 150, 14, -0.02), (140, -238, 60, 10, 0.1)]
+    if pack > 0:
+        pass
+    vshade(ctx, body, base, dark, dots, pal["hi"], highlights=hls, light=(-0.3, -0.95), off=16, cell=10, dot_from=0.5, dot_max=0.46)
+    # pale belly
+    ctx.save(); ell(ctx, -10, -150, 240 * br, 118 * br); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["pale"], 0.9 * (1 - wet * 0.5) * (1 - xray))); ell(ctx, 0, -40, 200, 50); ctx.fill(); ctx.restore()
+    # dorsal stripe + shoulder cross
+    detail_line(ctx, [(-290, -225), (-150, -268), (20, -272), (170, -255)], mul(dark, 0.7), w=10, a=0.8 * (1 - xray))
+    detail_line(ctx, [(110, -262), (115, -200), (112, -160)], mul(dark, 0.7), w=9, a=0.7 * (1 - xray))
+    # near legs
+    vshade(ctx, lambda c: legs(c, False), base, dark, dots, off=10, cell=10)
+    ctx.save()
+    for (fx, fy, b2) in hooves:   # pale socks
+        pass
+    ctx.restore()
+    hoof_draw(pal["hoof"])
+    # saddle bags
+    if pack > 0:
+        k = pop(pack, 0.0, 0.35) if pack < 1 else 1.0
+        ctx.save(); ctx.translate(-20, -250); ctx.scale(k, k)
+        ctx.set_source_rgb(0.55, 0.36, 0.2); rrect(ctx, -150, -20, 300, 40, 14); ctx.fill()
+        for bx in (-120, 40):
+            vshade(ctx, lambda c, bx=bx: (c.new_sub_path(), rrect(c, bx, 0, 100, 150, 22)), (190, 130, 70), (140, 90, 46), off=8, cell=9)
+            ctx.set_source_rgb(0.42, 0.26, 0.14); ctx.set_line_width(6); ctx.move_to(bx + 10, 45); ctx.line_to(bx + 90, 45); ctx.stroke()
+        ctx.restore()
+    # neck + head group (rotates around the neck base)
+    hang = 1.05 * ease(head) - 0.35 * ease(bray) + 0.05 * math.sin(T * 1.3) * breathe
+    ctx.save(); ctx.translate(170, -220); ctx.rotate(hang); ctx.translate(-170, 220)
+    def ear(c, side):
+        e = ear_r if side else ear_l
+        base_x, base_y = (255, -395) if side else (230, -400)
+        ang = -0.35 + 0.55 * e + 0.06 * math.sin(T * 1.7 + side * 2) + (0.5 if bray > 0.3 else 0) * bray
+        L = 170
+        pts = [(base_x + L * j / 4 * math.sin(ang), base_y - L * j / 4 * math.cos(ang)) for j in range(5)]
+        tube(c, pts, [44, 56, 52, 34, 8])
+        return pts, ang
+    def ear_inner(pts, ang, col, al):
+        ctx.save(); ctx.translate(pts[2][0] + 6 * math.cos(ang), pts[2][1] + 6 * math.sin(ang)); ctx.rotate(ang)
+        ctx.set_source_rgba(*rgb(col, al)); ell(ctx, 0, 0, 14, 62); ctx.fill(); ctx.restore()
+    # far ear
+    pe = []
+    vshade(ctx, lambda c: pe.append(ear(c, 0)), mul(base, 0.82), mul(dark, 0.8), off=7, cell=8)
+    ear_inner(*pe[0], mul(pal["ear_in"], 0.8), 0.6 * (1 - xray))
+    ctx.set_source_rgba(*rgb(pal["mane"], 1)); ell(ctx, pe[0][0][4][0], pe[0][0][4][1] + 14, 14, 24, pe[0][1]); ctx.fill()
+    def neckhead(c):
+        tube(c, [(120, -230), (190, -300), (235, -360)], [190, 150, 118])
+        ell(c, 295, -345, 128, 70, 0.62)
+    hls2 = [(255, -398, 50, 10, 0.6), (160, -300, 40, 8, -0.8)]
+    vshade(ctx, neckhead, base, dark, dots, pal["hi"], highlights=hls2, light=(-0.3, -0.95), off=14, cell=10, dot_from=0.55)
+    # pale muzzle + eye ring
+    gape = ease(bray) * (0.7 + 0.3 * math.sin(T * 14)) if bray > 0 else 0.0
+    ctx.save(); ctx.translate(345, -270); ctx.rotate(0.62)
+    vshade(ctx, lambda c: ell(c, 0, 0, 62, 56), pal["pale"], pal["pale_d"], off=8, cell=8, dot_from=0.6)
+    if gape > 0.02:   # open mouth: lower jaw drops
+        ctx.set_source_rgb(0.32, 0.1, 0.14); ell(ctx, 20, 38, 50, 26 * gape + 4); ctx.fill()
+        ctx.set_source_rgb(0.96, 0.94, 0.86); rrect(ctx, -10, 20, 46, 12, 4); ctx.fill()
+        ctx.set_source_rgb(0.86, 0.4, 0.46); ell(ctx, 18, 44 + 16 * gape, 26, 10 * gape + 2); ctx.fill()
+    ctx.set_source_rgb(*rgb(pal["nose"])[:3]); ell(ctx, 28, -20, 11, 17, 0.5); ctx.fill()
+    if gape <= 0.02: detail_line(ctx, [(-20, 34), (10, 40), (40, 34)], pal["nose"], w=5, a=0.8)
+    ctx.restore()
+    ctx.set_source_rgba(*rgb(pal["pale"], 0.55)); ell(ctx, 268, -372, 34, 30); ctx.fill()
+    # mane (short, upright, dark)
+    ctx.set_source_rgb(*rgb(pal["mane"])[:3]); ctx.new_path(); tube(ctx, [(228, -408), (170, -340), (100, -262)], [26, 30, 22]); ctx.fill()
+    ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(12):
+        u = i / 11; mx, my = lerp(218, 100, u), lerp(-410, -255, u)
+        ctx.move_to(mx, my); ctx.line_to(mx - 12 - 4 * math.sin(i * 1.7), my - 16 + 3 * math.sin(i * 2.3)); ctx.stroke()
+    # eye (big, friendly)
+    bl = 0.1 if (blink and (T + 0.7) % 3.2 < 0.12) else 1.0
+    ctx.save(); ctx.translate(268 + 4 * look, -372); ctx.scale(1, bl)
+    ctx.set_source_rgb(*rgb(pal["eye"])[:3]); ell(ctx, 0, 0, 17, 19); ctx.fill()
+    ctx.set_source_rgb(1, 1, 1); ctx.arc(6, -7, 6, 0, 6.283); ctx.fill(); ctx.arc(-5, 7, 2.5, 0, 6.283); ctx.fill(); ctx.restore()
+    detail_line(ctx, [(246, -398), (266, -408), (290, -400)], mul(dark, 0.75), w=5, a=0.8)      # brow
+    # near ear
+    pn = []
+    vshade(ctx, lambda c: pn.append(ear(c, 1)), base, dark, dots, pal["hi"], off=8, cell=8, highlights=[])
+    ear_inner(*pn[0], pal["ear_in"], 0.8 * (1 - xray))
+    ctx.set_source_rgb(*rgb(pal["mane"])[:3]); ell(ctx, pn[0][0][4][0], pn[0][0][4][1] + 14, 15, 26, pn[0][1]); ctx.fill()
+    ctx.restore()
+    # x-ray skeleton hints
+    if xray > 0:
+        ctx.set_source_rgba(1, 1, 1, 0.85 * xray)
+        for i in range(14):
+            vx = 150 - i * 30; rrect(ctx, vx - 11, -238, 22, 16, 5); ctx.fill()
+        ctx.set_line_width(8)
+        for i in range(7):
+            rx = 110 - i * 30; ctx.move_to(rx, -230); ctx.curve_to(rx + 20, -180, rx + 14, -120, rx - 4, -90); ctx.stroke()
+    # wet drips
+    if wet > 0:
+        for i in range(9):
+            ph = (T * 1.4 + i * 0.37) % 1; dx = -260 + i * 60
+            from render_lib import drop
+            drop(ctx, dx, -60 + ph * 120, 0.5, (140, 190, 240), a=wet * (1 - ph))
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+# small supporting animals for the donkey episode
+def sheep2(ctx, x, y, s, T, flip=False, a=1.0, phase=0.0, scared=0.0):
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y + 3 * s * math.sin(T * 3 + phase)); ctx.scale(-s if flip else s, s)
+    for lx in (-60, -30, 40, 70):
+        ctx.set_source_rgb(0.2, 0.18, 0.2); rrect(ctx, lx - 10, -70, 20, 72, 8); ctx.fill()
+    def wool(c):
+        for i in range(9):
+            ang = i / 9 * 6.283; c.new_sub_path(); c.arc(95 * math.cos(ang) * 1.05, -120 + 60 * math.sin(ang), 46, 0, 6.283)
+        ell(c, 0, -120, 110, 66)
+    vshade(ctx, wool, (246, 244, 236), (206, 202, 196), off=10, cell=9, highlights=[(-20, -175, 60, 10, 0)])
+    ctx.save(); ctx.translate(110, -140 - 20 * scared)
+    vshade(ctx, lambda c: ell(c, 0, 0, 40, 30, 0.4), (70, 62, 66), (40, 34, 38), off=6, cell=7)
+    ctx.set_source_rgb(1, 1, 1); ctx.arc(8, -8, 7, 0, 6.283); ctx.fill(); ctx.set_source_rgb(0, 0, 0); ctx.arc(10, -8, 4, 0, 6.283); ctx.fill()
+    ctx.restore(); ctx.restore()
+
+def coyote2(ctx, x, y, s, T, flip=False, a=1.0, run=0.0, flee=0.0):
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    base, dark = (196, 150, 104), (140, 100, 66)
+    def legs(c):
+        for i, hx in enumerate((-110, -80, 90, 120)):
+            sw = run * 0.6 * math.sin(T * 12 + i * 1.6)
+            tube(c, [(hx, -120), (hx + 60 * math.sin(sw), -60), (hx + 110 * math.sin(sw), 0)], [30, 22, 18])
+    vshade(ctx, legs, base, dark, off=6, cell=8)
+    tail = [(-150, -150), (-230, -140 + 20 * math.sin(T * 5)), (-290, -110 - 30 * flee)]
+    vshade(ctx, lambda c: tube(c, tail, [40, 44, 30]), base, dark, off=6, cell=8)
+    def bod(c):
+        ell(c, 0, -150, 160, 60)
+        ell(c, 180, -200, 62, 50); c.new_sub_path(); c.move_to(210, -220); c.line_to(300, -190); c.line_to(210, -170); c.close_path()
+        c.new_sub_path(); c.move_to(150, -235); c.line_to(160, -310); c.line_to(195, -240); c.close_path()
+        c.new_sub_path(); c.move_to(185, -240); c.line_to(210, -305); c.line_to(225, -235); c.close_path()
+    vshade(ctx, bod, base, dark, highlights=[(0, -195, 100, 10, 0)], off=10, cell=9)
+    ctx.set_source_rgb(0.95, 0.92, 0.86); ell(ctx, 30, -115, 110, 22); ctx.fill()
+    ctx.set_source_rgb(0.1, 0.08, 0.08); ctx.arc(205, -212, 8, 0, 6.283); ctx.fill(); ell(ctx, 298, -192, 10, 8); ctx.fill()
+    ctx.restore()
+
+def horse2(ctx, x, y, s, T, flip=False, a=1.0, run=0.0, col=(160, 100, 60)):
+    """Simple horse silhouette in the same shading (for comparisons)."""
+    if a <= 0: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    base, dark = col, mul(col, 0.66)
+    def legs(c):
+        for i, hx in enumerate((-170, -130, 140, 180)):
+            sw = run * 0.55 * math.sin(T * 10 + i * 1.7)
+            tube(c, [(hx, -200), (hx + 100 * math.sin(sw), -100), (hx + 190 * math.sin(sw) * 0.9, 0)], [46, 30, 26])
+    vshade(ctx, legs, base, dark, off=8, cell=9)
+    def bod(c):
+        ell(c, 0, -260, 230, 100); tube(c, [(150, -290), (280, -470)], [150, 90])
+        ell(c, 330, -440, 100, 44, 0.75)
+        c.new_sub_path(); c.move_to(255, -500); c.line_to(262, -560); c.line_to(285, -500); c.close_path()
+    vshade(ctx, bod, base, dark, highlights=[(-40, -340, 150, 12, 0)], off=14, cell=10)
+    ctx.set_source_rgb(0.15, 0.1, 0.08); ctx.set_line_width(26); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.new_path(); tube(ctx, [(262, -492), (205, -410), (130, -320)], [24, 30, 24]); ctx.fill()
+    ctx.move_to(-225, -290); ctx.curve_to(-280, -220 + 20 * math.sin(T * 4), -270, -150, -250 + 30 * run * math.sin(T * 8), -120); ctx.stroke()
+    ctx.set_source_rgb(0.05, 0.04, 0.04); ctx.arc(300, -470, 9, 0, 6.283); ctx.fill()
+    ctx.restore()
