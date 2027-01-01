@@ -23,6 +23,12 @@ def draw_frame(ctx, idx, T):
     name, T0, dur, bg, fn = SC[idx]
     t = T - T0
     ctx.save(); fn(ctx, t, T, dict(bg=bg)); ctx.restore()
+    if L.STYLE == "vector":
+        import v2
+        v2.caption2(ctx, T, CAPS, dark=name in getattr(mod, "LIGHT", set()) or getattr(mod, "is_light", lambda n, t: False)(name, t))
+        if S_JSON.get("brand", True): L.footer(ctx)
+        if idx == len(SC) - 1: L.fade(ctx, t, dur, fin=0.0, fout=0.7)      # hard cuts; only the very end fades
+        return
     if L.STYLE in ("ilustrado", "3d"): L.caption_ilustrado(ctx, T, CAPS)
     else: L.caption(ctx, T, CAPS)
     if S_JSON.get("brand", True): L.footer(ctx)

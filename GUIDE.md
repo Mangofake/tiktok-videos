@@ -12,39 +12,38 @@ The channel owner reads English; write your messages to them in English. Everyth
    epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
 ## 0.5 Pick the visual style (cycle by slot)
-The owner retired the 3d and toon3d styles (2026-12-26): never make them again. Three styles remain: cartoon, neon, ilustrado.
+The owner uses ONLY two styles from 2027-01-01: **cartoon** and **vector**. neon, ilustrado, 3d and toon3d are retired:
+never make them again (their code stays for reference).
 Set `"style"` at the top level of script.json and in the topics.md line. The style comes from this run's **slot index**
 k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot):
-- **k % 3 == 1 → style "cartoon"** (12-26 16:00, 12-28 10:00, 12-29 16:00, 12-31 10:00, …). Cartoon episodes are NOT made by the
-  slot run: a separate scheduled task (the "cartoon builder", see `pipeline/cartoon/CARTOON.md`) builds them in advance on
-  the owner's PC and lists the slot under "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops this run. If a
-  cartoon slot is NOT pre-scheduled (the builder failed or the PC was off), make a **neon** episode instead and write
-  "(cartoon fallback)" in the topics.md line.
-- otherwise j = k − floor((k + 1) / 3) and style = ["neon", "ilustrado"][j % 2] (12-27 10:00 ilustrado, 12-27 16:00 neon, …).
-**Cartoon episodes are always single-animal** (one animal carries the whole video). Never skip a style.
+- **k % 3 == 1 → style "cartoon"** (12-26 16:00, 12-28 10:00, 12-29 16:00, 12-31 10:00, 01-01 16:00, …). Cartoon episodes are
+  NOT made by the slot run: a separate scheduled task (the "cartoon builder", see `pipeline/cartoon/CARTOON.md`) builds them
+  in advance on the owner's PC and lists the slot under "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops
+  this run. If a cartoon slot is NOT pre-scheduled (the builder failed or the PC was off), make a **vector** episode
+  instead and write "(cartoon fallback)" in the topics.md line.
+- **otherwise → style "vector"**.
+**Cartoon episodes are always single-animal** (one animal carries the whole video).
 - **cartoon**: flat 2D cartoon animals and people on cards inside a colourful 3D world with ink lines (Remotion + three.js),
   sticker graphics on every number/country/fact, original score + SFX, Spanish captions. Rendered on the owner's PC.
   Everything is in `pipeline/cartoon/CARTOON.md`. See `episodes/capibara`.
-- **neon**: the original look. Dark glowing backgrounds (`BG`), particles, `label`/`tag` pills, gauges. Lowercase word-by-word captions.
-- **ilustrado**: storybook illustration. Backdrops: `jungle(ctx, T, "sunset"|"day"|"night"|"dusk")`, `studio(ctx, color)` for
-  explainer moments, `underwater(ctx, T)`. Halftone texture is built in. Use `pill()` labels (dark box, yellow border),
-  props and small story elements (people, tools, maps, eggs, nests…), and give animals texture (`scales()` inside a clip for
-  feathers/scales) and big expressive eyes. Change the backdrop or the "camera" (zoom/pan) every 3–5 s. UPPERCASE captions
-  with the highlight color are drawn automatically. Good with **story** episodes too: "Historia real: cómo salvaron al…",
-  "El animal que volvió de la extinción…" (a real conservation/science story told in 5 beats). See `episodes/ep14`.
-- **3d**: real 3D cartoon rendered in C++ on the CPU (Pixar-like soft look, depth of field, shadows): the animal is a 3D
-  character that breathes, blinks, turns its head, smiles, hops, waves, gets scared/angry/sick, in 3D worlds (beach,
-  bushland, night, sunset) plus miniature "diorama" scenes for data (islands, maps). Text layer = one word at a time in
-  the center + pills with ✓/⚠/ℹ icons + big gold numbers. Best for **single-animal** episodes (one character carries the
-  whole video). Workflow in section 5b. See `episodes/ep15` (el quokka).
-- **toon3d**: cartoon 3D with ink outlines and hard-edged colour shading (built on the Cartoon Host skill by Wick Makes,
-  `pipeline/toon/`). The animal looks and moves like the REAL animal: no standing on two legs, no waving, no human
-  expressions, no talking mouth. Narration stays voice-over (third person: "el pulpo…", never "yo"). Show the facts with
-  the animal's real behaviour and simple visual devices (x-ray/see-through body, size comparisons, colour change, props in
-  the world). Easiest animals: soft or legless bodies (octopus, squid, jellyfish, fish, eel, snake, worm, ray, whale shark)
-  or animals you can build from tubes + sculpted bodies; four-legged walkers take longer (build their legs as tubes like the
-  octopus arms). Workflow in section 5c. See `pipeline/toon/kit/scenes/example_octopus.js`.
-In all styles keep the retention playbook, the mid-video follow line in the first minute (playbook item 7) and the outro line "Sígueme para más datos". neon/ilustrado also use the progress
+- **vector** (the owner's favourite, learned frame by frame from a reference short): READ `pipeline/ILUSTRADO_V2.md` first,
+  and copy the structure of `pipeline/vector_example.py` (the axolotl segment that the owner approved). Rules:
+  - A new picture every ~2–3 s with HARD cuts (no fades). Every shot creeps in 1–2.5 %/s (`cam_moves`); on the key word of
+    a beat do a **push** (x1.6–2.2 in 0.28 s onto the animal's face); use 1–3 **dives** per episode (globe/map, x1.8 over
+    ~3 s) and end with a slow **pull-back** to the opening picture so the video loops.
+  - The hero animal is BIG (40–70 % of the frame), drawn with `vshade()` (no outline, dark crescent, halftone dots toward
+    the shadow, pale highlight ellipses) and `tube()` for bodies/legs/tails, with idle motion (breathing, blinks every ~3 s,
+    tail/ears/gills moving) and beat actions (mouth opens, leg pops off and grows back, x-ray organs glowing…).
+    Write a new drawer for each new animal in that same technique (see `axolotl2` in `pipeline/v2.py`); add it to v2.py.
+  - Backdrops are full-bleed with halftone: `sunburst`, `dark_room` (+ `glow_eyes`), `xray_grid`, `paper` (light:
+    captions turn dark), gradients with scenery. Devices: `globe2` with pin, `toy_person` / `crowd` (Playmobil-like people,
+    red X's), `magnifier`, `big_q`, `red_x`, counters.
+  - Text: `caption2` at the top (UPPERCASE Montserrat Black, next word ghosted, key words red), and a lime `chip2` at the
+    bottom for every number, name, place and punchline; numbers count up with `counter2`.
+  - Fonts: `cp pipeline/fonts/*.ttf ~/.fonts/ && fc-cache -f` before rendering.
+  - In run.py the style "vector" draws `caption2` automatically (dark text for scenes listed in `LIGHT = {...}` in
+    scenes.py) and uses hard cuts between scenes. Inside one timeline scene, switch shots yourself every ~2–3 s.
+In all styles keep the retention playbook, the mid-video follow line in the first minute (playbook item 7) and the outro line "Sígueme para más datos". vector episodes end with the pull-back loop and the "Sígueme para más datos" line; the progress
 bar and the Animalario outro scene.
 
 ## 1. Pick the topic
@@ -58,7 +57,7 @@ bar and the Animalario outro scene.
       For these, the hook is the animal itself: "Este animal existe de verdad… y casi nadie lo conoce."
   - **Top 5** of a theme (los más rápidos, venenosos, fuertes, raros, longevos…).
   - **5 mitos vs. realidad** · **Comparación por rondas** (real measured data only, never invented fights).
-  - **Historia real** (best in ilustrado): a true animal story in 5 beats (rescue, discovery, record, comeback).
+  - **Historia real** (great in vector): a true animal story in 5 beats (rescue, discovery, record, comeback).
 - Single-animal episodes: draw that one animal carefully (several poses or states if useful: walking, swimming, eating,
   close-up of the body part the fact is about) and vary the scene around it every 2–4 s (zoom, background change,
   comparison graphics, icons, maps, scale vs. a human or a familiar object).
@@ -85,7 +84,7 @@ Format: see `episodes/ep01/script.json` and the docstring of `pipeline/timeline.
    item/fact ends and before the next one starts, one short line asking to follow, tied to what's coming, e.g.
    "Si te está gustando, sígueme, que lo que viene es todavía más raro." / "Sígueme para no perderte el número uno."
    Max ~12 words, then go straight into the next item. On screen at the same time: a clear follow graphic for ~2.5 s
-   (neon/ilustrado/3d/toon3d: a "+ SÍGUEME" pill/tag that pops in near the top; cartoon: the "+ SÍGUEME" sticker from
+   (vector: a "+ SÍGUEME" lime chip that pops in near the top; cartoon: the "+ SÍGUEME" sticker from
    Overlay.tsx). This is in addition to the outro follow line, never instead of it.
 8. **Payoff then a fast ending**: after #1, at most 2 sentences: a question that invites comments
    ("¿Cuál te sorprendió más? Te leo en los comentarios.") + "Sígueme para más datos." Never promise a "parte 2".
@@ -173,7 +172,7 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
 - If the kit cannot run (Chrome or Node missing, repeated errors), make the episode in **ilustrado** instead, write
   "toon3d failed: <reason>" in the topics.md line and tell the owner.
 
-## 6. Check, render (neon / ilustrado)
+## 6. Check, render (vector)
 1. `python3 pipeline/run.py episodes/epNN stills <3-4 busiest global times>` and LOOK at the PNGs (Read tool):
    nothing overlapping, animals recognizable, text readable. Fix and repeat.
 2. `python3 pipeline/run.py episodes/epNN render` → `final.mp4` (≈5–7 min for 2:30). Check the duration is ≥ 150 s. Look at 2–3 frames from it with ffmpeg.
