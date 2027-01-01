@@ -209,7 +209,7 @@ def counter2(ctx, t, t0, a, b, y, dur=1.0, suffix="", prefix="", size=110, x=W /
     v = lerp(a, b, eout((t - t0) / dur))
     chip2(ctx, t, t0, prefix + f"{int(round(v)):,}".replace(",", sep) + suffix, y=y, x=x, size=size)
 
-def caption2(ctx, t, chunks, hl=HL, y=300, size=60, maxw=860):
+def caption2(ctx, t, chunks, hl=HL, y=300, size=60, maxw=860, dark=False):
     """Top caption like the reference: UPPERCASE heavy type; each word appears on its beat, the next word is
     already shown ghosted (30% white) just before. '*word' / '!word' are drawn in red."""
     for (t0, t1, words) in chunks:
@@ -228,10 +228,11 @@ def caption2(ctx, t, chunks, hl=HL, y=300, size=60, maxw=860):
                 ta = t0 + i * step
                 if t >= ta - step * 0.9:
                     on = t >= ta
-                    col = hl if words[i][1] else (255, 255, 255)
+                    fg = (28, 26, 34) if dark else (255, 255, 255)          # light backdrops get dark text (as in the reference)
+                    col = hl if words[i][1] else fg
                     al = 1.0 if on else 0.32
-                    ctx.set_source_rgba(0, 0, 0, 0.5 * al); ctx.move_to(xx + 3, yy + 5); ctx.show_text(texts[i])
-                    ctx.set_source_rgba(*rgb(col if on else (255, 255, 255), al)); ctx.move_to(xx, yy); ctx.show_text(texts[i])
+                    if not dark: ctx.set_source_rgba(0, 0, 0, 0.5 * al); ctx.move_to(xx + 3, yy + 5); ctx.show_text(texts[i])
+                    ctx.set_source_rgba(*rgb(col if on else fg, al)); ctx.move_to(xx, yy); ctx.show_text(texts[i])
                 xx += sizes[i] + space
 
 # ------------------------------------------------------------------ small devices
@@ -264,3 +265,202 @@ def red_x(ctx, x, y, r, k, w=22):
     ctx.move_to(x - r, y - r); ctx.line_to(x - r + 2 * r * min(1, k * 2), y - r + 2 * r * min(1, k * 2))
     if k > 0.5: ctx.move_to(x + r, y - r); ctx.line_to(x + r - 2 * r * (k - 0.5) * 2, y - r + 2 * r * (k - 0.5) * 2)
     ctx.stroke()
+
+# ================================================================== v2.1: measured from the reference frame by frame
+# VECTOR VOLUME SHADING (the reference's signature): no outline. Flat base colour; a darker crescent on the side away
+# from the light; halftone dots (darker tone) that grow toward the shadow; pale, semi-transparent elongated highlight
+# ellipses on top; thin darker lines for details (jaw line, scales).
+def vshade(ctx, path, base, dark, dots=None, hi=None, light=(-0.55, -0.83), off=14, cell=11, dot_from=0.38, dot_max=0.46,
+           highlights=(), hi_a=0.55):
+    """path(c) builds the shape's path (any number of sub-paths, same winding -> union).
+    highlights: list of (x, y, rx, ry, rot) ellipses in the same coordinates as the path."""
+    dots = dots or mul(dark, 0.92); hi = hi or mul(base, 1.35)
+    ctx.save(); ctx.new_path(); path(ctx); x0, y0, x1, y1 = ctx.fill_extents(); ctx.clip()
+    ctx.set_source_rgb(*rgb(dark)[:3]); ctx.paint()
+    ctx.save(); ctx.translate(light[0] * off, light[1] * off); ctx.new_path(); path(ctx); ctx.set_source_rgb(*rgb(base)[:3]); ctx.fill(); ctx.restore()
+    # halftone toward the shadow side
+    lx, ly = light; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; half = max(abs((x1 - x0) * lx), abs((y1 - y0) * ly)) / 2 + 1e-3
+    ctx.set_source_rgb(*rgb(dots)[:3])
+    yy = y0; row = 0
+    while yy <= y1:
+        xx = x0 + (cell / 2 if row % 2 else 0)
+        while xx <= x1:
+            k = (-(xx - cx) * lx - (yy - cy) * ly) / half * 0.5 + 0.5        # 0 = lit side, 1 = shadow side
+            if k > dot_from:
+                r = cell * dot_max * min(1, (k - dot_from) / (1 - dot_from))
+                if r > 0.6: ctx.move_to(xx + r, yy); ctx.arc(xx, yy, r, 0, 6.283)
+            xx += cell
+        yy += cell * 0.87; row += 1
+    ctx.fill()
+    for (hx, hy, rx, ry, rot) in highlights:
+        ctx.save(); ctx.translate(hx, hy); ctx.rotate(rot); ctx.scale(rx, ry); ctx.arc(0, 0, 1, 0, 6.283); ctx.restore()
+        ctx.set_source_rgba(*rgb(hi, hi_a)); ctx.fill()
+    ctx.restore()
+
+def detail_line(ctx, pts, col, w=4, a=1.0):
+    ctx.set_source_rgba(*rgb(col, a)); ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(*pts[0])
+    if len(pts) == 4: ctx.curve_to(*pts[1], *pts[2], *pts[3])
+    else: [ctx.line_to(*p) for p in pts[1:]]
+    ctx.stroke()
+
+def ell(c, x, y, rx, ry, rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(rx, ry); c.new_sub_path(); c.arc(0, 0, 1, 0, 6.283); c.restore()
+
+def tube(c, pts, w):
+    """Round-capped tube along a polyline as a closed path (so vshade can shade it)."""
+    import numpy as np
+    P = np.array(pts, float); n = len(P); L = []; R = []
+    for i in range(n):
+        a = P[max(i - 1, 0)]; b = P[min(i + 1, n - 1)]; d = b - a; d /= (np.hypot(*d) + 1e-9); nx, ny = -d[1], d[0]
+        ww = w[i] if hasattr(w, "__len__") else w
+        L.append(P[i] + np.array([nx, ny]) * ww / 2); R.append(P[i] - np.array([nx, ny]) * ww / 2)
+    c.new_sub_path(); c.move_to(*L[0])
+    for p in L[1:]: c.line_to(*p)
+    w1 = w[-1] if hasattr(w, "__len__") else w; d = P[-1] - P[-2]; ang = math.atan2(d[1], d[0])
+    c.arc(P[-1][0], P[-1][1], w1 / 2, ang - math.pi / 2, ang + math.pi / 2)
+    for p in R[::-1]: c.line_to(*p)
+    w0 = w[0] if hasattr(w, "__len__") else w; d = P[1] - P[0]; ang = math.atan2(d[1], d[0])
+    c.arc(P[0][0], P[0][1], w0 / 2, ang + math.pi / 2, ang + 3 * math.pi / 2); c.close_path()
+
+# ------------------------------------------------------------------ camera moves measured in the reference
+def cam_moves(ctx, t, keys, cx=W / 2, cy=960):
+    """keys: list of (t0, dur, zoom, fx, fy): at t0 the camera eases (smootherstep) over `dur` to `zoom` centred on
+    (fx, fy). Reference values: creep 1-2.5 %/s inside every shot; 'push' = x1.6-2.2 in 0.25-0.3 s (8 frames) onto
+    the subject's face on a key word; 'dive' = x1.8 over ~3 s (globe/map); end 'pull-back' = x0.63 over ~6 s."""
+    z, fx, fy = 1.0, cx, cy
+    for (t0, dur, z1, x1, y1) in keys:
+        if t < t0: break
+        k = clamp((t - t0) / max(dur, 1e-3)); k = k * k * k * (k * (6 * k - 15) + 10)
+        z, fx, fy = lerp(z, z1, k), lerp(fx, x1, k), lerp(fy, y1, k)
+    ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-fx, -fy)
+
+# ------------------------------------------------------------------ axolotl drawn with vshade
+AXO = dict(base=(246, 162, 186), dark=(222, 110, 146), dots=(206, 92, 130), hi=(255, 226, 236), gill=(230, 70, 110),
+           gill_d=(190, 40, 84), eye=(30, 18, 24), mouth=(150, 50, 80))
+def axolotl2(ctx, x, y, s, T, flip=False, pal=AXO, swim=0.0, leg_k=(1, 1, 1, 1), blink=True, smile=1.0, xray=0.0,
+             glow_heart=0.0, glow_spine=0.0, glow_brain=0.0, a=1.0):
+    """Side view facing right; (x, y) = belly centre, ~640*s long. leg_k: scale of legs (front-near, front-far,
+    back-near, back-far) for the 'lose a leg / it grows back' beat. xray: 0..1 turns the body see-through blue."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    if a < 1: ctx.push_group()
+    wave = lambda u: 18 * swim * math.sin(T * 6 - u * 0.012)
+    base, dark, dots = pal["base"], pal["dark"], pal["dots"]
+    if xray > 0:
+        base = tuple(int(lerp(c, d, xray)) for c, d in zip(base, (60, 150, 210)))
+        dark = tuple(int(lerp(c, d, xray)) for c, d in zip(dark, (30, 100, 170)))
+        dots = tuple(int(lerp(c, d, xray)) for c, d in zip(dots, (24, 84, 150)))
+    # far legs + far gills (darker, behind)
+    def leg(c, hx, hy, k, far, front):
+        if k <= 0.02: return
+        ang = (0.35 if front else -0.25) + 0.25 * math.sin(T * 4 + hx) * (1 if swim else 0.2)
+        L = 95 * k
+        kx, ky = hx + L * 0.55 * math.sin(ang), hy + L * 0.55
+        fx, fy = hx + L * math.sin(ang) + 14 * k, hy + L
+        tube(c, [(hx, hy), (kx, ky), (fx, fy)], [40 * k, 32 * k, 26 * k])
+        for i in range(4):
+            aa = -0.9 + i * 0.5
+            c.new_sub_path(); c.arc(fx + 24 * k * math.cos(aa), fy + 6 * k + 16 * k * math.sin(aa) * 0.4, 10 * k, 0, 6.283)
+    def gills(c, side):
+        for i in range(3):
+            bx, by = 108 - i * 6, -62 + i * 30
+            ang = -2.05 - i * 0.5 + 0.12 * math.sin(T * 3 + i)
+            L = 118 - i * 10
+            pts = [(bx + L * j / 6 * math.cos(ang) , by + L * j / 6 * math.sin(ang) - 10 * math.sin(j / 6 * math.pi)) for j in range(7)]
+            tube(c, pts, [24, 22, 20, 18, 16, 14, 12])
+            for j in range(1, 7):
+                px, py = pts[j]
+                for sd in (-1, 1):
+                    c.new_sub_path(); ell(c, px + sd * 17 * math.sin(ang), py - sd * 17 * math.cos(ang), 17, 8, ang + sd * 1.1)
+    gd = mul(pal["gill_d"], 0.85)
+    vshade(ctx, lambda c: gills(c, -1), mul(pal["gill"], 0.8), gd, light=(-0.5, -0.86), off=6, cell=8)
+    vshade(ctx, lambda c: (leg(c, 150, 40, leg_k[1], True, True), leg(c, -120, 40, leg_k[3], True, False)), mul(base, 0.82), mul(dark, 0.8), off=8, cell=9)
+    # body (tail + trunk + head as one union)
+    def body(c):
+        c.new_sub_path(); c.move_to(-60, 55)
+        c.curve_to(-150, 60 + wave(-150), -250, 30 + wave(-250), -350, -8 + wave(-350))
+        c.curve_to(-260, -40 + wave(-260), -160, -60 + wave(-160), -60, -55); c.close_path()
+        ell(c, -10, 5, 200, 72)
+        ell(c, 175, -8, 132, 100)
+    hls = [(120, -80, 70, 14, -0.15), (-40, -48, 90, 10, -0.05), (-230, -18 + wave(-230), 50, 6, -0.1)]
+    vshade(ctx, body, base, dark, dots, pal["hi"], highlights=hls, light=(-0.25, -0.97), off=16, cell=9, dot_from=0.52, dot_max=0.46)
+    # dorsal fin (translucent) along the back
+    ctx.set_source_rgba(*rgb(mul(base, 1.08), 0.55)); ctx.move_to(60, -80); ctx.curve_to(-60, -110, -200, -80 + wave(-200), -350, -8 + wave(-350))
+    ctx.curve_to(-200, -60 + wave(-200), -80, -70, 60, -80); ctx.fill()
+    vshade(ctx, lambda c: (leg(c, 135, 48, leg_k[0], False, True), leg(c, -100, 50, leg_k[2], False, False)), base, dark, dots, off=10, cell=10)
+    vshade(ctx, lambda c: gills(c, 1), pal["gill"], pal["gill_d"], light=(-0.5, -0.86), off=6, cell=8)
+    # face
+    bl = 0.1 if (blink and (T % 3.3) < 0.12) else 1.0
+    ctx.save(); ctx.translate(228, -38); ctx.scale(1, bl)
+    ctx.set_source_rgb(*rgb(pal["eye"])[:3]); ctx.arc(0, 0, 13, 0, 6.283); ctx.fill()
+    ctx.set_source_rgb(1, 1, 1); ctx.arc(4, -5, 4.5, 0, 6.283); ctx.fill(); ctx.restore()
+    detail_line(ctx, [(200, 30), (240, 30 + 22 * smile), (282, 22 + 10 * smile), (300, 0)], pal["mouth"], w=6)
+    detail_line(ctx, [(60, -30), (70, 0), (70, 30), (55, 60)], mul(dark, 0.9), w=4, a=0.6)      # head/neck crease
+    # x-ray organs
+    if xray > 0:
+        def glow_dot(px, py, r, col, k):
+            if k <= 0: return
+            g = cairo.RadialGradient(px, py, 0, px, py, r * 2.4); g.add_color_stop_rgba(0, *rgb(col, 0.8 * k)); g.add_color_stop_rgba(1, *rgb(col, 0))
+            ctx.set_source(g); ctx.arc(px, py, r * 2.4, 0, 6.283); ctx.fill()
+        # spine
+        ctx.set_source_rgba(1, 1, 1, 0.85 * xray)
+        for i in range(16):
+            vx = 110 - i * 26; vy = -25 + 0.0004 * (vx + 60) ** 2 * 0 + (wave(vx) if vx < -60 else 0) * 0.6
+            rrect(ctx, vx - 9, vy - 8, 18, 16, 4); ctx.fill()
+        if glow_spine > 0:
+            ctx.set_source_rgba(1.0, 0.85, 0.2, glow_spine); ctx.set_line_width(10)
+            ctx.move_to(110, -25); ctx.line_to(-290, -25 + wave(-290) * 0.6); ctx.stroke()
+        # heart
+        beat = 1 + 0.12 * max(0, math.sin(T * 8)) * (1 if glow_heart > 0 else 0)
+        ctx.save(); ctx.translate(95, 30); ctx.scale(beat, beat)
+        ctx.set_source_rgba(0.9, 0.2, 0.3, 0.9 * xray); ctx.move_to(0, 18); ctx.curve_to(-30, -4, -20, -28, 0, -14); ctx.curve_to(20, -28, 30, -4, 0, 18); ctx.fill()
+        ctx.restore(); glow_dot(95, 28, 22, (255, 80, 90), glow_heart)
+        # brain
+        ctx.set_source_rgba(1, 0.75, 0.82, 0.9 * xray); ell(ctx, 190, -50, 34, 22); ctx.fill()
+        glow_dot(190, -50, 30, (255, 200, 90), glow_brain)
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+# ------------------------------------------------------------------ globe like the reference (ocean halftone, beige land, clouds, rim glow)
+def globe2(ctx, x, y, R, T, lon0=0.0, lat0=20.0, a=1.0, land=(236, 214, 160), land_d=(206, 180, 120), pin=None, pin_t=0.0, label=None):
+    from render_lib import WORLD, glow
+    glow(ctx, x, y, R * 1.25, (90, 150, 255), 0.45 * a)
+    g = cairo.RadialGradient(x - R * 0.35, y - R * 0.35, R * 0.1, x, y, R)
+    g.add_color_stop_rgb(0, 0.22, 0.42, 0.95); g.add_color_stop_rgb(1, 0.06, 0.14, 0.55)
+    ctx.set_source(g); ctx.arc(x, y, R, 0, 6.283); ctx.fill()
+    ctx.save(); ctx.arc(x, y, R, 0, 6.283); ctx.clip()
+    halftone(ctx, a=0.10, cell=10)
+    la0 = math.radians(lat0)
+    def proj(lo, la):
+        l = math.radians(lo - lon0); p = math.radians(la)
+        xx = math.cos(p) * math.sin(l); yy = math.sin(p) * math.cos(la0) - math.cos(p) * math.cos(l) * math.sin(la0)
+        zz = math.sin(p) * math.sin(la0) + math.cos(p) * math.cos(l) * math.cos(la0)
+        return x + R * xx, y - R * yy, zz
+    for poly in WORLD:
+        pts = [proj(lo, la) for lo, la in poly]
+        if max(p[2] for p in pts) <= 0: continue
+        for col, dy in ((land_d, 5), (land, 0)):
+            ctx.set_source_rgb(*rgb(col)[:3]); first = True
+            for px, py, pz in pts:
+                if pz < 0:   # push hidden points to the rim
+                    d = math.hypot(px - x, py - y) + 1e-6; px, py = x + (px - x) / d * R, y + (py - y) / d * R
+                (ctx.move_to if first else ctx.line_to)(px, py + dy); first = False
+            ctx.close_path(); ctx.fill()
+    # clouds
+    for i in range(9):
+        cxx = x + R * 0.9 * math.cos(i * 2.1 + T * 0.05); cyy = y + R * 0.85 * math.sin(i * 1.3)
+        ctx.set_source_rgba(1, 1, 1, 0.55)
+        for j in range(4): ctx.arc(cxx + j * 18, cyy + (j % 2) * 6, 16 + 4 * (j % 3), 0, 6.283); ctx.fill()
+    sh = cairo.RadialGradient(x - R * 0.3, y - R * 0.3, R * 0.5, x, y, R * 1.02); sh.add_color_stop_rgba(0, 0, 0, 0, 0); sh.add_color_stop_rgba(1, 0, 0, 0.1, 0.55)
+    ctx.set_source(sh); ctx.paint(); ctx.restore()
+    ctx.set_source_rgba(0.6, 0.8, 1, 0.6 * a); ctx.set_line_width(4); ctx.arc(x, y, R, 0, 6.283); ctx.stroke()
+    if pin:
+        px, py, pz = proj(*pin)
+        if pz > 0:
+            for k in range(3):
+                ph = ((T - pin_t) * 0.9 + k / 3) % 1
+                ctx.set_source_rgba(1, 0.25, 0.2, 0.6 * (1 - ph)); ctx.set_line_width(5); ctx.arc(px, py, 8 + 46 * ph, 0, 6.283); ctx.stroke()
+            ctx.set_source_rgb(1, 0.3, 0.2); ctx.arc(px, py, 12, 0, 6.283); ctx.fill()
+            ctx.set_source_rgb(1, 0.85, 0.8); ctx.arc(px - 3, py - 3, 4, 0, 6.283); ctx.fill()
+            return px, py
+    return None

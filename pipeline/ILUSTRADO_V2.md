@@ -29,3 +29,22 @@ The owner shared a 1:45 Spanish story short to learn from. Never copy its script
 `crowd`, `magnifier`, `glow_eyes`, `big_q`, `red_x`. Fonts: Montserrat Black and Space Mono Bold (OFL; install them in
 ~/.fonts if missing).
 Test: the first 26 s of ep30 redone in this look (kept outside the repo).
+
+## Second pass, frame by frame (2026-12-31)
+- **Camera, measured with feature tracking on all 42 shots:** most shots creep in 0.6–2.5 %/s, with almost no pan.
+  - **Push:** a smootherstep zoom of about x1.6–2.2 in ~8 frames onto the animal's face, inside the same shot, on the key word.
+  - **Dive:** about x1.8 over ~3 s onto a spot (the globe to Australia: it rotates while zooming and the pin pulses).
+  - **Pull-back:** about x0.63 over ~6 s at the end, back to the opening wide, so the video loops.
+  - Use `cam_moves()` for all of these.
+- **The animal (`vshade`):** no black outline.
+  - Flat saturated base.
+  - A darker crescent on the side away from the light (the same shape, offset toward the light, painted over a dark fill).
+  - Halftone dots in a darker tone that grow toward the shadow side, on the lower ~45% only.
+  - Pale, semi-transparent elongated highlight ellipses on the top edge.
+  - Thin darker lines for details.
+  - Tubes (`tube()`) for snake bodies, legs and gills.
+  - Eyes: coloured iris with a dark ring, black pupil and a white dot.
+- **Animation inside a shot:** mouth opens and closes, tongue, a drop falls, idle breathing, blinks every ~3 s, props pop in
+  with a small overshoot, and crowds appear in a staggered wave.
+- **Text:** on light backdrops the caption turns dark (`caption2(..., dark=True)`).
+- **Test 2:** the axolotl segment of ep03 redone with `axolotl2` and `globe2`.
