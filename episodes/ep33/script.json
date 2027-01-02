@@ -1,0 +1,777 @@
+{
+ "style": "vector",
+ "title": "Los 5 animales más inteligentes",
+ "scenes": [
+  {
+   "name": "hook",
+   "sentences": [
+    [
+     [
+      "Un *chimpancé",
+      "Un chimpancé"
+     ],
+     [
+      "le ganó",
+      "le ganó"
+     ],
+     [
+      "a estudiantes universitarios…",
+      "a estudiantes universitarios…"
+     ],
+     [
+      "en un juego de *memoria.",
+      "en un juego de memoria."
+     ]
+    ],
+    [
+     [
+      "Hoy, los *5",
+      "Hoy, los cinco"
+     ],
+     [
+      "animales más !inteligentes.",
+      "animales más inteligentes."
+     ]
+    ],
+    [
+     [
+      "Y el número uno…",
+      "Y el número uno…"
+     ],
+     [
+      "probablemente",
+      "probablemente"
+     ],
+     [
+      "te gana a ti.",
+      "te gana a ti."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "top5",
+   "sentences": [
+    [
+     [
+      "Número *5:",
+      "Número cinco:"
+     ],
+     [
+      "el !abejorro.",
+      "el abejorro."
+     ]
+    ],
+    [
+     [
+      "Su cerebro tiene",
+      "Su cerebro tiene"
+     ],
+     [
+      "menos de *1 millón",
+      "menos de un millón"
+     ],
+     [
+      "de neuronas.",
+      "de neuronas."
+     ]
+    ],
+    [
+     [
+      "El tuyo,",
+      "El tuyo,"
+     ],
+     [
+      "unas *86.000 millones.",
+      "unas ochenta y seis mil millones."
+     ]
+    ],
+    [
+     [
+      "Aun así,",
+      "Aun así,"
+     ],
+     [
+      "en *2017,",
+      "en dos mil diecisiete,"
+     ],
+     [
+      "científicos de Londres",
+      "científicos de Londres"
+     ],
+     [
+      "le enseñaron",
+      "le enseñaron"
+     ],
+     [
+      "a jugar *fútbol.",
+      "a jugar fútbol."
+     ]
+    ],
+    [
+     [
+      "Empujar una pelotita",
+      "Empujar una pelotita"
+     ],
+     [
+      "hasta la portería…",
+      "hasta la portería…"
+     ],
+     [
+      "a cambio",
+      "a cambio"
+     ],
+     [
+      "de agua con azúcar.",
+      "de agua con azúcar."
+     ]
+    ],
+    [
+     [
+      "Aprendieron",
+      "Aprendieron"
+     ],
+     [
+      "mirando a otro abejorro.",
+      "mirando a otro abejorro."
+     ]
+    ],
+    [
+     [
+      "Y lo mejor:",
+      "Y lo mejor:"
+     ],
+     [
+      "usaron la pelota",
+      "usaron la pelota"
+     ],
+     [
+      "más *cercana",
+      "más cercana"
+     ],
+     [
+      "para trabajar menos.",
+      "para trabajar menos."
+     ]
+    ],
+    [
+     [
+      "Si te está gustando,",
+      "Si te está gustando,"
+     ],
+     [
+      "*sígueme,",
+      "sígueme,"
+     ],
+     [
+      "que lo que viene",
+      "que lo que viene"
+     ],
+     [
+      "es todavía",
+      "es todavía"
+     ],
+     [
+      "más listo.",
+      "más listo."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "top4",
+   "sentences": [
+    [
+     [
+      "Número *4:",
+      "Número cuatro:"
+     ],
+     [
+      "el delfín",
+      "el delfín"
+     ],
+     [
+      "nariz de botella.",
+      "nariz de botella."
+     ]
+    ],
+    [
+     [
+      "Cada delfín",
+      "Cada delfín"
+     ],
+     [
+      "tiene un silbido *único…",
+      "tiene un silbido único…"
+     ],
+     [
+      "que funciona",
+      "que funciona"
+     ],
+     [
+      "como su !nombre.",
+      "como su nombre."
+     ]
+    ],
+    [
+     [
+      "En *2013,",
+      "En dos mil trece,"
+     ],
+     [
+      "un científico",
+      "un científico"
+     ],
+     [
+      "grabó esos silbidos",
+      "grabó esos silbidos"
+     ],
+     [
+      "y los hizo sonar",
+      "y los hizo sonar"
+     ],
+     [
+      "bajo el agua.",
+      "bajo el agua."
+     ]
+    ],
+    [
+     [
+      "Una delfina",
+      "Una delfina"
+     ],
+     [
+      "llamada *Bailey",
+      "llamada Bailey"
+     ],
+     [
+      "escuchó el silbido",
+      "escuchó el silbido"
+     ],
+     [
+      "de *Allie…",
+      "de Allie…"
+     ],
+     [
+      "una compañera",
+      "una compañera"
+     ],
+     [
+      "que no veía",
+      "que no veía"
+     ],
+     [
+      "desde hacía *+20 años.",
+      "desde hacía más de veinte años."
+     ]
+    ],
+    [
+     [
+      "Y lo reconoció:",
+      "Y lo reconoció:"
+     ],
+     [
+      "nadó directo",
+      "nadó directo"
+     ],
+     [
+      "hacia el altavoz.",
+      "hacia el altavoz."
+     ]
+    ],
+    [
+     [
+      "Es la memoria social",
+      "Es la memoria social"
+     ],
+     [
+      "más larga",
+      "más larga"
+     ],
+     [
+      "jamás medida",
+      "jamás medida"
+     ],
+     [
+      "fuera de los humanos.",
+      "fuera de los humanos."
+     ]
+    ],
+    [
+     [
+      "Pero el siguiente",
+      "Pero el siguiente"
+     ],
+     [
+      "no solo recuerda…",
+      "no solo recuerda…"
+     ],
+     [
+      "también *resuelve.",
+      "también resuelve."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "top3",
+   "sentences": [
+    [
+     [
+      "Número *3:",
+      "Número tres:"
+     ],
+     [
+      "el cuervo",
+      "el cuervo"
+     ],
+     [
+      "de Nueva Caledonia.",
+      "de Nueva Caledonia."
+     ]
+    ],
+    [
+     [
+      "Fabrica",
+      "Fabrica"
+     ],
+     [
+      "sus propias !herramientas.",
+      "sus propias herramientas."
+     ]
+    ],
+    [
+     [
+      "En *2014,",
+      "En dos mil catorce,"
+     ],
+     [
+      "un científico",
+      "un científico"
+     ],
+     [
+      "retó a un cuervo",
+      "retó a un cuervo"
+     ],
+     [
+      "llamado *007.",
+      "llamado cero cero siete."
+     ]
+    ],
+    [
+     [
+      "Un rompecabezas",
+      "Un rompecabezas"
+     ],
+     [
+      "de *8 pasos.",
+      "de ocho pasos."
+     ]
+    ],
+    [
+     [
+      "Soltar un palito",
+      "Soltar un palito"
+     ],
+     [
+      "de una cuerda…",
+      "de una cuerda…"
+     ],
+     [
+      "sacar *3 piedras",
+      "sacar tres piedras"
+     ],
+     [
+      "de unas jaulas…",
+      "de unas jaulas…"
+     ],
+     [
+      "tirarlas en una caja",
+      "tirarlas en una caja"
+     ],
+     [
+      "para liberar",
+      "para liberar"
+     ],
+     [
+      "un palo largo…",
+      "un palo largo…"
+     ],
+     [
+      "y alcanzar la comida.",
+      "y alcanzar la comida."
+     ]
+    ],
+    [
+     [
+      "Nunca había visto",
+      "Nunca había visto"
+     ],
+     [
+      "el reto completo.",
+      "el reto completo."
+     ]
+    ],
+    [
+     [
+      "Y lo *resolvió.",
+      "Y lo resolvió."
+     ]
+    ],
+    [
+     [
+      "Y el número dos…",
+      "Y el número dos…"
+     ],
+     [
+      "*habla.",
+      "habla."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "top2",
+   "sentences": [
+    [
+     [
+      "Número *2:",
+      "Número dos:"
+     ],
+     [
+      "el loro",
+      "el loro"
+     ],
+     [
+      "gris africano.",
+      "gris africano."
+     ]
+    ],
+    [
+     [
+      "El más famoso",
+      "El más famoso"
+     ],
+     [
+      "se llamaba !Alex.",
+      "se llamaba Alex."
+     ]
+    ],
+    [
+     [
+      "La científica",
+      "La científica"
+     ],
+     [
+      "Irene Pepperberg",
+      "Irene Pepperberg"
+     ],
+     [
+      "lo estudió",
+      "lo estudió"
+     ],
+     [
+      "*30 años.",
+      "treinta años."
+     ]
+    ],
+    [
+     [
+      "Alex aprendió",
+      "Alex aprendió"
+     ],
+     [
+      "más de *100 palabras,",
+      "más de cien palabras,"
+     ],
+     [
+      "*7 colores",
+      "siete colores"
+     ],
+     [
+      "y *5 formas.",
+      "y cinco formas."
+     ]
+    ],
+    [
+     [
+      "Y podía contar",
+      "Y podía contar"
+     ],
+     [
+      "hasta *6.",
+      "hasta seis."
+     ]
+    ],
+    [
+     [
+      "Una vez",
+      "Una vez"
+     ],
+     [
+      "se vio en un espejo",
+      "se vio en un espejo"
+     ],
+     [
+      "y preguntó:",
+      "y preguntó:"
+     ],
+     [
+      "¿de qué *color?",
+      "¿de qué color?"
+     ]
+    ],
+    [
+     [
+      "Cada noche,",
+      "Cada noche,"
+     ],
+     [
+      "cuando ella se iba,",
+      "cuando ella se iba,"
+     ],
+     [
+      "le decía:",
+      "le decía:"
+     ],
+     [
+      "pórtate bien,",
+      "pórtate bien,"
+     ],
+     [
+      "te quiero,",
+      "te quiero,"
+     ],
+     [
+      "nos vemos mañana.",
+      "nos vemos mañana."
+     ]
+    ],
+    [
+     [
+      "Esas fueron",
+      "Esas fueron"
+     ],
+     [
+      "sus últimas palabras,",
+      "sus últimas palabras,"
+     ],
+     [
+      "en *2007.",
+      "en dos mil siete."
+     ]
+    ],
+    [
+     [
+      "Y ahora,",
+      "Y ahora,"
+     ],
+     [
+      "el número uno.",
+      "el número uno."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "top1",
+   "sentences": [
+    [
+     [
+      "Número *1:",
+      "Número uno:"
+     ],
+     [
+      "el !chimpancé.",
+      "el chimpancé."
+     ]
+    ],
+    [
+     [
+      "En Japón,",
+      "En Japón,"
+     ],
+     [
+      "un chimpancé",
+      "un chimpancé"
+     ],
+     [
+      "llamado *Ayumu",
+      "llamado Ayumu"
+     ],
+     [
+      "jugó a esto.",
+      "jugó a esto."
+     ]
+    ],
+    [
+     [
+      "En una pantalla",
+      "En una pantalla"
+     ],
+     [
+      "aparecían",
+      "aparecían"
+     ],
+     [
+      "los números",
+      "los números"
+     ],
+     [
+      "del *1 al 9,",
+      "del uno al nueve,"
+     ],
+     [
+      "desordenados.",
+      "desordenados."
+     ]
+    ],
+    [
+     [
+      "Al tocar el primero,",
+      "Al tocar el primero,"
+     ],
+     [
+      "los demás",
+      "los demás"
+     ],
+     [
+      "se tapaban.",
+      "se tapaban."
+     ]
+    ],
+    [
+     [
+      "Y tenía que tocarlos",
+      "Y tenía que tocarlos"
+     ],
+     [
+      "en orden,",
+      "en orden,"
+     ],
+     [
+      "de memoria.",
+      "de memoria."
+     ]
+    ],
+    [
+     [
+      "Con los números",
+      "Con los números"
+     ],
+     [
+      "a la vista",
+      "a la vista"
+     ],
+     [
+      "*2/3 de segundo,",
+      "dos tercios de segundo,"
+     ],
+     [
+      "unos estudiantes",
+      "unos estudiantes"
+     ],
+     [
+      "le empataron.",
+      "le empataron."
+     ]
+    ],
+    [
+     [
+      "Pero con solo",
+      "Pero con solo"
+     ],
+     [
+      "*1/5 de segundo…",
+      "un quinto de segundo…"
+     ],
+     [
+      "un parpadeo…",
+      "un parpadeo…"
+     ]
+    ],
+    [
+     [
+      "los estudiantes",
+      "los estudiantes"
+     ],
+     [
+      "acertaron apenas",
+      "acertaron apenas"
+     ],
+     [
+      "el *40 %.",
+      "el cuarenta por ciento."
+     ]
+    ],
+    [
+     [
+      "Ayumu",
+      "Ayumu"
+     ],
+     [
+      "mantuvo su nivel.",
+      "mantuvo su nivel."
+     ]
+    ],
+    [
+     [
+      "En este juego,",
+      "En este juego,"
+     ],
+     [
+      "el chimpancé",
+      "el chimpancé"
+     ],
+     [
+      "le ganó",
+      "le ganó"
+     ],
+     [
+      "a los *humanos.",
+      "a los humanos."
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "outro",
+   "sentences": [
+    [
+     [
+      "¿Cuál te",
+      "¿Cuál te"
+     ],
+     [
+      "*sorprendió",
+      "sorprendió"
+     ],
+     [
+      "más?",
+      "más?"
+     ]
+    ],
+    [
+     [
+      "Te leo",
+      "Te leo"
+     ],
+     [
+      "en los comentarios.",
+      "en los comentarios."
+     ]
+    ],
+    [
+     [
+      "*Sígueme",
+      "Sígueme"
+     ],
+     [
+      "para más datos.",
+      "para más datos."
+     ]
+    ]
+   ]
+  }
+ ]
+}

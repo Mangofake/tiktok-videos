@@ -685,3 +685,246 @@ def horse2(ctx, x, y, s, T, flip=False, a=1.0, run=0.0, col=(160, 100, 60)):
     ctx.move_to(-225, -290); ctx.curve_to(-280, -220 + 20 * math.sin(T * 4), -270, -150, -250 + 30 * run * math.sin(T * 8), -120); ctx.stroke()
     ctx.set_source_rgb(0.05, 0.04, 0.04); ctx.arc(300, -470, 9, 0, 6.283); ctx.fill()
     ctx.restore()
+
+# ================================================================== ep33 (los 5 animales más inteligentes): bumblebee, dolphin,
+# New Caledonian crow, African grey parrot, chimpanzee. All vshade, facing right unless flip.
+def _blink(T, ph=0.0, per=3.1): return 0.1 if (T + ph) % per < 0.12 else 1.0
+
+def _eye(ctx, x, y, r, T, iris=None, ph=0.0, look=(0, 0)):
+    bl = _blink(T, ph)
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, bl)
+    if iris:
+        ctx.set_source_rgb(*rgb(mul(iris, 0.6))[:3]); ctx.arc(0, 0, r * 1.18, 0, 6.283); ctx.fill()
+        ctx.set_source_rgb(*rgb(iris)[:3]); ctx.arc(0, 0, r, 0, 6.283); ctx.fill()
+        ctx.set_source_rgb(0.05, 0.04, 0.05); ctx.arc(look[0] * r * 0.3, look[1] * r * 0.3, r * 0.55, 0, 6.283); ctx.fill()
+    else:
+        ctx.set_source_rgb(0.05, 0.04, 0.05); ctx.arc(0, 0, r, 0, 6.283); ctx.fill()
+    ctx.set_source_rgb(1, 1, 1); ctx.arc(r * 0.35, -r * 0.4, r * 0.3, 0, 6.283); ctx.fill()
+    ctx.restore()
+
+BEE2 = dict(yel=(250, 200, 40), yel_d=(214, 150, 20), blk=(40, 34, 40), blk_d=(22, 18, 24), buff=(246, 236, 210), buff_d=(210, 196, 166))
+def bumblebee(ctx, x, y, s, T, flip=False, a=1.0, fly=1.0, push=0.0, pal=BEE2):
+    """Side view, centre of the body at (x, y); ~420*s long. fly: wing beat 0..1. push: 0..1 front legs forward (ball)."""
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y + 8 * s * math.sin(T * 5) * fly); ctx.scale(-s if flip else s, s)
+    if a < 1: ctx.push_group()
+    # far wings
+    wb = math.sin(T * 40) * fly
+    def wing(c, far):
+        ang = -0.9 + 0.5 * wb + (0.15 if far else 0)
+        c.save(); c.translate(20, -95); c.rotate(ang); ell(c, -90, 0, 110, 38); c.restore()
+    ctx.set_source_rgba(0.85, 0.9, 1, 0.45); wing(ctx, True); ctx.fill()
+    # legs
+    ctx.set_source_rgb(*rgb(pal["blk"])[:3]); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, lx in enumerate((-40, 20, 70)):
+        sw = 0.3 * math.sin(T * 8 + i * 2)
+        fw = (0.9 * push if i == 2 else 0)
+        ctx.move_to(lx, 50); ctx.line_to(lx + 20 + 30 * sw + 80 * fw, 105 - 30 * fw); ctx.line_to(lx + 40 + 40 * sw + 120 * fw, 140 - 50 * fw); ctx.stroke()
+    # abdomen (stripes) + thorax + head
+    def abd(c): ell(c, -90, 10, 150, 112)
+    vshade(ctx, abd, pal["yel"], pal["yel_d"], off=12, cell=10, highlights=[(-110, -70, 80, 14, -0.1)])
+    ctx.save(); ell(ctx, -90, 10, 150, 112); ctx.clip()
+    for (sx, col) in ((-20, pal["blk"]), (-110, pal["blk"]), (-225, pal["buff"])):
+        ctx.set_source_rgb(*rgb(col)[:3]); ctx.rectangle(sx - 34 if col != pal["buff"] else sx - 44, -140, 52 if col != pal["buff"] else 90, 300); ctx.fill()
+    halftone(ctx, a=0.12, cell=9)
+    ctx.restore()
+    # fuzz on the rim
+    ctx.set_source_rgba(*rgb(pal["yel"], 0.9)); ctx.set_line_width(5)
+    for i in range(26):
+        aa = i / 26 * 6.283; px, py = -90 + 150 * math.cos(aa), 10 + 112 * math.sin(aa)
+        ctx.move_to(px, py); ctx.line_to(px + 10 * math.cos(aa + 0.4), py + 10 * math.sin(aa + 0.4)); ctx.stroke()
+    vshade(ctx, lambda c: ell(c, 70, -10, 82, 80), pal["yel"], pal["yel_d"], off=10, cell=9, highlights=[(55, -70, 40, 10, -0.2)])
+    ctx.save(); ell(ctx, 70, -10, 82, 80); ctx.clip(); ctx.set_source_rgb(*rgb(pal["blk"])[:3]); ell(ctx, 70, -60, 40, 30); ctx.fill(); ctx.restore()
+    vshade(ctx, lambda c: ell(c, 165, 10, 58, 62), pal["blk"], pal["blk_d"], hi=(110, 110, 130), off=8, cell=8, highlights=[(150, -25, 26, 8, -0.3)])
+    _eye(ctx, 185, -5, 15, T, ph=0.4)
+    # antennae
+    ctx.set_source_rgb(*rgb(pal["blk"])[:3]); ctx.set_line_width(8)
+    for k in (0, 1):
+        aw = 0.15 * math.sin(T * 3 + k)
+        ctx.move_to(180 + k * 10, -40); ctx.line_to(200 + k * 14, -100 + aw * 40); ctx.line_to(250 + k * 12, -120 + aw * 60); ctx.stroke()
+    # near wing
+    ctx.set_source_rgba(0.9, 0.95, 1, 0.55); wing(ctx, False); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.7); ctx.set_line_width(3); wing(ctx, False); ctx.stroke()
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+def soccer_ball(ctx, x, y, r, T=0.0, spin=0.0, col=(250, 210, 40)):
+    vshade(ctx, lambda c: ell(c, x, y, r, r), col, mul(col, 0.75), off=r * 0.12, cell=max(5, r * 0.18), highlights=[(x - r * 0.35, y - r * 0.45, r * 0.35, r * 0.15, -0.5)])
+    ctx.set_source_rgba(0, 0, 0, 0.35); ctx.set_line_width(max(2, r * 0.06))
+    for k in range(3):
+        aa = spin + k * 2.09; ctx.move_to(x + r * 0.2 * math.cos(aa), y + r * 0.2 * math.sin(aa)); ctx.line_to(x + r * 0.95 * math.cos(aa), y + r * 0.95 * math.sin(aa)); ctx.stroke()
+
+def goal(ctx, x, y, w, h, a=1.0):
+    """Small football goal standing on y (bottom), centred on x."""
+    ctx.save(); ctx.set_source_rgba(1, 1, 1, 0.35 * a); ctx.set_line_width(3)
+    for i in range(9): ctx.move_to(x - w / 2 + i * w / 8, y - h); ctx.line_to(x - w / 2 + 20 + i * w / 8 * 0.9, y); ctx.stroke()
+    for j in range(5): ctx.move_to(x - w / 2, y - h + j * h / 4); ctx.line_to(x + w / 2, y - h + j * h / 4); ctx.stroke()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(16); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(x - w / 2, y); ctx.line_to(x - w / 2, y - h); ctx.line_to(x + w / 2, y - h); ctx.line_to(x + w / 2, y); ctx.stroke()
+    ctx.restore()
+
+DOLPH = dict(base=(120, 150, 176), dark=(80, 106, 136), dots=(64, 90, 120), hi=(200, 222, 240), belly=(226, 234, 240))
+def dolphin(ctx, x, y, s, T, flip=False, a=1.0, swim=1.0, mouth=0.0, pal=DOLPH, tilt=0.0):
+    """Side view, centre (x, y); ~760*s long. mouth 0..1 open (whistle/smile)."""
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s); ctx.rotate(tilt)
+    if a < 1: ctx.push_group()
+    ph = T * 4
+    bend = lambda u: 26 * swim * math.sin(ph - u * 3.2) * u ** 1.5
+    spine = [(300 - 620 * u, bend(u)) for u in (0, 0.15, 0.32, 0.5, 0.68, 0.84, 1.0)]
+    wid = [90, 160, 180, 150, 100, 56, 30]
+    tx, ty = spine[-1]
+    # far flipper
+    vshade(ctx, lambda c: tube(c, [(120, 50), (60, 120), (10, 150)], [46, 36, 14]), mul(pal["base"], 0.8), mul(pal["dark"], 0.8), off=6, cell=8)
+    # flukes
+    def flukes(c):
+        fa = 0.5 * swim * math.sin(ph - 3.2)
+        c.save(); c.translate(tx, ty); c.rotate(fa)
+        c.new_sub_path(); c.move_to(20, 0); c.curve_to(-20, -40, -70, -100, -110, -95); c.curve_to(-80, -50, -60, -10, -40, 0)
+        c.curve_to(-60, 10, -80, 50, -110, 95); c.curve_to(-70, 100, -20, 40, 20, 0); c.close_path(); c.restore()
+    vshade(ctx, flukes, pal["base"], pal["dark"], off=8, cell=9)
+    def body(c):
+        tube(c, spine, wid)
+        ell(c, 360, 10 + bend(0), 100, 34, 0.08)          # rostrum (beak)
+        c.new_sub_path(); c.move_to(30, -70); c.curve_to(10, -170, -30, -210, -90, -220); c.curve_to(-70, -160, -80, -110, -130, -60); c.close_path()   # dorsal fin
+    vshade(ctx, body, pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(60, -60, 200, 14, 0.0), (330, -10, 50, 8, 0.1)], light=(-0.3, -0.95), off=18, cell=11, dot_from=0.52)
+    # pale belly
+    ctx.save(); ctx.new_path(); tube(ctx, spine, wid); ell(ctx, 360, 10 + bend(0), 100, 34, 0.08); ctx.clip()
+    ctx.set_source_rgba(*rgb(pal["belly"], 0.95)); ctx.move_to(440, 22); ctx.curve_to(300, 30, 100, 50, -250, 20); ctx.line_to(-250, 200); ctx.line_to(440, 200); ctx.close_path(); ctx.fill()
+    ctx.restore()
+    # mouth line / open
+    if mouth > 0.02:
+        ctx.set_source_rgb(0.5, 0.2, 0.3); ctx.move_to(285, 30); ctx.curve_to(340, 40 + 18 * mouth, 400, 40 + 10 * mouth, 455, 28); ctx.curve_to(400, 36, 340, 34, 285, 30); ctx.fill()
+    detail_line(ctx, [(275, 26), (330, 40), (400, 38), (455, 24)], mul(pal["dark"], 0.7), w=5, a=0.9)
+    _eye(ctx, 250, -12, 14, T, ph=1.1)
+    ctx.set_source_rgba(*rgb(mul(pal["dark"], 0.7), 0.8)); ell(ctx, 150, -84, 14, 6); ctx.fill()       # blowhole
+    # near flipper
+    vshade(ctx, lambda c: tube(c, [(150, 60), (90, 140), (40, 180)], [52, 40, 14]), pal["base"], pal["dark"], off=7, cell=8)
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+CROW = dict(base=(52, 56, 74), dark=(26, 28, 40), dots=(18, 20, 30), hi=(120, 140, 200), beak=(40, 40, 46), leg=(34, 34, 40))
+def crow(ctx, x, y, s, T, flip=False, a=1.0, peck=0.0, stick=0.0, hop=0.0, pal=CROW, look=0.0):
+    """Standing crow, feet at (x, y); ~520*s tall, facing right. peck 0..1 head down; stick 0..1 holds a twig in the beak."""
+    if a <= 0 or s <= 1e-3: return
+    hy = -40 * abs(math.sin(T * 6)) * hop
+    ctx.save(); ctx.translate(x, y + hy * s); ctx.scale(-s if flip else s, s)
+    if a < 1: ctx.push_group()
+    # legs
+    ctx.set_source_rgb(*rgb(pal["leg"])[:3]); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lx in (-20, 30):
+        ctx.move_to(lx, -130); ctx.line_to(lx + 6, -10); ctx.stroke()
+        for d in (-30, 0, 34): ctx.move_to(lx + 6, -6); ctx.line_to(lx + 6 + d, 0); ctx.stroke()
+    # tail
+    vshade(ctx, lambda c: (c.new_sub_path(), c.move_to(-90, -200), c.line_to(-250, -110), c.line_to(-240, -80), c.line_to(-60, -150), c.close_path()), pal["base"], pal["dark"], off=8, cell=9)
+    def body(c): ell(c, 0, -230, 150, 110, -0.35)
+    vshade(ctx, body, pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(20, -320, 90, 12, -0.35)], off=14, cell=10)
+    # wing
+    vshade(ctx, lambda c: (c.new_sub_path(), c.move_to(80, -290), c.curve_to(0, -300, -120, -230, -200, -140), c.curve_to(-80, -150, 20, -170, 70, -200), c.close_path()),
+           mul(pal["base"], 0.85), pal["dark"], off=8, cell=9, highlights=[(-10, -255, 70, 7, -0.5)])
+    for i in range(3):
+        detail_line(ctx, [(-40 - i * 50, -205 + i * 20), (-110 - i * 40, -165 + i * 15)], pal["dark"], w=4, a=0.8)
+    # head group
+    ang = 0.9 * ease(peck)
+    ctx.save(); ctx.translate(90, -300); ctx.rotate(ang); ctx.translate(-90, 300)
+    vshade(ctx, lambda c: ell(c, 110, -360, 78, 72), pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(90, -410, 40, 9, -0.3)], off=10, cell=9)
+    def beak(c):
+        c.new_sub_path(); c.move_to(160, -395); c.curve_to(230, -390, 280, -370, 300, -352); c.curve_to(260, -340, 210, -330, 160, -330); c.close_path()
+    vshade(ctx, beak, pal["beak"], mul(pal["beak"], 0.6), off=6, cell=7, highlights=[(210, -382, 40, 5, 0.1)])
+    detail_line(ctx, [(165, -356), (230, -354), (292, -352)], (10, 10, 14), w=4)
+    _eye(ctx, 128, -372, 13, T, iris=(60, 44, 36), ph=0.3, look=(1, 0))
+    if stick > 0:
+        ctx.save(); ctx.translate(260, -352); ctx.rotate(0.15); ctx.scale(stick, stick)
+        ctx.set_source_rgb(0.56, 0.38, 0.2); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-40, 0); ctx.line_to(200, 10); ctx.line_to(220, -20); ctx.stroke()
+        ctx.restore()
+    ctx.restore()
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+PARROT = dict(base=(160, 164, 172), dark=(112, 116, 126), dots=(96, 100, 112), hi=(226, 228, 234), face=(236, 236, 238), tail=(214, 38, 46), beak=(30, 28, 32), iris=(244, 230, 170))
+def grey_parrot(ctx, x, y, s, T, flip=False, a=1.0, talk=0.0, tilt=0.0, pal=PARROT, bob=1.0):
+    """African grey on a perch, feet at (x, y); ~560*s tall, facing right. talk 0..1 beak opens in rhythm."""
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(-s if flip else s, s)
+    if a < 1: ctx.push_group()
+    # red tail
+    vshade(ctx, lambda c: (c.new_sub_path(), c.move_to(-60, -150), c.line_to(-150, 60), c.line_to(-90, 80), c.line_to(-10, -120), c.close_path()), pal["tail"], mul(pal["tail"], 0.7), off=8, cell=9)
+    # feet
+    ctx.set_source_rgb(0.3, 0.3, 0.34); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lx in (-10, 40): ctx.move_to(lx, -40); ctx.line_to(lx, 4); ctx.stroke(); ctx.move_to(lx - 14, 6); ctx.line_to(lx + 20, 6); ctx.stroke()
+    bb = 6 * math.sin(T * 2.4) * bob
+    vshade(ctx, lambda c: ell(c, 10, -190 + bb, 125, 165, -0.15), pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(0, -320, 70, 12, -0.2)], off=14, cell=10)
+    # scalloped feathers on the chest
+    ctx.set_source_rgba(*rgb(pal["dark"], 0.55)); ctx.set_line_width(4)
+    for r_ in range(5):
+        for k in range(4):
+            fx, fy = 20 + k * 32 - r_ * 6, -260 + r_ * 38 + bb
+            ctx.arc(fx, fy, 16, 0.2, 2.9); ctx.stroke()
+    # wing
+    vshade(ctx, lambda c: ell(c, -40, -180 + bb, 80, 140, 0.15), mul(pal["base"], 0.9), pal["dark"], off=8, cell=9, highlights=[(-60, -270 + bb, 40, 8, 0.3)])
+    # head (tilt)
+    ctx.save(); ctx.translate(40, -340 + bb); ctx.rotate(tilt + 0.05 * math.sin(T * 1.5) * bob); ctx.translate(-40, 340)
+    vshade(ctx, lambda c: ell(c, 60, -390, 95, 88), pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(30, -450, 45, 10, -0.3)], off=10, cell=9)
+    ctx.set_source_rgb(*rgb(pal["face"])[:3]); ell(ctx, 100, -395, 48, 40, 0.2); ctx.fill()
+    _eye(ctx, 104, -400, 15, T, iris=pal["iris"], ph=0.8)
+    op = talk * (0.5 + 0.5 * math.sin(T * 16)) if talk > 0 else 0.0
+    ctx.save(); ctx.translate(142, -382)
+    ctx.set_source_rgb(*rgb(pal["beak"])[:3])
+    ctx.save(); ctx.rotate(0.35 * op); ctx.move_to(0, 10); ctx.curve_to(20, 30, 44, 34, 56, 22); ctx.line_to(0, 0); ctx.close_path(); ctx.fill(); ctx.restore()   # lower
+    ctx.move_to(-8, -30); ctx.curve_to(40, -40, 80, -10, 64, 34); ctx.curve_to(56, 20, 40, 8, -4, 12); ctx.close_path(); ctx.fill()   # upper hooked
+    ctx.set_source_rgba(1, 1, 1, 0.35); ell(ctx, 24, -20, 14, 4, -0.2); ctx.fill()
+    ctx.restore()
+    ctx.restore()
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
+
+def perch(ctx, x, y, w, col=(130, 86, 50)):
+    vshade(ctx, lambda c: (c.new_sub_path(), rrect(c, x - w / 2, y, w, 30, 15)), col, mul(col, 0.7), off=5, cell=7)
+
+CHIMP = dict(base=(58, 46, 42), dark=(34, 26, 24), dots=(26, 20, 18), hi=(120, 100, 92), skin=(212, 170, 140), skin_d=(176, 130, 104), ear=(200, 150, 124))
+def chimp(ctx, x, y, s, T, a=1.0, reach=0.0, face="calm", pal=CHIMP, look=(0, 0), lean=0.0):
+    """Seated chimpanzee seen from the front (3/4), bottom at (x, y); ~700*s tall.
+    reach 0..1: right arm (viewer's right) reaches forward/right to touch. face: calm|o|grin."""
+    if a <= 0 or s <= 1e-3: return
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(lean)
+    if a < 1: ctx.push_group()
+    br = 1 + 0.015 * math.sin(T * 2)
+    # legs (folded)
+    vshade(ctx, lambda c: (tube(c, [(-150, -40), (-60, -10), (40, -20)], [90, 80, 70]), tube(c, [(150, -40), (70, -10), (-20, -20)], [90, 80, 70])), pal["base"], pal["dark"], off=8, cell=9)
+    ctx.set_source_rgb(*rgb(pal["skin_d"])[:3]); ell(ctx, 40, -14, 46, 24); ctx.fill(); ell(ctx, -30, -14, 46, 24); ctx.fill()
+    # body
+    vshade(ctx, lambda c: ell(c, 0, -230, 170 * br, 200 * br), pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(-60, -380, 70, 14, -0.4)], off=16, cell=10)
+    # left arm resting
+    vshade(ctx, lambda c: tube(c, [(-150, -330), (-200, -200), (-140, -70)], [80, 66, 58]), pal["base"], pal["dark"], off=8, cell=9)
+    ctx.set_source_rgb(*rgb(pal["skin_d"])[:3]); ell(ctx, -130, -60, 36, 26); ctx.fill()
+    # right arm reaching
+    k = ease(reach); shx, shy = 150, -330
+    ex, ey = lerp(200, 300, k), lerp(-200, -360, k)
+    hx, hy = lerp(140, 430, k), lerp(-70, -470, k)
+    vshade(ctx, lambda c: tube(c, [(shx, shy), (ex, ey), (hx, hy)], [80, 66, 58]), pal["base"], pal["dark"], off=8, cell=9)
+    ctx.set_source_rgb(*rgb(pal["skin_d"])[:3]); ell(ctx, hx + 4, hy, 34, 28, -0.6 * k); ctx.fill()
+    if k > 0.5:   # pointing finger
+        ctx.set_line_width(18); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.move_to(hx + 20, hy - 14); ctx.line_to(hx + 60, hy - 46); ctx.stroke()
+    # head
+    hy0 = -470
+    ctx.save(); ctx.translate(0, hy0); ctx.rotate(0.06 * math.sin(T * 1.3))
+    for sx in (-1, 1):   # ears
+        ctx.set_source_rgb(*rgb(pal["ear"])[:3]); ell(ctx, sx * 128, -10, 44, 54); ctx.fill()
+        ctx.set_source_rgb(*rgb(pal["skin_d"])[:3]); ell(ctx, sx * 128, -10, 24, 32); ctx.fill()
+    vshade(ctx, lambda c: ell(c, 0, -30, 125, 118), pal["base"], pal["dark"], pal["dots"], pal["hi"], highlights=[(-40, -120, 50, 10, -0.3)], off=10, cell=9)
+    # face mask
+    vshade(ctx, lambda c: (ell(c, 0, -20, 92, 74), ell(c, 0, 50, 78, 62)), pal["skin"], pal["skin_d"], off=8, cell=8, dot_from=0.6,
+           highlights=[(-20, -60, 40, 8, 0)])
+    detail_line(ctx, [(-80, -58), (-40, -76), (0, -66), (40, -76), (80, -58)], pal["skin_d"], w=10, a=0.9)   # brow ridge
+    for sx in (-1, 1): _eye(ctx, sx * 38 + look[0] * 4, -34 + look[1] * 4, 13, T, iris=(110, 70, 40), ph=0.5, look=look)
+    ctx.set_source_rgb(*rgb(pal["skin_d"])[:3]); ell(ctx, -12, 14, 7, 5); ctx.fill(); ell(ctx, 12, 14, 7, 5); ctx.fill()
+    ctx.set_source_rgb(0.35, 0.18, 0.16)
+    if face == "o": ell(ctx, 0, 68, 22, 26); ctx.fill()
+    elif face == "grin":
+        ctx.move_to(-50, 56); ctx.curve_to(-20, 96, 20, 96, 50, 56); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgb(0.96, 0.94, 0.88); ctx.rectangle(-40, 56, 80, 12); ctx.fill()
+    else: ctx.set_line_width(6); ctx.move_to(-38, 64); ctx.curve_to(-10, 76, 10, 76, 38, 64); ctx.stroke()
+    ctx.restore()
+    if a < 1: ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.restore()
