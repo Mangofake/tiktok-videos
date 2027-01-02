@@ -162,7 +162,7 @@ The cloud workspace (2 cores, no GPU) needs about 4 h for a 2:30 episode. the ow
    k % 3 == 1. Take the first cartoon slot later than now that is not already under "Pre-scheduled slots" in topics.md.
    If it is more than 40 h away, there is nothing to do: stop without a message.
 3. Check the PC: `device_list_dir` on the engine folder. If it cannot be reached, retry once after 2 min; still nothing →
-   tell the owner the PC looks off/asleep and that the slot will fall back to neon, and stop.
+   tell the owner the PC looks off/asleep and that the slot will fall back to vector, and stop.
 4. Build the episode (steps above; number = next free epNN in topics.md), render on the PC, mux, QA.
 5. Publish (GUIDE 7), schedule in Buffer for that slot (GUIDE 8), then add to topics.md both the log line
    `- epNN · date · 5 datos (single animal) · style cartoon · topic · scheduled YYYY-MM-DD HH:MM` and, under

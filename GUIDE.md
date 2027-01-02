@@ -12,8 +12,8 @@ The channel owner reads English; write your messages to them in English. Everyth
    epNN scheduled") and stop. Remove the line from topics.md once its date has passed (commit + push).
 
 ## 0.5 Pick the visual style (cycle by slot)
-The owner uses ONLY two styles from 2027-01-01: **cartoon** and **vector**. neon, ilustrado, 3d and toon3d are retired:
-never make them again (their code stays for reference).
+The owner uses ONLY three styles from 2027-01-03: **cartoon**, **vector** and **blender**. neon, ilustrado, 3d and toon3d
+are retired: never make them again (the 3d and toon3d code was deleted on 2027-01-01).
 Set `"style"` at the top level of script.json and in the topics.md line. The style comes from this run's **slot index**
 k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot):
 - **k % 3 == 1 → style "cartoon"** (12-26 16:00, 12-28 10:00, 12-29 16:00, 12-31 10:00, 01-01 16:00, …). Cartoon episodes are
@@ -21,8 +21,13 @@ k = 2 × (days since 2026-12-26) + (0 for the 10:00 slot, 1 for the 16:00 slot):
   in advance on the owner's PC and lists the slot under "Pre-scheduled slots" in topics.md, so item 3 of section 0 stops
   this run. If a cartoon slot is NOT pre-scheduled (the builder failed or the PC was off), make a **vector** episode
   instead and write "(cartoon fallback)" in the topics.md line.
+- **k % 6 == 5 → style "blender"**: every 3 days at 16:00 (2027-01-03, 01-06, 01-09, …). Also NOT made by the slot run:
+  the "Blender builder" task builds it the evening before and renders it overnight on the owner's PC
+  (`pipeline/blender/BLENDER.md`). Not pre-scheduled → make a **vector** episode and write "(blender fallback)".
 - **otherwise → style "vector"**.
-**Cartoon episodes are always single-animal** (one animal carries the whole video).
+**Cartoon and blender episodes are always single-animal** (one animal carries the whole video).
+- **blender**: Pixar-like 3D with real fur, rendered in Blender (EEVEE) on the owner's PC. Everything is in
+  `pipeline/blender/BLENDER.md`; template `pipeline/blender/example/`.
 - **cartoon**: flat 2D cartoon animals and people on cards inside a colourful 3D world with ink lines (Remotion + three.js),
   sticker graphics on every number/country/fact, original score + SFX, Spanish captions. Rendered on the owner's PC.
   Everything is in `pipeline/cartoon/CARTOON.md`. See `episodes/capibara`.
@@ -121,56 +126,6 @@ It should say "aligned by pauses". If it says "proportional", check the stills e
 - Layout (1080×1920): captions are drawn automatically at y≈360; keep the main visual between y≈450 and y≈1250;
   label at y=1340; footer at 1470; keep the bottom 400 px empty (TikTok UI covers it).
 - Outro scene: `lambda ctx, t, T, st: scene_outro(ctx, t, T, st["bg"])`.
-
-## 5b. 3d style: `episodes/epNN/c3d/scenes.hpp` + `episodes/epNN/overlay.json` (instead of scenes.py)
-- Engine and library: `pipeline/c3d/` (engine from the 3d-animator skill, MIT; keep the LICENSE files). `world.hpp` holds the
-  moods (`MOOD = DAY|GOLD_HR|HOT|DUSK|NIGHT|SUNSET`), sky + shading, the **quokka rig** (`QP` params: pos, face, scale, yaw,
-  tilt, nod, smile, open, brow, lid, hop, squash, armUp, claw, sick, glow, joey…), props (hand, phoneBack, cat, tree, ship,
-  explorer, fox, bush, succulent, grass), worlds (`beach`, `bushland`, `studio`, `island` diorama, `australia` map) and the
-  camera helpers (`Cam`, `shoot`, `kick`). y is up, z points to the camera, units ≈ the quokka is 1.3 tall.
-- **New animal**: copy `quokka()` into a new function in `world.hpp` (e.g. `shoebill(d, QP)`) and reshape it: body/head
-  ellipsoids (`globe`, `ell`), limbs and tails as `path`/`loft` tubes, fur tufts as short `path`s, big glossy eyes (`EYE` +
-  `BRIGHT` highlights), brows/mouth driven by the same QP params so every expression works. Keep it in world.hpp for reuse.
-- `scenes.hpp` defines `void qScene(Stage& d)`: find the scene from `GT` (copy the top of `episodes/ep15/c3d/scenes.hpp`),
-  then one `if` branch per shot using the caption-chunk times `e[i]`. A new shot every 2–5 s; vary distance (close-up face,
-  medium, wide, diorama), mood and camera move (slow push-in/orbit; `kick` on punch words). Light from the camera side
-  (`d.sun` direction with positive z) unless you want a silhouette.
-- `overlay.json`: pills `[scene, from_chunk, to_chunk|null, "TEXT", "ok"|"warn"|"info"]` and big numbers
-  `[scene, from_chunk, to_chunk|null, "TEXT"]` (format in `pipeline/c3d/overlay.py`). One pill per fact; the last one
-  `["outro", 0, null, "SÍGUEME PARA MÁS DATOS", "ok"]`.
-- Stills: `bash pipeline/c3d/render3d.sh episodes/epNN still <one time per shot>` → `episodes/epNN/c3d/still_<T>.png`
-  (≈2 s each). LOOK at every shot: character visible and lit, camera not inside a bush/prop, props readable, no text
-  overlapping. Fix and repeat (it recompiles each time).
-- Render: `bash pipeline/c3d/render3d.sh episodes/epNN` (≈30–45 min for 2:00–2:30). Start it with Bash `run_in_background`
-  and keep checking with `sleep 540` calls until it prints DONE. Never end your turn while it runs (it would be killed).
-  Then make a contact sheet of the result (ffmpeg `fps=1/3,scale=150:-2,tile=10x5`) and look at it before publishing.
-- Publish/schedule as usual (sections 7–8); `git add` the episode's script.json, timeline.json, overlay.json, c3d/scenes.hpp
-  and final.mp4, plus any world.hpp changes. Never add `c3d/render`, stills or tmp files.
-
-## 5c. toon3d style: `episodes/epNN/toon/scene.js`
-- Kit: `pipeline/toon/kit/` (three.js; needs Node 22+, Chrome and ffmpeg, all in this environment; `render_toon.sh` runs
-  `npm install` by itself). Reusable pieces: `kit/animals/` (e.g. `octopus.js`: `makeOctopus(kit)` → `update(u, { pos, yaw,
-  swim, crawl, xray, stop, flash, vel })`), `kit/sets/` (e.g. `sea.js`: `makeSea(kit)` → `update(u)`). Read
-  `kit/scenes/example_octopus.js` top to bottom first: it is the template.
-- **New animal**: write `kit/animals/<animal>.js` the same way as octopus.js: sculpted body with `mesh()` from
-  `engine/sculpt.js` (ellipsoids melted with `smin`), `toon(colour, shadeTint)` materials (tint purple/blue/wine, never grey),
-  `ink(mesh, px)` outlines, limbs/tails/fins as tube geometries rewritten every frame (copy `writeTube`), eyes like the real
-  animal's. Every behaviour is a number 0..1 passed to update() and every motion is a function of `u` (no random, no
-  per-frame accumulation). New world → `kit/sets/<world>.js`. Commit both so later episodes reuse them.
-- `scene.js`: `voice: 'ep'`; `build(kit)` makes the set + animals and returns `{ cast: {}, update(u) }`; `direct({ line,
-  word, length })` fills the cue times and returns `{ shots, acts: {} }`. `line(n)` = start of the n-th scene of script.json,
-  `word('corazones')` = when that word is said. Shots: `{ at, from, look, fov, to: { from, look }, shake }`; a new shot every
-  2–5 s, camera always on the animal, light it from the camera side. Vertical frame: keep the animal in the middle 60%.
-- Stills: after `pipeline/timeline.py` (and `pipeline/audio.py`), `bash pipeline/toon/render_toon.sh episodes/epNN still`
-  → `episodes/epNN/toon/ep_sheet.jpg` (12 moments); add times to look closer (`... still 3.2 7.5`). LOOK at them: animal
-  visible and readable, not clipping into the ground or the camera, colours not muddy, the fact readable from the picture.
-- Render: `bash pipeline/toon/render_toon.sh episodes/epNN` (≈30–40 min for 2:30) with Bash `run_in_background`, then keep
-  checking with `sleep 540` until it prints DONE (never end the turn while it runs). It writes `final.mp4` with our music mix,
-  UPPERCASE captions (highlights in yellow) and the Animalario footer. Contact sheet → look → publish as usual.
-- `git add` the episode's script.json, timeline.json, toon/scene.js, final.mp4 and any new `kit/animals`/`kit/sets` files.
-  Never add `toon/*.jpg`.
-- If the kit cannot run (Chrome or Node missing, repeated errors), make the episode in **ilustrado** instead, write
-  "toon3d failed: <reason>" in the topics.md line and tell the owner.
 
 ## 6. Check, render (vector)
 1. `python3 pipeline/run.py episodes/epNN stills <3-4 busiest global times>` and LOOK at the PNGs (Read tool):

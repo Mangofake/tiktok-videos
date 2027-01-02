@@ -16,3 +16,7 @@ episodes/*/stem_*.wav
 episodes/*/narration_*
 episodes/*/voice_slow.mp3
 episodes/_vector_example_out/
+episodes/*/blender/*.npz
+episodes/*/blender/frames/
+episodes/*/blender/*.blend
+pipeline/blender/example/*.npz
