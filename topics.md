@@ -49,8 +49,11 @@ Format: epNN · date · format · topic · scheduled time (Pacific)
 
 - ep31 · 2027-01-01 · 5 datos (single animal, famous) · style vector · El burro: orejas más grandes que las del caballo, las mueve por separado, ayudan a soltar calor, rebuzno audible hasta ~3 km (≈28 canchas de fútbol), ancestros en el desierto; no es terco: el caballo asustado huye, el burro se queda quieto y evalúa, no avanza si algo le parece peligroso, se enfrenta; guardián de ovejas en Canadá/EE. UU. (rebuzna, persigue coyotes, se para en dos patas y golpea con las patas delanteras); pelo con menos grasa que el del caballo, no impermeable, busca techo cuando llueve, origen en zonas secas de África; domesticado hace ~7.000 años en el este de África (estudio de ADN 2022), 10 burros enterrados junto a la tumba de uno de los primeros faraones en Abydos (~5.000 años), huesos con desgaste de cargar peso; tolera perder hasta 30 % de su peso en agua y bebe 24–30 L en 2–5 minutos sin problema (≈3 cubetas) · 2:35 · scheduled 10:00 (TikTok) · YouTube 4UX22uWZLuA (Windsor, publish 2027-01-01 10:00)
 
+- ep32 · 2027-01-01 · 5 datos (single animal, famous) · style cartoon · La nutria marina: el pelaje más denso del planeta (hasta ~150.000 pelos por cm², más que una cabeza humana entera ~100.000), sin grasa como focas y ballenas, el aire atrapado en el pelo la mantiene seca, se acicala mucho; come ~1/4 de su peso al día (60 kg → 15 kg), cangrejos/almejas/erizos del fondo, quema energía para no enfriarse; protege los bosques de kelp comiéndose a los erizos (sin nutrias: fondo pelado como un desierto), cazadas por su piel hasta unas 2.000, protegidas en 1911 (tratado de la foca peletera); duerme boca arriba enrollada en algas, balsas de más de 100, algunas se toman de las patas (video famoso del acuario de Vancouver 2007), la mamá lleva al bebé en la panza, el bebé flota como un corcho; bolsa de piel bajo cada brazo con comida y una piedra, la usa en el pecho para romper almejas, uno de los pocos mamíferos con herramientas, guarda la piedra que funciona bien · 2:33 · scheduled 2027-01-03 10:00 (TikTok) · YouTube pending (Windsor)
+
 ## Pre-scheduled slots (a run for one of these slots makes nothing; see GUIDE section 0, item 3)
 - 2027-01-01 16:00 · ep29 (cartoon)
+- 2027-01-03 10:00 · ep32 (cartoon)
 
 ## Requested next (use these first, then delete the line)
 
